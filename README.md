@@ -2,19 +2,56 @@
 
 为 Codex 网页开发准备的中文技能。根据已有前端项目、用户任务和可用空间选择设计体系，生成可复用的样式变量与可操作组件，再用浏览器检查关键状态。
 
-**6 套设计规范 · 12 组交互 · 无需前端构建即可试用示例**
+**6 套设计规范 · 28 组交互 · 无需前端构建即可试用示例**
 
-![24 栏交互示例](preview.png)
+![物理交互与页面转场](motion.png)
 
 ## 先试效果
 
-下载仓库 ZIP 并解压，打开 [交互实验室](skills/prism-ui/assets/lab.html)。GitHub 文件页显示源代码，请用本地浏览器打开 HTML。要单看流光导航，双击同目录的 [dock.html](skills/prism-ui/assets/dock.html)。无需联网。
+[下载完整 ZIP](https://github.com/yezhilei/prism-ui-skill/archive/refs/heads/main.zip)，解压后进入 `skills/prism-ui/assets`，双击 HTML 即可离线体验。GitHub 文件页面显示源代码。请保留同目录的 JS 文件。
+
+1. [物理交互与页面转场 21–28](skills/prism-ui/assets/motion.html) → 打开 `motion.html`，选择共享元素、双向推入或圆形揭幕，再点作品。用 Esc 或浏览器后退返回。往下滑可以甩动小球、拖动开关和调节数字。
+2. [按钮与手势 13–20](skills/prism-ui/assets/studio.html) → 打开 `studio.html`，试试可取消的生成按钮、保存失败重试和浮动工具菜单。
+3. [基础交互 01–12](skills/prism-ui/assets/lab.html) → 打开 `lab.html`，或单独体验 [流光导航](skills/prism-ui/assets/dock.html)。
+
+### 复用物理交互与页面转场
+
+[接入指南和可运行示例](skills/prism-ui/references/physics.md) · [运动工具](skills/prism-ui/assets/motion.js) · [演示逻辑](skills/prism-ui/assets/playground.js)
+
+物理交互包含弹簧开关、圆盘碰撞、惯性选值、越界回弹和磁吸按钮。三种转场演示同一文档中的画廊与详情视图，支持地址直达、历史导航、焦点恢复和减少动态效果。实际跨文档或异步框架路由需按项目调整。
+
+<details>
+<summary>查看按钮与手势预览</summary>
+
+![八个按钮与手势组件](studio.png)
+
+</details>
 
 | 适用场景 | 可以试的交互 |
 | --- | --- |
 | 作品集与媒体页面 | 流光导航、播放器展开、图标浮起、动态波形 |
 | 后台与协作工具 | 列表密度、弹性栅格、拖拽排序、命令面板 |
 | 商品展示与工作流程 | 前后对比、折叠详情、进度反馈、撤销操作 |
+| 媒体与创作 | 层叠画册、液态收藏、弹性调光、浮动工具菜单 |
+| 任务与状态 | 按钮内进度、变形输入框、保存与重试、长按解锁 |
+
+## 单独使用按钮与手势组件
+
+把 [interactions.js](skills/prism-ui/assets/interactions.js) 放在网页旁边，下面两行就能嵌入收藏按钮。组件在浏览器本地运行，可以同时放多份。
+
+```html
+<prism-demo kind="magnet" bare></prism-demo>
+<script src="./interactions.js"></script>
+```
+
+查看 [选型表、事件接口和 6 条 X 灵感出处](skills/prism-ui/references/controls.md)。生成壁纸会在本地绘制实际 PNG，可取消或下载。保存与重试使用模拟请求，刷新会清空演示状态。长按解锁只用于界面反馈。
+
+<details>
+<summary>查看基础交互示例</summary>
+
+![24 栏交互示例](preview.png)
+
+</details>
 
 ## 安装到 Codex
 
@@ -28,6 +65,9 @@
 
 允许自动选择。直接描述网页需求即可，是否调用由 Codex 根据上下文判断。要指定这套规则，在任务前加 `$prism-ui`。
 
+- `$prism-ui 为我的作品集添加共享元素转场，进入详情时放大封面，返回时恢复焦点和位置。支持减少动态效果。`
+- `$prism-ui 给设置页做一个可横拖的弹簧开关，支持键盘、取消拖动和快速反转。`
+- `$prism-ui 给我的作品集加入层叠画册与液态收藏，保留现有风格，支持键盘与减少动态效果。`
 - `$prism-ui 做一个摄影作品集，用前后对比展示调色效果，手机上能滑动，桌面能用方向键。`
 - `$prism-ui 在现有后台增加紧凑和舒适两种列表密度，保持原有筛选、排序与选中状态。`
 - `$prism-ui 给我的项目页加一个命令面板，用 Esc 关闭并检查焦点返回。沿用现有主题。`

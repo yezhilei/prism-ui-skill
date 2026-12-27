@@ -1,6 +1,6 @@
 ---
 name: prism-ui
-description: Design, build or refine websites, responsive frontend layouts and interactive components. 做网页、网站、作品集、落地页、后台、仪表盘或修改前端 UI、移动端适配、微交互与动画时使用。按项目选用六套设计规范之一，落地设计变量、可访问交互和视觉验收。纯后端、单独文案和无界面变化的重构不适用。
+description: Design, build or refine websites, responsive frontend layouts and interactive components. 做网页、网站、作品集、落地页、后台、仪表盘或修改前端 UI、移动端适配、按钮反馈、手势、滑块、物理交互、弹簧、惯性、碰撞、页面转场、共享元素与微动画时使用。按项目选用六套设计规范之一，落地设计变量、可访问交互和视觉验收。纯后端、单独文案和无界面变化的重构不适用。
 ---
 
 # Prism UI
@@ -14,5 +14,5 @@ description: Design, build or refine websites, responsive frontend layouts and i
 1. 按 [六套设计规范](references/systems.md) 选主体系。已有体系优先，新项目按核心操作选。若补充另一体系，只借解决当前问题的一条原则，映射回现有字号、密度和语义变量。不要同时安装六个库。
 2. 先排窄屏信息顺序，确定主操作、可折叠内容、空状态和长内容，再排宽屏列跨度、阅读宽度与对齐线。在内容放不下的位置切换布局。避免靠整体缩小或隐藏溢出通过检查。
 3. 复用项目变量。缺少基础样式时按需取 [tokens.css](assets/tokens.css) 的局部变量并适配主题。多页新建或系统性改版用 [设计记录模板](references/design.md) 创建或增补项目 DESIGN.md，记录真实决策。单个小修不强加文档和依赖。
-4. 交互按 [动效与状态](references/motion.md) 选。使用原生控件优先，状态变化要有可见结果，移动端提供等价操作。看效果可本地打开 [交互实验室](assets/lab.html) 或 [流光导航](assets/dock.html)，只移植相关部分。视觉风格随项目，普通表单不默认叠加流光。
-5. 遵照用户的交付范围，要求实现时在现有技术栈完成代码和可运行结果。依照 [验收清单](references/qa.md) 实际渲染、操作、修正并复测。交付时简述选型依据、如何体验、实测设备或模拟宽度和未验证项。
+4. 交互先确定触发、反馈、取消与恢复路径。需要弹簧、惯性、碰撞、越界阻力、指针磁吸或页面转场时先读 [物理交互与页面转场 21–28](references/physics.md)，可运行 [画廊与物理演示](assets/motion.html)，按需使用 [运动工具](assets/motion.js)。接入路由时优先保持历史、滚动锚点与焦点，支持打断和减少动态效果。按钮、滑杆、折叠输入或异步反馈按 [按钮与手势 13–20](references/controls.md) 选择，可运行 [组件示例](assets/studio.html)，按 kind 定位 [独立实现](assets/interactions.js)。已有框架优先复用业务组件，移植状态与动效。保存等示例中的模拟逻辑须换成真实结果。其他场景按 [基础交互 01–12](references/motion.md) 选。使用原生控件优先，状态变化要有可见结果，移动端提供等价操作。看效果可本地打开 [交互实验室](assets/lab.html) 或 [流光导航](assets/dock.html)，只移植相关部分。视觉风格随项目，普通表单不默认叠加流光。
+5. 遵照用户的交付范围，要求实现时在现有技术栈完成代码和可运行结果。对可中断的动作复测连点、取消后重启、失焦与失败恢复。依照 [验收清单](references/qa.md) 实际渲染、操作、修正并复测。交付时简述选型依据、如何体验、实测设备或模拟宽度和未验证项。

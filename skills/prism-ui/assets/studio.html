@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism UI · 按钮与手势</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f7f7fa;background:#111214;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1300px;margin:auto;padding:0 clamp(16px,4vw,60px) 54px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:86px;border-bottom:1px solid #ffffff21}
+strong{display:flex;align-items:center;gap:12px;font-size:22px;letter-spacing:-.7px}
+strong:before{content:"";width:28px;height:24px;background:repeating-linear-gradient(90deg,#adf3d6 0 4px,transparent 4px 8px);transform:skewX(-22deg);margin-left:6px}
+a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+a:hover{color:#adf3d6}
+.line{margin:32px 0 24px;align-items:end;flex-wrap:wrap}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.4px;margin:0}
+small,footer{color:#a6acb6;font:13px/1.6 "Cascadia Code",Consolas,monospace}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+footer{margin-top:24px;flex-wrap:wrap}
+@media(max-width:760px){section{grid-template-columns:1fr}header{height:70px}.line{margin:22px 0 18px}small{font-size:12px}}
+@media(min-width:1100px){section{grid-template-columns:repeat(6,minmax(0,1fr))}prism-demo{grid-column:span 2}prism-demo:nth-child(-n+2){grid-column:span 3}}
+</style>
+<main>
+<header><strong>Prism UI</strong><a href="lab.html">基础交互 12 组　↗</a></header>
+<div class="line"><h1>按钮与手势</h1><small>INTERACTION STUDIES　/　13 — 20</small></div>
+<section aria-label="八个独立交互示例">
+<prism-demo kind="deck"></prism-demo>
+<prism-demo kind="progress"></prism-demo>
+<prism-demo kind="magnet"></prism-demo>
+<prism-demo kind="morph"></prism-demo>
+<prism-demo kind="save"></prism-demo>
+<prism-demo kind="actions"></prism-demo>
+<prism-demo kind="scrub"></prism-demo>
+<prism-demo kind="hold"></prism-demo>
+</section>
+<footer><span>所有操作均在本页生效，刷新后重置。</span><a href="motion.html">物理交互与页面转场　↗</a></footer>
+</main>
+<script src="interactions.js"></script>
+</html>

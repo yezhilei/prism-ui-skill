@@ -37,7 +37,7 @@ dialog .stack{margin-top:16px}.dragging{opacity:.45}
 @media(max-width:700px){nav{grid-template-columns:repeat(3,1fr)}header{padding-block:18px}nav button{font-size:13px}main{padding-top:16px}section{padding-inline:12px;min-height:340px}footer{align-items:start;flex-wrap:wrap}footer .row{margin-left:auto}.album.open{grid-template-columns:1fr;gap:10px;width:220px}.album:not(.open) .info{height:0}.line{padding:8px}.tools{gap:min(var(--gap,8px),max(5px,calc((100vw - 280px)/4)))}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 </style>
-<header><b class="logo">Prism UI</b><small>INTERACTION LAB</small></header>
+<header><b class="logo">Prism UI</b><div class="row" style="gap:5px"><a href="studio.html" style="font-size:12px;padding:8px;color:var(--mint)">按钮与手势 ↗</a><a href="motion.html" style="font-size:12px;padding:8px;color:var(--mint)">物理与转场 ↗</a></div></header>
 <nav aria-label="选择交互"></nav>
 <main><section id="stage" aria-label="交互演示"></section>
 <footer><div aria-live="polite"><aside id="count"></aside><h1></h1><p id="hint"></p></div><div class="row"><button id="prev" aria-label="上一组">←</button><button id="next" aria-label="下一组">→</button></div></footer></main>
