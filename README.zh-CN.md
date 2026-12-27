@@ -12,6 +12,21 @@
 
 点击任一效果即可在线试用。选中喜欢的交互，点「复制提示词」，安装技能后粘贴到 Codex。链接按钮可分享当前示例。
 
+## 行业案例与真实页面对比
+
+[打开四个行业案例](https://yezhilei.github.io/prism-ui-skill/#show)，拖动分隔线比较初版和 Prism UI 改造版。两版共用业务逻辑与主图，可分别打开操作。
+
+| 行业 | 初版 | Prism UI | 前后对比 |
+| --- | --- | --- | --- |
+| FOLD · 精品咖啡 | [初版](https://yezhilei.github.io/prism-ui-skill/cases/fold-before.html) | [体验](https://yezhilei.github.io/prism-ui-skill/cases/fold.html) | [拖动对比](https://yezhilei.github.io/prism-ui-skill/#compare-fold) |
+| VELA · 山间旅宿 | [初版](https://yezhilei.github.io/prism-ui-skill/cases/vela-before.html) | [体验](https://yezhilei.github.io/prism-ui-skill/cases/vela.html) | [拖动对比](https://yezhilei.github.io/prism-ui-skill/#compare-vela) |
+| RELAY · 电商分析 | [初版](https://yezhilei.github.io/prism-ui-skill/cases/relay-before.html) | [体验](https://yezhilei.github.io/prism-ui-skill/cases/relay.html) | [拖动对比](https://yezhilei.github.io/prism-ui-skill/#compare-relay) |
+| PHASE · 演出票务 | [初版](https://yezhilei.github.io/prism-ui-skill/cases/phase-before.html) | [体验](https://yezhilei.github.io/prism-ui-skill/cases/phase.html) | [拖动对比](https://yezhilei.github.io/prism-ui-skill/#compare-phase) |
+
+[![VELA](cases/vela.jpg)](https://yezhilei.github.io/prism-ui-skill/#compare-vela)
+
+这是同一轮开发中的实际改造，包含额外设计和开发时间。案例使用虚构数据，交易均为模拟。 [任务、初版提交与复核方法](cases/README.md)
+
 ## 先试效果
 
 [下载完整 ZIP](https://github.com/yezhilei/prism-ui-skill/archive/refs/heads/main.zip)，解压后进入 `skills/prism-ui/assets`，双击 HTML 即可离线体验。GitHub 文件页面显示源代码。请保留同目录的 JS 文件。

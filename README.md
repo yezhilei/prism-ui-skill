@@ -6,6 +6,21 @@ A design skill for Codex with **6 design systems and 36 live interactions**. Try
 
 [![Prism UI website with a draggable WebGL knot and four interaction collections](site/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/)
 
+## Live case studies
+
+[Explore four case studies](https://yezhilei.github.io/prism-ui-skill/#show). Drag the divider to compare the actual pages, switch viewport sizes or open either working build.
+
+| Industry | First build | Prism UI | Comparison |
+| --- | --- | --- | --- |
+| FOLD · Coffee | [Original](https://yezhilei.github.io/prism-ui-skill/cases/fold-before.html) | [Open](https://yezhilei.github.io/prism-ui-skill/cases/fold.html) | [Compare](https://yezhilei.github.io/prism-ui-skill/#compare-fold) |
+| VELA · Hospitality | [Original](https://yezhilei.github.io/prism-ui-skill/cases/vela-before.html) | [Open](https://yezhilei.github.io/prism-ui-skill/cases/vela.html) | [Compare](https://yezhilei.github.io/prism-ui-skill/#compare-vela) |
+| RELAY · Analytics | [Original](https://yezhilei.github.io/prism-ui-skill/cases/relay-before.html) | [Open](https://yezhilei.github.io/prism-ui-skill/cases/relay.html) | [Compare](https://yezhilei.github.io/prism-ui-skill/#compare-relay) |
+| PHASE · Ticketing | [Original](https://yezhilei.github.io/prism-ui-skill/cases/phase-before.html) | [Open](https://yezhilei.github.io/prism-ui-skill/cases/phase.html) | [Compare](https://yezhilei.github.io/prism-ui-skill/#compare-phase) |
+
+[![VELA](cases/vela.jpg)](https://yezhilei.github.io/prism-ui-skill/#compare-vela)
+
+Sequential redesigns include extra development time. These fictional, Chinese-language prototypes simulate all transactions. [Briefs, baseline commit and test notes](cases/README.md)
+
 ## Try it in your browser
 
 | Collection | Live examples | Implementation |

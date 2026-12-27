@@ -6,11 +6,11 @@
 <meta property="og:title" content="Prism UI — Motion for the web"><meta property="og:type" content="website">
 <meta property="og:image" content="https://yezhilei.github.io/prism-ui-skill/site/cover.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="site/prism.svg"><link rel="stylesheet" href="site/site.css">
-<script defer src="site/site.js"></script><script defer src="site/knot.js"></script>
+<script defer src="site/site.js"></script><script defer src="site/knot.js"></script><script defer src="cases/gallery.js"></script><link rel="stylesheet" href="cases/gallery.css">
 </head><body id="top">
 <header><div class="wrap bar">
 <a class="logo" href="#top"><img src="site/prism.svg" width="33" height="31" alt="">Prism UI</a>
-<nav><a href="#play" data-cn="交互实验室">Playground</a><a href="#show" data-cn="案例展示">Showcase</a><a href="#install" data-cn="安装指南">Docs</a></nav>
+<nav><a href="#play" data-cn="交互实验室">Playground</a><a href="#show" data-cn="案例展示">Showcase</a><a href="#compare" data-cn="前后对比">Compare</a><a href="#install" data-cn="安装指南">Docs</a></nav>
 <div class="actions"><button id="lang" aria-label="切换为中文">中</button><button id="theme" data-icon="sun" data-label="Switch theme|切换主题"></button>
 <a class="star btn" href="https://github.com/yezhilei/prism-ui-skill" data-icon="star"><span data-cn="GitHub 加星">Star on GitHub</span></a></div>
 </div></header>
@@ -28,7 +28,7 @@
 <span data-icon="drag" data-cn="拖动旋转">Drag to rotate</span><button id="pause" data-icon="pause" data-label="Pause|暂停"></button></div>
 </div>
 </section>
-<div id="families"></div>
+<div id="families"></div><a class="showShortcut" href="#show" data-cn="查看 4 个行业案例与前后对比 ↓">Explore four case studies &amp; compare versions ↓</a>
 <section id="play" class="section">
 <div class="tag">01 &nbsp; / &nbsp; PLAYGROUND</div>
 <div class="heading"><h2 data-cn="交互实验室">Playground</h2><label data-icon="search"><input id="search" type="search" aria-label="Search demos" placeholder="Search demos"></label></div>
@@ -45,12 +45,27 @@
 </div>
 </section>
 <section class="section" id="show"><div class="tag">02 &nbsp; / &nbsp; SHOWCASE</div>
-<h2 data-cn="案例展示">In the wild</h2>
+<h2 data-cn="行业案例">Showcase</h2>
+<div id="caseGrid"></div>
+<section id="compare" aria-label="Before and after">
+<div class="tag">BEFORE &amp; AFTER</div>
+<h3 data-cn="同一份需求，两版实作">One brief, two builds</h3>
+<p class="method" data-cn="先完成能独立使用的初版，再按 Prism UI 规范改造。两版共用数据、定价和主图。拖动分隔线比较实际网页，或分别打开操作。这是同一轮开发的迭代记录，无法单独量化技能的贡献。">A working first build, then a redesign with Prism UI. Both share data, prices and photography. Drag to compare the actual pages, or open either version. This records one development session and does not isolate the skill’s effect.</p>
+<div class="caseBar"><div id="caseTabs"></div><div class="guide"><span data-cn="← 初版">← Original</span><span data-cn="拖动对比">Drag to compare</span><span>Prism UI →</span></div><div id="device"><button data-cn="桌面" aria-pressed="true">Desktop</button><button data-cn="手机" aria-pressed="false">Mobile</button></div></div>
+<div class="caseBody"><div class="board"><div id="split">
+<div id="redesign" inert></div><div id="original" inert></div>
+<div id="divider"><b>‹ ›</b></div><input id="reveal" type="range" min="0" max="100" value="39" aria-label="Compare versions">
+</div></div>
+<div class="caseNotes"><small id="caseLabel"></small><h3 id="caseTitle"></h3><p id="changes"></p>
+<div class="caseActions"><a target="_blank" rel="noopener" class="btn" id="first"><span data-cn="打开初版 ↗">First build ↗</span></a><a target="_blank" rel="noopener" class="btn primary" id="second"><span data-cn="打开改造版 ↗">Prism UI ↗</span></a></div>
+<button id="copyCase" class="sub" data-icon="copy"><span data-cn="复制改造提示词">Copy redesign prompt</span></button>
+<a class="sub" href="https://github.com/yezhilei/prism-ui-skill/blob/main/cases/README.md" data-cn="查看需求、源码与验证记录 ↗">Briefs, source &amp; tests ↗</a></div></div>
+</section>
 <a href="skills/prism-ui/assets/immersive.html" class="feature">
 <div><small>PRODUCT STORY &nbsp; / &nbsp; WEBGL</small><h3>ORBIT 50</h3><p data-cn="滚动拆开镜组，拖动镜头，换一束光看材质。">Scroll to take the lens apart. Drag to orbit and turn the light to inspect the finish.</p>
 <span class="btn" data-cn="进入体验 ↗">Open experience ↗</span></div>
 <img loading="lazy" alt="ORBIT 50" src="immersive.png"></a>
-<div class="compare"><div><small>BEFORE &amp; AFTER</small><h3 data-cn="感受弹性">Feel the spring</h3><p data-cn="同一个开关，两种实现。切换模式，试试点击和拖动。">One switch, two implementations. Swap modes, then try clicking and dragging.</p></div>
+<div class="compare"><div><small>MOTION STUDY</small><h3 data-cn="感受弹性">Feel the spring</h3><p data-cn="同一个开关，两种实现。切换模式，试试点击和拖动。">One switch, two implementations. Swap modes, then try clicking and dragging.</p></div>
 <div class="comparison"><div class="row"><button aria-pressed="false" data-cn="基础">Basic</button><button aria-pressed="true" data-cn="弹簧">Spring</button></div>
 <button role="switch" id="switch" aria-checked="false" data-label="Toggle|切换"><span></span></button></div></div></section>
 <section class="section" id="install"><div class="tag">03 &nbsp; / &nbsp; DOCS</div><h2 data-cn="安装与使用">Get started</h2>

@@ -95,7 +95,7 @@ $('#link').onclick=()=>copy(location.href.split('#')[0]+'#demo-'+current);
 $('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];copy(t(`$prism-ui Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`$prism-ui 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`))};
 function describe(){
  const [en,zh,a,b]=demos[current-1];$('#name').textContent=t(en,zh);$('#hint').textContent=t(a+' · Original demo in Chinese.',b);
- $('#count').textContent=pad(current)+' / 36';if($('iframe'))$('iframe').title=t(en,zh)
+ $('#count').textContent=pad(current)+' / 36';if($('#screen iframe'))$('#screen iframe').title=t(en,zh)
 }
 function select(n){
  current=n;describe();
