@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0e">
+<title>Prism · 流光导航</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0e;color:#fff;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;isolation:isolate;overflow:hidden;position:relative}
+header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between}
+header{top:max(4vh,env(safe-area-inset-top));color:#c5c5ca}
+strong{font-size:19px;letter-spacing:-.6px;color:white;display:flex;align-items:center;gap:9px}
+footer{bottom:max(4vh,env(safe-area-inset-bottom));font-size:13px;color:#adadb7}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid white;outline-offset:-5px;border-radius:999px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#motion{height:44px;width:44px;border-radius:50%;border:1px solid #ffffff38;transition:background .25s}
+#motion:hover{background:#ffffff14}
+#motion:active{transform:scale(.94)}
+#motion svg{width:16px}
+canvas{position:absolute;z-index:-1;width:100%;height:min(100vh, max(400px,55vw));pointer-events:none}
+.unit{width:min(720px, max(54vw,480px),90vw,115vh);position:relative;container-type:inline-size;animation:lift .68s cubic-bezier(.2,.82,.32,1) backwards}
+@keyframes lift{from{opacity:0;transform:translateY(8cqh)}to{opacity:1;transform:none}}
+.dock{position:relative;border-radius:999px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;touch-action:none;padding:0 2%;height:max(64px,22cqw);background:linear-gradient(158deg,#dce7ff20,#22212d70 62%,#aaaabd1e);backdrop-filter:blur(22px) saturate(1.4);box-shadow:inset 0 1px 1px #fff4,inset 0 -1px 1px #ffffff17,0 15px 45px #0004;isolation:isolate}
+.dock::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;border:1px solid #ffffff21}
+.glint{position:absolute;left:0;top:0;width:32%;height:100%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 104%,#a5baffed, #5584ff69 34%,transparent 73%);transform:translateX(-6.25%);transition:transform .39s cubic-bezier(.21,.84,.28,1.06)}
+.glint:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#f5f9ffde 16%,transparent 23%) center / max(5px,1.48cqw) max(5px,1.48cqw);mask-image:radial-gradient(ellipse closest-side,#000 14%,#0008 68%,transparent 100%);transform:scale(1.1,1.15)}
+.dock button{position:relative;user-select:none}
+.dock svg{width:max(23px,6cqw);height:auto;transition:transform .32s cubic-bezier(.25,.9,.32,1.4);filter:drop-shadow(0 1px 4px #0005);pointer-events:none}
+.dock button.hot svg{transform:scale(1.22) translateY(-3%);filter:drop-shadow(0 0 10px #cde4ff88)}
+.dock button:active svg{transform:scale(.94)}
+.home{position:absolute;top:calc(100% + 7cqw);width:22%;height:clamp(3px,.73cqw,5px);background:#fff;opacity:.92;left:39%;border-radius:4px}
+@media(max-width:600px){header,footer{font-size:12px}strong{font-size:17px}.home{top:calc(100% + 10cqw)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+ <header><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-7v10M12 4v16m4.5-14v12M21 9v6" stroke-width="2.8"/></svg>Prism</strong><span>流光导航　/　<span id="label" aria-live="polite">声波</span></span></header>
+ <canvas aria-hidden="true"></canvas>
+ <div class="unit">
+  <div class="dock" role="group" aria-label="导航动效预览">
+   <div class="glint"></div>
+   <button aria-label="声波" aria-pressed="true" class="hot"><svg viewBox="0 0 24 24"><path d="M2 10v4M6 6v12M10 2v20m4-17v14m4-12v10m4-7v4"/></svg></button>
+   <button aria-label="搜索" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.3"/><path d="m15.3 15.3 6 6"/></svg></button>
+   <button aria-label="应用" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="8" rx="2.4"/><rect x="14" y="2" width="8" height="8" rx="2.4"/><rect x="2" y="14" width="8" height="8" rx="2.4"/><rect x="14" y="14" width="8" height="8" rx="2.4"/></svg></button>
+   <button aria-label="调节" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 4h20M2 12h20M2 20h20"/><g fill="white" stroke="none"><circle cx="8" cy="4" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="10" cy="20" r="2.5"/></g></svg></button>
+  </div>
+  <div class="home"></div>
+ </div>
+ <footer><span id="hint">悬停预览，点击选中</span><button id="motion" aria-label="暂停光带"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),dock=$('.dock'),keys=[...dock.querySelectorAll('button')];
+let selected=0,preview=0,drag=null;
+if(matchMedia('(pointer:coarse)').matches) $('#hint').textContent='左右滑动，松开选中';
+function show(i){
+ preview=i;
+ $('.glint').style.transform='translateX('+(75*i-6.25)+'%)';
+ keys.forEach((b,j)=>b.classList.toggle('hot',j===i));
+}
+function select(i){
+ selected=i; show(i);
+ keys.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('#label').textContent=keys[i].getAttribute('aria-label');
+}
+function indexAt(e){
+ const r=dock.getBoundingClientRect();
+ return Math.min(3,Math.max(0,Math.floor(((e.clientX-r.left)/r.width-.02)/.24)));
+}
+dock.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ drag=e.pointerId; dock.setPointerCapture(drag); show(indexAt(e));
+};
+dock.onpointermove=e=>{
+ if(e.isPrimary&&(e.pointerType==='mouse'||e.pointerId===drag))show(indexAt(e));
+};
+dock.onpointerup=e=>{if(e.pointerId===drag){drag=null;select(indexAt(e))}};
+dock.onpointercancel=()=>{drag=null;show(selected)};
+dock.onpointerleave=()=>{if(drag===null)show(selected)};
+keys.forEach((b,i)=>{
+ b.onclick=e=>{if(!e.detail)select(i)};
+ b.onfocus=()=>show(i);
+ b.onblur=()=>show(selected);
+ b.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();const j=(i+(e.key==='ArrowLeft'?3:1))%4;
+   keys[j].focus();select(j);
+  }
+ };
+});
+// 每一列用到曲线的距离算亮度，叠加细线、彩色光晕和向外散开的光幕。
+const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+const layer=document.createElement('canvas'),g=layer.getContext('2d',{alpha:false});
+let pixels,w,h,phase=0,clock=0,focus=0;
+const palette=[[30,82,255],[0,218,255],[47,255,177],[255,225,121],[255,53,129],[218,46,255],[95,123,255]];
+const profile=Array.from({length:2048},(_,i)=>Math.exp(-i/128));
+function glow(d){return profile[Math.min(2047,Math.abs(d)*128|0)]}
+function draw(){
+ const data=pixels.data,amp=Math.min(Math.max(w*.114,h*.217),h*.23),t=phase;
+ for(let x=0;x<w;x++){
+  const u=x/w,a=9.1*u-1.42-t,edge=Math.sin(Math.PI*u),s=Math.sin(a);
+  const y0=h*.5-amp* Math.pow(edge,.48)*(s+.085*Math.sin(2*a+t*.7));
+  const k=(u*4.45+2.69+t*.36+focus*.43)%palette.length,lo=Math.floor(k),mix=k-lo;
+  const c=palette[lo],n=palette[(lo+1)%palette.length];
+  const r=c[0]+(n[0]-c[0])*mix,b=c[2]+(n[2]-c[2])*mix,v=c[1]+(n[1]-c[1])*mix;
+  const strength=edge**.82*(.49+.65*s*s),spread=amp*(.18+.21*s*s);
+  for(let y=0,p=x*4;y<h;y++,p+=w*4){
+   const d=y-y0,dist=Math.abs(d);
+   const light=strength*(.40*glow(d/spread)+.64*glow(d/(amp*.088))+.66*glow(d/(amp*.028))+.25*glow((d+amp*.40*s)/(amp*.22)));
+   const core=strength*glow(dist/Math.max(.95,amp*.028))*199;
+   data[p]=11+light*r+core;data[p+1]=11+light*v+core;data[p+2]=14+light*b+core;data[p+3]=255;
+  }
+ }
+ g.putImageData(pixels,0,0);ctx.drawImage(layer,0,0,canvas.width,canvas.height);
+}
+function resize(){
+ const r=canvas.getBoundingClientRect(),scale=Math.min(1.4,960/r.width);
+ w=layer.width=Math.round(r.width*scale);h=layer.height=Math.round(r.height*scale);
+ canvas.width=Math.round(r.width);canvas.height=Math.round(r.height);drawInit();
+}
+function drawInit(){pixels=g.createImageData(w,h);draw()}
+const motion=$('#motion'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let playing=false,raf;
+function frame(now){
+ const dt=Math.min(.06,(now-clock)/1000);
+ if(dt>=.022){clock=now;phase+=dt*1.38;focus+=(preview-focus)*(1-Math.exp(-5*dt));draw()}
+ raf=requestAnimationFrame(frame);
+}
+function play(on){
+ playing=on;cancelAnimationFrame(raf);clock=performance.now();
+ motion.setAttribute('aria-label',on?'暂停光带':'播放光带');
+ motion.querySelector('path').setAttribute('d',on?'M8 5v14M16 5v14':'M6 4L19 12 6 20Z');
+ if(on)raf=requestAnimationFrame(frame);
+}
+motion.onclick=()=>play(!playing);reduced.onchange=()=>play(!reduced.matches);
+window.onresize=resize;resize();play(!reduced.matches);
+</script>
+</html>

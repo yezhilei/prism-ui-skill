@@ -1,0 +1,35 @@
+/* 可选起点。将 data-prism 放到组件根节点，按项目主题改色。 */
+[data-prism] {
+  --p-bg: #f7f8fa;
+  --p-panel: #ffffff;
+  --p-ink: #17202c;
+  --p-muted: #505c6e;
+  --p-action: #174ac5;
+  --p-danger: #ac2532;
+  --p-ring: #1659d0;
+  --p-inline: .5rem;
+  --p-inset: 1rem;
+  --p-group: 1.5rem;
+  --p-gutter: clamp(1rem, 4vw, 3rem);
+  --p-radius: .75rem;
+  --p-hit: 2.75rem;
+  --p-body: 1rem;
+  --p-title: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  --p-leading: 1.55;
+  --p-fast: 150ms;
+  --p-shift: 280ms;
+  --p-ease: cubic-bezier(.2,.7,.2,1);
+}
+[data-prism][data-theme="dark"] {
+  --p-bg: #101217;
+  --p-panel: #1a202a;
+  --p-ink: #f5f7fb;
+  --p-muted: #bac5d6;
+  --p-action: #9cbcff;
+  --p-danger: #ff9b9b;
+  --p-ring: #96c6ff;
+}
+[data-prism] :focus-visible { outline: 3px solid var(--p-ring); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-prism] { --p-fast: 0ms; --p-shift: 0ms; }
+}

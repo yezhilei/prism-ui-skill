@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism UI · 交互实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0e12;color:#f8fafb;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;--mint:#adf3d6;--line:#ffffff1c;--muted:#a8afb9}
+header,nav,main{max-width:1190px;margin:auto;padding:0 clamp(16px,4vw,56px)}header{display:flex;align-items:center;justify-content:space-between;padding-block:32px}
+b.logo{display:flex;align-items:center;gap:12px;font-size:21px;letter-spacing:-.7px}
+.logo:before{content:"";width:28px;height:24px;background:repeating-linear-gradient(90deg,var(--mint) 0 4px,transparent 4px 8px);transform:skewX(-22deg);margin-left:6px}
+small,#count,aside{color:var(--muted);font:12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:1px}
+button,a,summary,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 16px;min-height:44px;background:#ffffff09;text-decoration:none;transition:background .18s,transform .18s}
+button:hover,a:hover{background:#ffffff19}button:active{transform:scale(.96)}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}nav button{font-size:14px;color:#bec4cd;padding:9px 4px;background:none;border-color:transparent}nav button[aria-pressed=true],.cta{background:var(--mint);color:#112f24;font-weight:650}.cta:hover{background:#d2ffeb}
+main{padding-block:28px}section{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;border:1px solid var(--line);border-radius:24px;min-height:clamp(390px,56vh,660px);padding:24px 18px;background:radial-gradient(ellipse at 50% 36%,#202631 0%,#14171e 55%,#101216);text-align:center}
+footer,.row,.line{display:flex;align-items:center;gap:12px}footer,.line{justify-content:space-between}footer{padding:24px 0}h1{font-size:clamp(22px,3vw,30px);margin:0}p{margin:5px 0;color:#bac3d0}footer button{width:46px;padding:0;font-size:20px}
+.row{justify-content:center;flex-wrap:wrap}.stack{display:grid;gap:10px;width:min(100%,430px)}.panel,.line,details{border:1px solid var(--line);background:linear-gradient(#2c303a,#1d2028);border-radius:16px;padding:14px 18px}
+.line{gap:6px}.line button{padding:5px 12px;min-width:44px}.line span:first-child{flex:1;text-align:left}.line i{color:var(--mint);font-style:normal}
+.art{position:relative;overflow:hidden;isolation:isolate;background:#27151a;--tone:#ff9a56;--lit:#fff7bf}
+.art:before{content:"";position:absolute;z-index:-1;inset:-70%;background:repeating-radial-gradient(ellipse at 45% 52%,#110e15 0%,#371e24 3%,var(--tone) 6%,var(--lit) 7%,var(--tone) 7.8%,#1e0e1a 10%,var(--tone) 11%,#100b14 13%);transform:rotate(-38deg) scaleY(.53) skewX(26deg);filter:blur(1px)}
+.blue{--tone:#456eff;--lit:#d5fcff}.green{--tone:#029f9a;--lit:#cbffea}
+.album{display:grid;grid-template-columns:minmax(0,1fr) 0fr;max-width:100%;width:220px;padding:12px;transition:width .48s,grid-template-columns .48s}
+.album .art{height:190px;border-radius:12px}.album .info{min-width:0;overflow:hidden;align-content:center;white-space:nowrap}.album.open{width:460px;grid-template-columns:minmax(0,1fr) 1fr}
+.tools{display:flex;gap:var(--gap,8px);align-items:center;transition:gap .28s}.tools button{width:clamp(44px,10vw,84px);height:clamp(50px,10vw,84px);padding:0;border-radius:26%;font-size:28px;background:radial-gradient(ellipse at 40% 120%,var(--c),transparent 65%),#282c33;transition:transform .32s cubic-bezier(.2,.9,.3,1.4)}
+.tools button:is(:hover,:focus-visible,[aria-pressed=true]){transform:translateY(-16px) scale(1.07)}
+.bars{display:flex;align-items:center;gap:clamp(2px,1vw,9px);height:160px;width:min(570px,100%)}.bars i{flex:1;height:var(--h);background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffffb3 3px 6px),linear-gradient(#abc9ff,#004ace 50%,#abc9ff);mask:repeating-linear-gradient(#000 0 4px,transparent 4px 7px);animation:beat 1.3s infinite alternate ease-in-out;animation-delay:var(--d)}
+@keyframes beat{to{height:20%}}.paused i{animation-play-state:paused}
+input{accent-color:var(--mint);width:min(100%,360px);min-height:44px}
+#density{transition:gap .3s}.grid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));width:min(100%,670px)}
+.grid button{height:clamp(114px,22vw,240px);margin:2px;align-items:end;justify-content:start;padding:8px;text-shadow:0 1px 5px #000;background-color:#17121c}
+.compare{width:min(100%,490px);height:210px;border-radius:17px}.compare .blue{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+summary{text-align:left;min-height:44px;align-content:center}details p{text-align:left}
+progress{width:min(100%,380px);accent-color:var(--mint);height:18px}
+dialog{color:inherit;background:#191c22;border:1px solid #555b65;border-radius:18px;width:min(90vw,380px);padding:24px}dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
+dialog .stack{margin-top:16px}.dragging{opacity:.45}
+@media(max-width:700px){nav{grid-template-columns:repeat(3,1fr)}header{padding-block:18px}nav button{font-size:13px}main{padding-top:16px}section{padding-inline:12px;min-height:340px}footer{align-items:start;flex-wrap:wrap}footer .row{margin-left:auto}.album.open{grid-template-columns:1fr;gap:10px;width:220px}.album:not(.open) .info{height:0}.line{padding:8px}.tools{gap:min(var(--gap,8px),max(5px,calc((100vw - 280px)/4)))}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+</style>
+<header><b class="logo">Prism UI</b><small>INTERACTION LAB</small></header>
+<nav aria-label="选择交互"></nav>
+<main><section id="stage" aria-label="交互演示"></section>
+<footer><div aria-live="polite"><aside id="count"></aside><h1></h1><p id="hint"></p></div><div class="row"><button id="prev" aria-label="上一组">←</button><button id="next" aria-label="下一组">→</button></div></footer></main>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage'),nav=$('nav'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const names=['流光导航','播放器展开','图标浮起','动态波形','列表密度','弹性栅格','前后对比','拖拽排序','折叠详情','进度反馈','命令面板','撤销操作'];
+const hints=['打开独立全屏示例，试试滑动和方向键。','展开封面查看信息。仅演示界面，无音频。','悬停或选择工具，拖动下方滑块调节间距。','切换模拟波形的运动状态，数据由公式生成。','切换间距，保留当前选中项。','选择一张封面，观察 24 栏如何重新分配。','拖动滑块或按方向键，比较两种色调。','拖动条目，或用上下按钮改变顺序。','展开一个条目，查看它的设计依据。','逐步推进本地模拟任务，可随时重置。','打开面板后选择目标，按 Esc 取消。','归档示例条目，再撤销恢复。仅影响当前演示。'];
+let current=0,dispose=()=>{};
+const note=()=>'<output role="status"></output>';
+function show(i){
+ dispose();dispose=()=>{};current=(i+12)%12;
+ [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===current));
+ $('h1').textContent=names[current];$('#hint').textContent=hints[current];$('#count').textContent=String(current+1).padStart(2,'0')+' / 12';
+ stage.replaceChildren();views[current]();
+ if(!reduced.matches)stage.animate([{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:210});
+}
+const views=[
+()=>{
+ stage.innerHTML='<div class="tools"><button style="--c:#00a4df" aria-label="打开流光导航">≋</button><button style="--c:#bb5299" aria-label="打开流光导航">⌕</button><button style="--c:#7068e4" aria-label="打开流光导航">⊞</button><button style="--c:#21ba88" aria-label="打开流光导航">☷</button></div><a class="cta" href="dock.html">体验全屏导航 ↗</a>';
+ stage.querySelectorAll('button').forEach(b=>b.onclick=()=>location.href='dock.html');
+},
+()=>{
+ stage.innerHTML='<div class="panel album"><div class="art"></div><div class="info" inert><small>01 / PRISM</small><h2>余晖</h2><p>琥珀系列</p></div></div><button aria-expanded="false">展开播放器</button>';
+ const b=stage.querySelector('button');b.onclick=()=>{const open=$('.album').classList.toggle('open');$('.info').inert=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'收起播放器':'展开播放器'};
+},
+()=>{
+ stage.innerHTML='<div class="tools"></div><input type="range" min="4" max="24" value="8" aria-label="图标间距">'+note();
+ const group=$('.tools'),r=$('input');let selected='主页';
+ const report=()=>{$('output').textContent=selected+' · '+getComputedStyle(group).gap};
+ ['主页','网格','收藏','时间','选项'].forEach((label,j)=>{const b=document.createElement('button');b.textContent=['⌂','⊞','☆','◷','☷'][j];b.style.setProperty('--c',['#259fe8','#9f75d9','#fc5186','#df941a','#2ab490'][j]);b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',!j);group.append(b);b.onclick=()=>{selected=label;[...group.children].forEach(x=>x.setAttribute('aria-pressed',x===b));report()}});
+ r.oninput=()=>{group.style.setProperty('--gap',r.value+'px');report()};group.ontransitionend=report;report();
+},
+()=>{
+ stage.innerHTML='<div class="bars" aria-hidden="true"></div><button>暂停波形</button>';
+ for(let j=0;j<31;j++){const a=document.createElement('i');a.style.setProperty('--h',Math.round(30+67*Math.abs(Math.sin(j*.19)*Math.cos(j*.55)))+'%');a.style.setProperty('--d',-j*.29+'s');$('.bars').append(a)}
+ const b=stage.querySelector('button');let paused=false;
+ function sync(){b.disabled=reduced.matches;$('.bars').classList.toggle('paused',paused);b.textContent=reduced.matches?'已按系统偏好静止':paused?'继续波形':'暂停波形'}
+ b.onclick=()=>{paused=!paused;sync()};reduced.addEventListener('change',sync);dispose=()=>reduced.removeEventListener('change',sync);sync();
+},
+()=>{
+ stage.innerHTML='<div class="stack" id="density"></div><button id="toggle" aria-pressed="false">宽松间距</button>';
+ ['晨雾','潮汐','晚风'].forEach((x,j)=>{const b=document.createElement('button');b.className='line';b.textContent=x;b.onclick=()=>[...$('#density').children].forEach(v=>{v.setAttribute('aria-pressed',v===b);v.style.color=v===b?'var(--mint)':'white';v.textContent=v.textContent.replace(' ✓','')+(v===b?' ✓':'')});$('#density').append(b);if(j===1)b.click()});
+ const b=$('#toggle');b.onclick=()=>{const wide=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',wide);$('#density').style.gap=wide?'16px':'8px'};$('#density').style.gap='8px';
+},
+()=>{
+ stage.innerHTML='<div class="grid"></div>'+note();
+ const g=$('.grid');
+ ['霞','澜','森'].forEach((x,j)=>{let b=document.createElement('button');g.append(b);b.className='art '+['','blue','green'][j];b.textContent=x;b.onclick=()=>{
+ const all=[...g.children];all.forEach(v=>v.getAnimations().forEach(a=>a.cancel()));const before=all.map(v=>v.getBoundingClientRect());
+ all.forEach(v=>{v.style.gridColumn='span '+(v===b?12:6);v.setAttribute('aria-pressed',v===b)});
+ const after=all.map(v=>v.getBoundingClientRect());
+ if(!reduced.matches)all.forEach((v,k)=>{v.style.transformOrigin='left';v.animate([{transform:'translateX('+(before[k].left-after[k].left)+'px) scaleX('+before[k].width/after[k].width+')'},{transform:'none'}],{duration:300,easing:'ease-out'})});
+ $('output').textContent=all.map(v=>v===b?12:6).join(' + ')+' = 24';}});
+ g.firstChild.click();
+},
+()=>{
+ stage.innerHTML='<div class="art compare"><div class="art blue"></div></div><input type="range" aria-label="蓝色占比" value="50">'+note();
+ const r=$('input');r.oninput=()=>{$('.blue').style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';$('output').textContent='蓝色 '+r.value+'%'};r.oninput();
+},
+()=>{
+ stage.innerHTML='<div class="stack" id="sort"></div>'+note();
+ const list=$('#sort');let drag=null;
+ function update(){[...list.children].forEach((r,i)=>{r.children[1].disabled=i===0;r.children[2].disabled=i===2});$('output').textContent=[...list.children].map(r=>r.firstChild.textContent).join(' → ')}
+ function move(row,i){const rows=[...list.children];if(i<0||i>=rows.length)return;row.remove();list.insertBefore(row,list.children[i]||null);update();row.querySelector('button:not(:disabled)').focus()}
+ for(const label of ['草图','配色','交付']){const r=document.createElement('div');r.className='line';r.draggable=true;r.innerHTML='<span>'+label+'</span><button aria-label="上移'+label+'">↑</button><button aria-label="下移'+label+'">↓</button>';list.append(r);
+ r.ondragstart=e=>{drag=r;e.dataTransfer.setData('text/plain',label);r.classList.add('dragging')};r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();if(drag)move(drag,[...list.children].indexOf(r));r.classList.remove('dragging');if(drag)drag.classList.remove('dragging');drag=null};r.ondragend=()=>{r.classList.remove('dragging');drag=null};
+ [1,2].forEach(k=>r.children[k].onclick=()=>move(r,[...list.children].indexOf(r)+(k===1?-1:1)))}update();
+},
+()=>{
+ stage.innerHTML='<div class="stack"><details name="guide" open><summary>为什么要留安全区？</summary><p>让底部操作避开系统手势区域。</p></details><details name="guide"><summary>如何确定断点？</summary><p>把内容逐步收窄，观察哪里开始拥挤或遮挡。</p></details><details name="guide"><summary>动效关闭后怎么办？</summary><p>直接显示终态，用文字和选中标记反馈结果。</p></details></div>';
+},
+()=>{
+ stage.innerHTML='<progress aria-label="模拟进度" max="100" value="0"></progress>'+note()+'<div class="row"><button id="step" class="cta">下一步</button><button id="reset">重置</button></div>';
+ const p=$('progress');function set(v){p.value=v;$('output').textContent=['准备','读取','处理','检查','完成'][v/25]+' · '+v+'%';$('#step').disabled=v===100}
+ $('#step').onclick=()=>set(p.value+25);$('#reset').onclick=()=>set(0);set(0);
+},
+()=>{
+ stage.innerHTML='<button class="cta" id="open">打开命令面板</button><dialog aria-labelledby="title"><b id="title">前往示例</b><div class="stack"><button data-to="5">弹性栅格</button><button data-to="7">拖拽排序</button><button id="close">取消</button></div></dialog>';
+ const d=$('dialog');$('#open').onclick=()=>d.showModal();$('#close').onclick=()=>d.close();d.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{d.close();show(Number(b.dataset.to));nav.children[current].focus()});
+},
+()=>{
+ stage.innerHTML='<div class="stack"><div id="item" class="line"><span>初版草图</span><button>归档</button></div><button id="undo" hidden>撤销归档</button></div>'+note();
+ const item=$('#item'),b=item.querySelector('button'),undo=$('#undo');function set(v){item.hidden=v;undo.hidden=!v;$('output').textContent=v?'已归档初版草图':'初版草图已恢复';(v?undo:b).focus()}
+ b.onclick=()=>set(true);undo.onclick=()=>set(false);
+}];
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);nav.append(b)});
+$('#next').onclick=()=>show(current+1);$('#prev').onclick=()=>show(current-1);show(1);
+</script>
+<style>[hidden]{display:none!important}</style>
+</html>
+
