@@ -1,0 +1,110 @@
+# <img src="site/prism.svg" width="34" alt=""> Prism UI
+
+[English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#安装到-codex)
+
+为 Codex 网页开发准备的中文技能。根据已有前端项目、用户任务和可用空间选择设计体系，生成可复用的样式变量与可操作组件，再用浏览器检查关键状态。
+
+**6 套设计规范 · 36 组交互 · 无需前端构建即可试用示例**
+
+[![拖动三维扭结，切换材质，选择交互示例](site/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/)
+
+[流光导航](https://yezhilei.github.io/prism-ui-skill/#demo-1) · [层叠画册](https://yezhilei.github.io/prism-ui-skill/#demo-13) · [小球碰撞](https://yezhilei.github.io/prism-ui-skill/#demo-22) · [共享元素](https://yezhilei.github.io/prism-ui-skill/#demo-26) · [镜组拆解](https://yezhilei.github.io/prism-ui-skill/#demo-32)
+
+点击任一效果即可在线试用。选中喜欢的交互，点「复制提示词」，安装技能后粘贴到 Codex。链接按钮可分享当前示例。
+
+## 先试效果
+
+[下载完整 ZIP](https://github.com/yezhilei/prism-ui-skill/archive/refs/heads/main.zip)，解压后进入 `skills/prism-ui/assets`，双击 HTML 即可离线体验。GitHub 文件页面显示源代码。请保留同目录的 JS 文件。
+
+1. [沉浸滚动与 3D 交互 29–36](skills/prism-ui/assets/immersive.html) → 打开 `immersive.html`，滚动拆解 ORBIT 50 概念镜头。横拖旋转、切换材质、缩放和调整光照，也能点章节直达。
+2. [物理交互与页面转场 21–28](skills/prism-ui/assets/motion.html) → 打开 `motion.html`，选择共享元素、双向推入或圆形揭幕，再点作品。用 Esc 或浏览器后退返回。往下滑可以甩动小球、拖动开关和调节数字。
+3. [按钮与手势 13–20](skills/prism-ui/assets/studio.html) → 打开 `studio.html`，试试可取消的生成按钮、保存失败重试和浮动工具菜单。
+4. [基础交互 01–12](skills/prism-ui/assets/lab.html) → 打开 `lab.html`，或单独体验 [流光导航](skills/prism-ui/assets/dock.html)。
+
+### 沉浸式滚动与三维展示
+
+[![ORBIT 50 的 WebGL 镜组拆解](immersive.png)](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/immersive.html)
+
+[接入指南和最小示例](skills/prism-ui/references/immersive.md) · [滚动及轨道控制](skills/prism-ui/assets/immersive.js) · [镜头模型和着色器](skills/prism-ui/assets/optic.js) · [场景逻辑](skills/prism-ui/assets/showcase.js)
+
+| 阶段 | 机制 |
+| --- | --- |
+| 29–32 沉浸式滚动 | 固定舞台分章、分层视差、滚动视角轨道、可逆拆解 |
+| 33–36 三维交互 | 轨道旋转、局部缩放、材质换色、可控光照 |
+
+演示使用程序生成的三维几何与纹理，无外部模型或在线依赖。保留同目录的三个 JS 文件。设备不支持 WebGL 时提供二维结构图，旋转和调光会停用。减少动态效果与短横屏模式下用按钮选章。镜头是原创概念模型，标记和光学效果仅用于展示。
+
+<details>
+<summary>查看物理交互与页面转场预览</summary>
+
+![物理交互与页面转场](motion.png)
+
+</details>
+
+### 复用物理交互与页面转场
+
+[接入指南和可运行示例](skills/prism-ui/references/physics.md) · [运动工具](skills/prism-ui/assets/motion.js) · [演示逻辑](skills/prism-ui/assets/playground.js)
+
+物理交互包含弹簧开关、圆盘碰撞、惯性选值、越界回弹和磁吸按钮。三种转场演示同一文档中的画廊与详情视图，支持地址直达、历史导航、焦点恢复和减少动态效果。实际跨文档或异步框架路由需按项目调整。
+
+<details>
+<summary>查看按钮与手势预览</summary>
+
+![八个按钮与手势组件](studio.png)
+
+</details>
+
+| 适用场景 | 可以试的交互 |
+| --- | --- |
+| 作品集与媒体页面 | 流光导航、播放器展开、图标浮起、动态波形 |
+| 后台与协作工具 | 列表密度、弹性栅格、拖拽排序、命令面板 |
+| 商品展示与工作流程 | 前后对比、折叠详情、进度反馈、撤销操作 |
+| 媒体与创作 | 层叠画册、液态收藏、弹性调光、浮动工具菜单 |
+| 任务与状态 | 按钮内进度、变形输入框、保存与重试、长按解锁 |
+
+## 单独使用按钮与手势组件
+
+把 [interactions.js](skills/prism-ui/assets/interactions.js) 放在网页旁边，下面两行就能嵌入收藏按钮。组件在浏览器本地运行，可以同时放多份。
+
+```html
+<prism-demo kind="magnet" bare></prism-demo>
+<script src="./interactions.js"></script>
+```
+
+查看 [选型表、事件接口和 6 条 X 灵感出处](skills/prism-ui/references/controls.md)。生成壁纸会在本地绘制实际 PNG，可取消或下载。保存与重试使用模拟请求，刷新会清空演示状态。长按解锁只用于界面反馈。
+
+<details>
+<summary>查看基础交互示例</summary>
+
+![24 栏交互示例](preview.png)
+
+</details>
+
+## 安装到 Codex
+
+已有 Codex 的用户可以在对话框发送下面这句话。
+
+> 请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到我的用户技能目录，并核对文件。
+
+也可将解压后的整个 `skills/prism-ui` 文件夹复制到用户目录的 `.agents/skills/` 下，保留 agents、references 和 assets。已有同名目录请先核对版本，避免重复安装。打开新会话，在技能列表里搜索 `prism-ui`，未显示时重启 Codex。参阅 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+
+## 什么时候用
+
+允许自动选择。直接描述网页需求即可，是否调用由 Codex 根据上下文判断。要指定这套规则，在任务前加 `$prism-ui`。
+
+- `$prism-ui 做一个耳机产品页，用滚动展示结构拆解，支持拖动旋转、换色与调光。手机保留纵向滚动，低性能设备提供结构图。`
+- `$prism-ui 为我的作品集添加共享元素转场，进入详情时放大封面，返回时恢复焦点和位置。支持减少动态效果。`
+- `$prism-ui 给设置页做一个可横拖的弹簧开关，支持键盘、取消拖动和快速反转。`
+- `$prism-ui 给我的作品集加入层叠画册与液态收藏，保留现有风格，支持键盘与减少动态效果。`
+- `$prism-ui 做一个摄影作品集，用前后对比展示调色效果，手机上能滑动，桌面能用方向键。`
+- `$prism-ui 在现有后台增加紧凑和舒适两种列表密度，保持原有筛选、排序与选中状态。`
+- `$prism-ui 给我的项目页加一个命令面板，用 Esc 关闭并检查焦点返回。沿用现有主题。`
+
+## 工作方式
+
+1. [选主体系](skills/prism-ui/references/systems.md)。Apple HIG、Material Design 3、IBM Carbon、Microsoft Fluent 2、Ant Design 和 Atlassian。逐条链接官方出处，区分原始原则与 Web 实现建议。
+2. [记录设计决策](skills/prism-ui/references/design.md)，按需采用 [CSS 变量](skills/prism-ui/assets/tokens.css)。优先保留原项目的设计语言和技术栈。
+3. [按操作选交互](skills/prism-ui/references/motion.md)，覆盖触控、键盘与减少动态效果。
+4. [在浏览器验收](skills/prism-ui/references/qa.md)，检查窄屏、内容溢出、关键状态和恢复路径。
+
+灵感来自 [这则设计规范与动效演示](https://x.com/2363yzzy/status/2136672098303267135)。本项目是独立整理的非官方工具，未打包原视频或各厂商的组件库。播放器不含音频，波形与任务进度为本地模拟。示例只演示前端状态，不连接账户、上传服务或业务后台。
