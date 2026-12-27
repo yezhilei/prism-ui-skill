@@ -294,7 +294,7 @@ class PrismDemo extends HTMLElement{
   root.innerHTML=`<style>${base}article{--bg:${demo.bg}}${demo.css}
    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
    @media(forced-colors:active){button,a{border:1px solid ButtonText}.liquid{display:none}input[type=range]{appearance:auto}}
-   </style><article aria-label="${demo.title}"><header><b>${demo.title}</b><small>${num} / 28</small></header><div class="center">${demo.html}</div><footer>${demo.hint}</footer></article>`;
+   </style><article aria-label="${demo.title}"><header><b>${demo.title}</b><small>${num} / 36</small></header><div class="center">${demo.html}</div><footer>${demo.hint}</footer></article>`;
   const emit=detail=>this.dispatchEvent(new CustomEvent('prism-change',{detail:{kind,...detail},bubbles:true,composed:true}));
   this.cleanup=demo.init({$:s=>root.querySelector(s),emit,host:this})
  }

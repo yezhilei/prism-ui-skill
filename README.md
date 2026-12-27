@@ -2,17 +2,36 @@
 
 为 Codex 网页开发准备的中文技能。根据已有前端项目、用户任务和可用空间选择设计体系，生成可复用的样式变量与可操作组件，再用浏览器检查关键状态。
 
-**6 套设计规范 · 28 组交互 · 无需前端构建即可试用示例**
+**6 套设计规范 · 36 组交互 · 无需前端构建即可试用示例**
 
-![物理交互与页面转场](motion.png)
+![ORBIT 50 的 WebGL 镜组拆解](immersive.png)
 
 ## 先试效果
 
 [下载完整 ZIP](https://github.com/yezhilei/prism-ui-skill/archive/refs/heads/main.zip)，解压后进入 `skills/prism-ui/assets`，双击 HTML 即可离线体验。GitHub 文件页面显示源代码。请保留同目录的 JS 文件。
 
-1. [物理交互与页面转场 21–28](skills/prism-ui/assets/motion.html) → 打开 `motion.html`，选择共享元素、双向推入或圆形揭幕，再点作品。用 Esc 或浏览器后退返回。往下滑可以甩动小球、拖动开关和调节数字。
-2. [按钮与手势 13–20](skills/prism-ui/assets/studio.html) → 打开 `studio.html`，试试可取消的生成按钮、保存失败重试和浮动工具菜单。
-3. [基础交互 01–12](skills/prism-ui/assets/lab.html) → 打开 `lab.html`，或单独体验 [流光导航](skills/prism-ui/assets/dock.html)。
+1. [沉浸滚动与 3D 交互 29–36](skills/prism-ui/assets/immersive.html) → 打开 `immersive.html`，滚动拆解 ORBIT 50 概念镜头。横拖旋转、切换材质、缩放和调整光照，也能点章节直达。
+2. [物理交互与页面转场 21–28](skills/prism-ui/assets/motion.html) → 打开 `motion.html`，选择共享元素、双向推入或圆形揭幕，再点作品。用 Esc 或浏览器后退返回。往下滑可以甩动小球、拖动开关和调节数字。
+3. [按钮与手势 13–20](skills/prism-ui/assets/studio.html) → 打开 `studio.html`，试试可取消的生成按钮、保存失败重试和浮动工具菜单。
+4. [基础交互 01–12](skills/prism-ui/assets/lab.html) → 打开 `lab.html`，或单独体验 [流光导航](skills/prism-ui/assets/dock.html)。
+
+### 沉浸式滚动与三维展示
+
+[接入指南和最小示例](skills/prism-ui/references/immersive.md) · [滚动及轨道控制](skills/prism-ui/assets/immersive.js) · [镜头模型和着色器](skills/prism-ui/assets/optic.js) · [场景逻辑](skills/prism-ui/assets/showcase.js)
+
+| 阶段 | 机制 |
+| --- | --- |
+| 29–32 沉浸式滚动 | 固定舞台分章、分层视差、滚动视角轨道、可逆拆解 |
+| 33–36 三维交互 | 轨道旋转、局部缩放、材质换色、可控光照 |
+
+演示使用程序生成的三维几何与纹理，无外部模型或在线依赖。保留同目录的三个 JS 文件。设备不支持 WebGL 时提供二维结构图，旋转和调光会停用。减少动态效果与短横屏模式下用按钮选章。镜头是原创概念模型，标记和光学效果仅用于展示。
+
+<details>
+<summary>查看物理交互与页面转场预览</summary>
+
+![物理交互与页面转场](motion.png)
+
+</details>
 
 ### 复用物理交互与页面转场
 
@@ -65,6 +84,7 @@
 
 允许自动选择。直接描述网页需求即可，是否调用由 Codex 根据上下文判断。要指定这套规则，在任务前加 `$prism-ui`。
 
+- `$prism-ui 做一个耳机产品页，用滚动展示结构拆解，支持拖动旋转、换色与调光。手机保留纵向滚动，低性能设备提供结构图。`
 - `$prism-ui 为我的作品集添加共享元素转场，进入详情时放大封面，返回时恢复焦点和位置。支持减少动态效果。`
 - `$prism-ui 给设置页做一个可横拖的弹簧开关，支持键盘、取消拖动和快速反转。`
 - `$prism-ui 给我的作品集加入层叠画册与液态收藏，保留现有风格，支持键盘与减少动态效果。`
