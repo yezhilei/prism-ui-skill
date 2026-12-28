@@ -14,9 +14,11 @@
 
 ## 32 秒演示短片
 
-[![Prism UI 演示视频](launch/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/#film)
+[![Prism UI 演示视频](launch/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/#film-zh)
 
-[分章观看与试玩](https://yezhilei.github.io/prism-ui-skill/#film) · [横版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [竖版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [图文与发布素材](launch/README.md)
+[分章观看与试玩](https://yezhilei.github.io/prism-ui-skill/#film-zh) · [全英文 MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui-en.mp4) · [中文横版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [竖版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [图文与发布素材](launch/README.md)
+
+三版都有配乐和交互音效，无旁白。英文版连控件和案例界面都已翻译。也可以在[弹簧开关](https://yezhilei.github.io/prism-ui-skill/#spring)打开音效试试。
 
 ## 行业案例与真实页面对比
 
@@ -101,6 +103,10 @@
 
 </details>
 
+## 其他开发工具
+
+[跨工具安装脚本和验证方法](COMPATIBILITY.md)覆盖 Codex、Claude Code、Cursor 和 GitHub Copilot。四种目录安装均通过测试，客户端实际调用目前仅验证了 Codex。[许可和素材说明](NOTICE.md)
+
 ## 安装到 Codex
 
 已有 Codex 的用户可以在对话框发送下面这句话。
@@ -128,4 +134,4 @@
 3. [按操作选交互](skills/prism-ui/references/motion.md)，覆盖触控、键盘与减少动态效果。
 4. [在浏览器验收](skills/prism-ui/references/qa.md)，检查窄屏、内容溢出、关键状态和恢复路径。
 
-灵感来自 [这则设计规范与动效演示](https://x.com/2363yzzy/status/2136672098303267135)。本项目是独立整理的非官方工具，未打包原视频或各厂商的组件库。播放器不含音频，波形与任务进度为本地模拟。示例只演示前端状态，不连接账户、上传服务或业务后台。
+灵感来自 [这则设计规范与动效演示](https://x.com/2363yzzy/status/2136672098303267135)。本项目是独立整理的非官方工具，未打包原视频或各厂商的组件库。波形示例中的模拟播放器不含音频，波形与任务进度为本地模拟。示例只演示前端状态，不连接账户、上传服务或业务后台。

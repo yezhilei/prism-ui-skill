@@ -160,7 +160,36 @@ new IntersectionObserver(([e],o)=>{if(e.isIntersecting){start();o.disconnect()}}
 const sw=$('#switch'),thumb=sw.firstElementChild,motion=matchMedia('(prefers-reduced-motion:reduce)');
 let spring=true,grab=null,offset=0;
 function move(x){offset=x;thumb.style.transform='translateX('+x+'px)'}
+// 仅用户主动打开时创建音频上下文。声音对应吸附到新位置的瞬间。
+const soundButton=$('#switch-sound');
+let ctx;
+if(!window.AudioContext)soundButton.hidden=true;
+function latch(on){
+ if(!ctx||soundButton.getAttribute('aria-pressed')!=='true')return;
+ const now=ctx.currentTime;
+ for(const [hz,delay,level] of [[on?1680:1250,0,.065],[on?428:320,.019,.095]]){
+  const tone=ctx.createOscillator(),gain=ctx.createGain(),start=now+delay;
+  tone.frequency.setValueAtTime(hz,start);
+  tone.frequency.exponentialRampToValueAtTime(hz*.64,start+.04);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(level,start+.002);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.055);
+  tone.connect(gain).connect(ctx.destination);
+  tone.start(start);tone.stop(start+.06)
+ }
+}
+soundButton.onclick=async()=>{
+ if(soundButton.getAttribute('aria-pressed')==='true'){
+  soundButton.setAttribute('aria-pressed','false');return
+ }
+ try{
+  ctx??=new AudioContext();
+  await ctx.resume();
+  soundButton.setAttribute('aria-pressed','true');latch(true)
+ }catch{soundButton.disabled=true;soundButton.textContent=t('Sound unavailable','音频不可用')}
+};
 function commit(on){
+ if(on!==enabled())latch(on);
  sw.setAttribute('aria-checked',on);
  thumb.style.transition=spring&&!motion.matches?'transform .48s cubic-bezier(.25,1.7,.36,1)':'none';move(on?52:0)
 }

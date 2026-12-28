@@ -1,12 +1,12 @@
 # Prism UI · 发布素材 / Media kit
 
-[32 秒横版 / Landscape](prism-ui.mp4) · [竖版 / Portrait](vertical.mp4) · [封面 / Cover](cover.jpg) · [互动演示 / Live demos](https://yezhilei.github.io/prism-ui-skill/#play)
+[English film](prism-ui-en.mp4) · [English cover](cover-en.jpg) · [中文横版 / Chinese](prism-ui.mp4) · [中文竖版 / Chinese portrait](vertical.mp4) · [封面 / Cover](cover.jpg) · [互动演示 / Live demos](https://yezhilei.github.io/prism-ui-skill/#play)
 
 ## X
 
 [中文主帖](X-ZH.txt) · [English post](X-EN.txt) · [中英文跟帖 / Replies](X-replies.txt)
 
-分别发布两条主帖，配横版视频。第一条回复可以附上对应语言的仓库链接和提问。视频中的中英文标题适合静音播放。
+英文帖搭配 prism-ui-en.mp4，中文帖搭配 prism-ui.mp4。第一条回复可以附上对应语言的仓库链接和提问。视频中的中英文标题适合静音播放。
 
 ## 小红书
 
@@ -18,6 +18,6 @@
 
 ## 演示范围
 
-影片使用项目的 WebGL 模型、浏览器中的物理控件和案例页面。镜头轨迹、字幕、转场、指针和时间节奏为演示而编排。案例片段切换的是浏览器实际渲染的操作状态。前后对比呈现同一开发过程中的两版实作，详见[案例记录](../cases/README.md)。影片没有音轨。
+影片使用项目的 WebGL 模型、浏览器中的物理控件和案例页面。镜头轨迹、字幕、转场、指针和时间节奏为演示而编排。案例片段切换的是浏览器实际渲染的操作状态。前后对比呈现同一开发过程中的两版实作，详见[案例记录](../cases/README.md)。三版都有原创配乐、转场与交互音效，无旁白。[素材说明](../NOTICE.md)
 
-The silent films combine the project's WebGL scenes, live controls and browser-rendered page states with editorial titles, camera moves and transitions. Case studies use fictional data and AI-generated product and cabin imagery. See [the comparison method](../cases/README.md).
+The three films use instrumental music and synchronized UI effects without narration. They combine the project's WebGL scenes, live controls and browser-rendered page states with editorial titles, camera moves and transitions. Case studies use fictional data and AI-generated product and cabin imagery. See [the comparison method](../cases/README.md).

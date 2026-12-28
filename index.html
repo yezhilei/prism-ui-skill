@@ -39,14 +39,19 @@
 <section id="film">
 <div class="panel"><div class="player"><video controls playsinline preload="none" poster="launch/cover.jpg" aria-label="Prism UI · 32 s" src="launch/prism-ui.mp4"><a href="launch/prism-ui.mp4">MP4</a></video></div>
 <div class="notes">
-<div class="tag">PRISM UI　/　00:32</div><h2 data-cn="看完，动手试试">Watch &amp; try</h2>
+<div class="tag" data-cn="00:32　/　配乐与交互音效">00:32　/　Music &amp; sound design</div><h2 data-cn="看完，动手试试">Watch &amp; try</h2>
+<div class="cuts" role="group" aria-label="Film edition / 短片版本">
+<button data-cut="en" lang="en">English</button>
+<button data-cut="zh" lang="zh-CN">中文</button>
+<button data-cut="vertical" data-cn="中文竖版">中文 9:16</button>
+</div>
 <div class="cue"><button data-at="4" aria-label="Play at 4s / 从第 4 秒播放">00:04</button><a href="#demo-32" data-cn="滚动拆解镜头">Take a lens apart</a></div>
 <div class="cue"><button data-at="10" aria-label="Play at 10s / 从第 10 秒播放">00:10</button><a href="#demo-22" data-cn="试试碰撞沙盘">Fling a ball</a></div>
 <div class="cue"><button data-at="16" aria-label="Play at 16s / 从第 16 秒播放">00:16</button><a href="#show" data-cn="探索四个行业案例">Explore four sites</a></div>
 <div class="cue"><button data-at="24" aria-label="Play at 24s / 从第 24 秒播放">00:24</button><a href="#compare-vela" data-cn="对比旅宿页前后">Compare both builds</a></div>
-<div class="cue"><button data-at="28" aria-label="Play at 28s / 从第 28 秒播放">00:28</button><a href="#install" data-cn="安装到 Codex">Install in Codex</a></div>
-<div class="downloads"><a href="launch/prism-ui.mp4" download data-cn="下载横版 ↓">Landscape ↓</a><a href="launch/vertical.mp4" download data-cn="下载竖版 ↓">Portrait ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/tree/main/launch" data-cn="发布素材 ↗">Media kit ↗</a></div></div></div>
-<details><summary data-cn="静音短片 · 画面说明">Silent film · Visual description</summary><p data-cn="彩色立体扭结旋转后，一枚镜头沿光轴拆开并重新组装。开关、小球、滚轮与收藏按钮依次响应。随后展示咖啡选购、旅宿试订、销售趋势和演出选座，再拖动分隔线对比旅宿页的两版布局。最后在 Codex 中用 $prism-ui 指定技能。">A rotating knot gives way to a lens that comes apart and reassembles. A spring switch, bouncing balls, a dial and a magnetic button respond in turn. Four fictional sites show a coffee cart, a cabin quote, a sales chart and seat selection. A divider reveals the cabin redesign. Use $prism-ui in Codex to select the skill.</p></details></section>
+<div class="cue"><button data-at="28" aria-label="Play at 28s / 从第 28 秒播放">00:28</button><a href="#install" data-cn="安装技能">Install the skill</a></div>
+<div class="downloads"><a id="film-download" href="launch/prism-ui.mp4" download data-cn="下载当前版本 ↓">Download MP4 ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/tree/main/launch" data-cn="发布素材 ↗">Media kit ↗</a></div></div></div>
+<details><summary data-cn="画面与声音说明">Visual &amp; audio description</summary><p data-cn="电子配乐中穿插卡扣、碰撞和滚轮声，全片无旁白。彩色立体扭结旋转后，一枚镜头沿光轴拆开并重新组装。开关、小球、滚轮与收藏按钮依次响应。随后展示咖啡选购、旅宿试订、销售趋势和演出选座，再拖动分隔线对比旅宿页的两版布局。最后在 Codex 中用 $prism-ui 指定技能。">An instrumental score follows the clicks, impacts and dial ticks. There is no narration. A rotating knot gives way to a lens that comes apart and reassembles. A spring switch, bouncing balls, a dial and a magnetic button respond in turn. Four fictional sites show a coffee cart, a cabin quote, a sales chart and seat selection. A divider reveals the cabin redesign. Use $prism-ui in Codex to select the skill.</p></details></section>
 <section id="play" class="section">
 <div class="tag">01 &nbsp; / &nbsp; PLAYGROUND</div>
 <div class="heading"><h2 data-cn="交互实验室">Playground</h2><label data-icon="search"><input id="search" type="search" aria-label="Search demos" placeholder="Search demos"></label></div>
@@ -83,12 +88,14 @@
 <div><small>PRODUCT STORY &nbsp; / &nbsp; WEBGL</small><h3>ORBIT 50</h3><p data-cn="滚动拆开镜组，拖动镜头，换一束光看材质。">Scroll to take the lens apart. Drag to orbit and turn the light to inspect the finish.</p>
 <span class="btn" data-cn="进入体验 ↗">Open experience ↗</span></div>
 <img loading="lazy" alt="ORBIT 50" src="immersive.png"></a>
-<div class="compare"><div><small>MOTION STUDY</small><h3 data-cn="感受弹性">Feel the spring</h3><p data-cn="同一个开关，两种实现。切换模式，试试点击和拖动。">One switch, two implementations. Swap modes, then try clicking and dragging.</p></div>
+<div class="compare" id="spring"><div><small>MOTION STUDY</small><h3 data-cn="感受弹性">Feel the spring</h3><p data-cn="同一个开关，两种实现。切换模式，试试点击和拖动。">One switch, two implementations. Swap modes, then try clicking and dragging.</p>
+<button class="btn" id="switch-sound" aria-pressed="false" data-cn="开关音效">Switch sound</button></div>
 <div class="comparison"><div class="row"><button aria-pressed="false" data-cn="基础">Basic</button><button aria-pressed="true" data-cn="弹簧">Spring</button></div>
 <button role="switch" id="switch" aria-checked="false" data-label="Toggle|切换"><span></span></button></div></div></section>
 <section class="section" id="install"><div class="tag">03 &nbsp; / &nbsp; DOCS</div><h2 data-cn="安装与使用">Get started</h2>
 <div class="steps"><article><small>01 / INSTALL</small><h3 data-cn="在 Codex 中安装">Install in Codex</h3><p data-cn="复制下面的指令发给 Codex。安装后新建会话，如果技能没有出现，请重启 Codex。">Send this to Codex. Start a new session after installation. Restart Codex if the skill is missing.</p><code id="instructions" data-cn="请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到我的用户技能目录并核对文件。">Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill and verify the files.</code><button class="btn" data-copy="instructions" data-icon="copy"><span data-cn="复制安装指令">Copy instructions</span></button></article>
 <article><small>02 / CREATE</small><h3 data-cn="描述你想要的网页">Try a prompt</h3><p data-cn="在请求前加上 $prism-ui 指定技能，或从实验室复制喜欢的交互提示词。">Start with $prism-ui to select the skill. You can also copy any prompt from the playground.</p><code id="example" data-cn="$prism-ui 做一个耳机产品页。用滚动拆解耳机，支持拖动旋转和切换材质，手机上保留纵向滚动。">$prism-ui Build a headphone page with a scroll-driven exploded view, drag rotation and finish options. Keep native scrolling on mobile.</code><button class="btn" data-copy="example" data-icon="copy"><span data-cn="复制示例">Copy prompt</span></button></article></div>
+<div class="other-tools"><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/COMPATIBILITY.md" data-cn="安装到 Claude Code、Cursor 或 GitHub Copilot ↗">Set up Claude Code, Cursor or GitHub Copilot ↗</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/NOTICE.md" data-cn="许可与素材说明 ↗">License &amp; credits ↗</a></div>
 </section></div>
 </main>
 <footer class="wrap row"><a class="logo" href="#top"><img src="site/prism.svg" width="27" alt="">Prism UI</a><a href="https://github.com/yezhilei/prism-ui-skill" data-cn="GitHub 仓库 ↗">GitHub ↗</a><a href="#top" data-cn="回到顶部 ↑">Back to top ↑</a></footer>

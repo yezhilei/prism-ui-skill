@@ -8,9 +8,11 @@ A design skill for Codex with **6 design systems and 36 live interactions**. Try
 
 ## Watch the 32-second tour
 
-[![Watch the Prism UI film](launch/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/#film)
+[![Watch the Prism UI film](launch/cover-en.jpg)](https://yezhilei.github.io/prism-ui-skill/#film-en)
 
-[Watch and try each demo](https://yezhilei.github.io/prism-ui-skill/#film) · [Landscape MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [Vertical MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [Media kit](launch/README.md)
+[Watch and try each demo](https://yezhilei.github.io/prism-ui-skill/#film-en) · [English MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui-en.mp4) · [Chinese MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [Chinese vertical MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [Media kit](launch/README.md)
+
+The English cut includes localized controls and case studies. All cuts feature an instrumental score, tactile sound effects and on-screen titles. [Try the switch sound](https://yezhilei.github.io/prism-ui-skill/#spring) with audio enabled.
 
 ## Live case studies
 
@@ -37,6 +39,10 @@ Sequential redesigns include extra development time. These fictional, Chinese-la
 | 29–36 · Scroll & 3D | [Exploded lens](https://yezhilei.github.io/prism-ui-skill/#demo-32) · [Orbit](https://yezhilei.github.io/prism-ui-skill/#demo-33) · [Light sweep](https://yezhilei.github.io/prism-ui-skill/#demo-36) | [Scroll and 3D guide](skills/prism-ui/references/immersive.md) |
 
 The website includes English and Chinese instructions and prompts. The original examples and detailed reference notes are in Chinese.
+
+## Editor support
+
+[Project installer and test results](COMPATIBILITY.md) for Codex, Claude Code, Cursor and GitHub Copilot. All four installation layouts are tested. Live activation has been checked in Codex only. [License and media credits](NOTICE.md)
 
 ## Install in Codex
 
@@ -76,6 +82,6 @@ To embed the favorite button, place [interactions.js](skills/prism-ui/assets/int
 <script src="./interactions.js"></script>
 ```
 
-The demos are local UI examples. Task progress and save failures are simulated. The player is silent. The lens uses procedural geometry and offers a 2D diagram without WebGL.
+The demos are local UI examples. Task progress and save failures are simulated. The simulated waveform demo is silent. The lens uses procedural geometry and offers a 2D diagram without WebGL.
 
 Independent project inspired by [this interaction study](https://x.com/2363yzzy/status/2136672098303267135). See [interaction credits](skills/prism-ui/references/controls.md). No original videos or vendor component packages are bundled.
