@@ -42,7 +42,7 @@ The website includes English and Chinese instructions and prompts. The original 
 
 ## Editor support
 
-[Project installer and test results](COMPATIBILITY.md) for Codex, Claude Code, Cursor and GitHub Copilot. All four installation layouts are tested. Live activation has been checked in Codex only. [License and media credits](NOTICE.md)
+[Project installer and test results](COMPATIBILITY.md) for Codex, Claude Code, Cursor and GitHub Copilot. All four installation layouts are tested. Live activation has been checked in Codex only. [MIT license and scope](#license)
 
 ## Install in Codex
 
@@ -85,3 +85,7 @@ To embed the favorite button, place [interactions.js](skills/prism-ui/assets/int
 The demos are local UI examples. Task progress and save failures are simulated. The simulated waveform demo is silent. The lens uses procedural geometry and offers a 2D diagram without WebGL.
 
 Independent project inspired by [this interaction study](https://x.com/2363yzzy/status/2136672098303267135). See [interaction credits](skills/prism-ui/references/controls.md). No original videos or vendor component packages are bundled.
+
+## License
+
+[MIT](LICENSE) covers original code and documentation, including the Skill. Keep the copyright and permission notices when redistributing copies or substantial portions. Branding and promotional materials, including images, videos, music and sound effects, are reserved. [Full scope and credits](NOTICE.md)

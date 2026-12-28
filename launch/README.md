@@ -2,6 +2,10 @@
 
 [English film](prism-ui-en.mp4) · [English cover](cover-en.jpg) · [中文横版 / Chinese](prism-ui.mp4) · [中文竖版 / Chinese portrait](vertical.mp4) · [封面 / Cover](cover.jpg) · [互动演示 / Live demos](https://yezhilei.github.io/prism-ui-skill/#play)
 
+**素材授权**　宣传图文、图片、视频、配乐与音效另行保留。[详见授权范围](../NOTICE.md)。
+
+**Media rights**　The MIT license excludes promotional copy, artwork, photos, films, music and sound effects. [See scope and credits](../NOTICE.md).
+
 ## X
 
 [中文主帖](X-ZH.txt) · [English post](X-EN.txt) · [中英文跟帖 / Replies](X-replies.txt)

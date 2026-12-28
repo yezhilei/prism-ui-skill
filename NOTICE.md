@@ -1,10 +1,18 @@
-# Prism UI · Licensing and credits / 许可与署名
+# Prism UI · License and credits / 许可与署名
 
-## License status / 当前状态
+Copyright (c) 2026 yezhilei
 
-No open-source license has been selected for this revision. The installation guide describes the technical setup. Please [contact the maintainer](https://github.com/yezhilei/prism-ui-skill/issues) to discuss permissions for reuse or redistribution.
+## MIT · Code and documentation / 代码与文档
 
-此版本尚未选定开源许可证。安装指南说明技术接入方式。复用或再分发的授权范围可通过[仓库议题](https://github.com/yezhilei/prism-ui-skill/issues)向维护者确认。
+The [MIT License](LICENSE) covers the project's original source code and documentation, including the Skill instructions, reference guides, example code, website code and installer. Keep the copyright and permission notices in copies or substantial portions of this software. The [standalone Skill](skills/prism-ui/LICENSE) carries the same license.
+
+本项目自有代码和文档采用 [MIT 许可证](LICENSE)，包括 Skill 指令、参考指南、示例代码、官网代码和安装脚本。分发软件副本或其实质性部分时，请保留版权声明和许可声明。独立安装的 Skill 随附同一份许可证。
+
+## Reserved materials / 保留素材
+
+The MIT grant excludes Prism UI branding and logos, standalone images and screenshots, promotional artwork and copy, films, music and sound effects. This includes the media files and promotional text in `launch/`. The source code of the player and the switch remains under MIT. No trademark rights are granted. For separate permission, [contact the maintainer](https://github.com/yezhilei/prism-ui-skill/issues).
+
+Prism UI 品牌与标识、独立图片、截图、宣传图文、视频、配乐及音效不在 MIT 授权范围内，包括 `launch/` 下的媒体文件与宣传文案。播放器和开关的实现代码仍采用 MIT。本许可不授予商标权。如需另行授权，请[联系维护者](https://github.com/yezhilei/prism-ui-skill/issues)。
 
 ## Assets / 素材
 

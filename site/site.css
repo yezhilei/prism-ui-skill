@@ -30,3 +30,10 @@ html[data-finish="2"] em{background-image:linear-gradient(115deg,#ffe795,#ff904d
 .light[data-finish="1"] em{background-image:linear-gradient(125deg,#233445,#8495ad 42%,#324669 60%,#637794)}
 .light[data-finish="2"] em{background-image:linear-gradient(115deg,#c87300,#f16b10,#d52e40)}
 @media(min-width:761px) and (max-width:1000px){.art{width:49%;height:67%}}
+.license{display:flex;align-items:center;justify-content:space-between;gap:20px 42px;padding:30px 0;border-block:1px solid var(--stroke);scroll-margin-top:96px}
+.license h3{font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;margin:0}
+#license p{font-size:16px;line-height:1.6;max-width:72ch;margin:10px 0 0;color:var(--muted)}
+.license-links{display:flex;flex-direction:column;flex:none;color:var(--focus);font-size:15px}
+.license-links a{display:flex;align-items:center;min-height:44px}
+.license-links a:hover{text-decoration:underline}
+@media(max-width:760px){.license{align-items:start;flex-direction:column;gap:12px}.license-links{flex-direction:row;flex-wrap:wrap;gap:0 20px}}

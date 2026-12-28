@@ -28,6 +28,10 @@ Append `--check` for read-only comparison. The installer skips an identical copy
 
 加上 `--check` 可只读核验。相同则跳过，有差异就停止。更新前先比较并备份自己的修改。卸载时只移除自己添加的 `prism-ui` 文件夹。
 
+The distribution includes `skills/prism-ui/LICENSE`. For a clean copy from before licensing, compare your files first, then copy the new LICENSE into the Skill folder and rerun `--check`.
+
+安装包内附 `skills/prism-ui/LICENSE`。若旧版仅缺许可证，先比对文件，再把新版 LICENSE 复制进该技能目录并用 `--check` 复核。
+
 ## Try it / 验证调用
 
 Open the target project in a client with Agent Skills enabled. Start a new session. Choose `prism-ui` in its skills list, use `$prism-ui` in Codex or `/prism-ui` in Claude Code. When porting a Codex example to another editor, replace the leading `$prism-ui` with the editor's own skill selector.

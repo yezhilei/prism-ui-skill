@@ -105,7 +105,7 @@
 
 ## 其他开发工具
 
-[跨工具安装脚本和验证方法](COMPATIBILITY.md)覆盖 Codex、Claude Code、Cursor 和 GitHub Copilot。四种目录安装均通过测试，客户端实际调用目前仅验证了 Codex。[许可和素材说明](NOTICE.md)
+[跨工具安装脚本和验证方法](COMPATIBILITY.md)覆盖 Codex、Claude Code、Cursor 和 GitHub Copilot。四种目录安装均通过测试，客户端实际调用目前仅验证了 Codex。[MIT 许可与素材范围](#许可范围)
 
 ## 安装到 Codex
 
@@ -135,3 +135,7 @@
 4. [在浏览器验收](skills/prism-ui/references/qa.md)，检查窄屏、内容溢出、关键状态和恢复路径。
 
 灵感来自 [这则设计规范与动效演示](https://x.com/2363yzzy/status/2136672098303267135)。本项目是独立整理的非官方工具，未打包原视频或各厂商的组件库。波形示例中的模拟播放器不含音频，波形与任务进度为本地模拟。示例只演示前端状态，不连接账户、上传服务或业务后台。
+
+## 许可范围
+
+自有代码与文档（含 Skill）采用 [MIT 许可证](LICENSE)。分发副本或实质性部分时，请保留版权与许可声明。品牌标识、图片、宣传图文、视频、配乐和音效另行保留。[查看授权范围及署名](NOTICE.md)
