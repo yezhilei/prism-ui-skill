@@ -2,15 +2,25 @@
 
 **English** · [简体中文](README.zh-CN.md)　/　[Website](https://yezhilei.github.io/prism-ui-skill/) · [Playground](https://yezhilei.github.io/prism-ui-skill/#play) · [Install](#install-in-codex)
 
-**Scroll a camera lens apart. Scroll back to put it together.** Prism UI gives Codex 36 hands-on web interactions and six design systems. Try a demo in your browser, copy its prompt, then adapt it to your project.
+**Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 36 hands-on web interactions and six design systems. Try a demo in your browser, copy its prompt, then adapt it to your project.
 
 [Try the lens](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [Throw a ball](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [Compare two cabin sites](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [Watch the 32s film](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-en)
 
 [![ORBIT 50 lens coming apart and reassembling. Open the live demo.](launch/lens.gif)](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32)
 
-### Install just the skill
+### Choose your tool
 
-[Download v1.0.0 · 69 KiB](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.0.0.zip) · [Four editor setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Interactive setup](https://yezhilei.github.io/prism-ui-skill/#install) · [English skill guide](skills/prism-ui/SKILL.md) · [Windows, Linux and macOS checks](https://github.com/yezhilei/prism-ui-skill/actions/runs/52251894899)
+
+Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
+
+```sh
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.1.0.tgz prism-ui codex
+```
+
+### Manual alternative
+
+[Download v1.1.0 · 84 KiB](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.1.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 
@@ -46,11 +56,11 @@ Sequential redesigns include extra development time. These fictional, Chinese-la
 | 21–28 · Physics & transitions | [Collision lab](https://yezhilei.github.io/prism-ui-skill/#demo-22) · [Magnetic button](https://yezhilei.github.io/prism-ui-skill/#demo-25) · [Shared element](https://yezhilei.github.io/prism-ui-skill/#demo-26) | [Physics guide](skills/prism-ui/references/physics.md) |
 | 29–36 · Scroll & 3D | [Exploded lens](https://yezhilei.github.io/prism-ui-skill/#demo-32) · [Orbit](https://yezhilei.github.io/prism-ui-skill/#demo-33) · [Light sweep](https://yezhilei.github.io/prism-ui-skill/#demo-36) | [Scroll and 3D guide](skills/prism-ui/references/immersive.md) |
 
-The website includes English and Chinese instructions and prompts. The original examples and detailed reference notes are in Chinese.
+The website includes English and Chinese instructions and prompts. [English skill guide](skills/prism-ui/SKILL.md) · [中文指南](skills/prism-ui/SKILL.zh-CN.md). The interactive prototypes keep their original Chinese labels.
 
 ## Editor support
 
-[Project installer and test results](COMPATIBILITY.md) for Codex, Claude Code, Cursor and GitHub Copilot. All four installation layouts are tested. Live activation has been checked in Codex only. [MIT license and scope](#license)
+[Installation and test evidence](COMPATIBILITY.md) covers eight project targets. Codex, Claude Code, Gemini CLI and GitHub Copilot CLI recognized the skill. [MIT license and scope](#license)
 
 ## Install in Codex
 

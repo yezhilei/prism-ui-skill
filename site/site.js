@@ -73,7 +73,58 @@ Light sweep|可控光照|Move the light slider and watch the highlights.|移动�
 const repo='https://github.com/yezhilei/prism-ui-skill',assets='skills/prism-ui/assets/';
 let group=-1,current=1,filtered=[],toastTimer;
 const search=$('#search'),list=$('#list');
+// 工具只影响安装与提示词。未知的链接参数不能进入命令。
+const choices=globalThis.prismTools;
+let tool=new URLSearchParams(location.search).get('tool');
+if(!Object.hasOwn(choices,tool)){
+ try{tool=localStorage.getItem('prism-tool')}catch{tool=null}
+}
+if(!Object.hasOwn(choices,tool))tool='codex';
+let method='cli';
+const prefix=()=>tool==='codex'?'$prism-ui':tool==='claude'?'/prism-ui':t('Use the prism-ui skill.','使用 prism-ui 技能。');
+const picker=$('#toolPicker');
+for(const [key,[name]] of Object.entries(choices)){
+ const button=document.createElement('button');
+ button.type='button';button.dataset.tool=key;button.textContent=name;
+ button.onclick=()=>{
+  tool=key;
+  try{localStorage.setItem('prism-tool',tool)}catch{/* 隐私模式仅保留本次选择。 */}
+  const url=new URL(location.href);url.searchParams.set('tool',tool);
+  history.replaceState(history.state,'',url);
+  renderSetup()
+ };
+ picker.append(button)
+}
+for(const b of all('[data-method]'))b.onclick=()=>{method=b.dataset.method;renderSetup()};
+function renderSetup(){
+ const [name,dir,docs]=choices[tool];
+ if(tool!=='codex'&&method==='agent')method='cli';
+ for(const b of picker.children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));
+ for(const b of all('[data-method]')){
+  b.hidden=b.dataset.method==='agent'&&tool!=='codex';
+  b.setAttribute('aria-pressed',String(b.dataset.method===method))
+ }
+ const dest=dir+'/skills/prism-ui/';
+ $('#toolTitle').textContent=name;
+ $('#scope').textContent=dest;
+ $('#officialTool').href=docs;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.1.0.tgz prism-ui '+tool;
+ const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
+ const [help,content,label]={
+  cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],
+  zip:[t('Download the ZIP below. Place the extracted prism-ui folder at this path in your project. Keep SKILL.md directly inside.','下载下方 ZIP。把解压出的 prism-ui 文件夹放在项目内以下位置，确保里面直接就是 SKILL.md。'),dest,t('Copy path','复制路径')],
+  agent:[t('Send this to Codex for an account-wide installation. Skip this if you already installed a project copy.','发送给 Codex，在用户目录安装。已有项目副本时无需重复安装。'),ask,t('Copy instructions','复制安装指令')]
+ }[method];
+ $('#installHelp').textContent=help;
+ $('#instructions').textContent=content;
+ $('#copyLabel').textContent=label;
+ $('#promptHelp').textContent=t('Open a new session in '+name+' and select prism-ui. Playground prompts also follow this selection.','在 '+name+' 新会话中选择 prism-ui。交互实验室复制的提示词也会随工具切换。');
+ $('#example').textContent=prefix()+' '+t('Build a headphone product page with a scroll-driven exploded view. Keep mobile scrolling and offer chapter buttons for reduced motion.','做一个耳机产品页，滚动拆解零件，保留手机纵向滚动。减少动画时用章节按钮切换。');
+ const listed=['gemini','copilot','codex','claude'].includes(tool);
+ $('#statusTool').textContent=name+'　·　'+(tool==='codex'?t('Project detected and example built','项目识别与示例开发已验证'):listed?t('CLI discovery verified. Generation untested.','CLI 已识别，未测试生成。'):t('Install path tested. Client unverified.','已验证安装目录，客户端待实测。'))
+}
 function localize(){
+ renderSetup();
  document.documentElement.lang=cn?'zh-CN':'en';document.documentElement.classList.toggle('light',light);
  for(const b of all('[data-cn]')){b.dataset.en??=b.textContent;b.textContent=t(b.dataset.en,b.dataset.cn)}
  $('#theme').dataset.icon=light?'moon':'sun';
@@ -93,7 +144,7 @@ async function copy(value){
 all('[data-copy]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.copy).textContent));
 // 仅分享示例编号，避免传递原访问链接中的渠道参数或其他内容。
 $('#link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'#demo-'+current);
-$('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];copy(t(`$prism-ui Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`$prism-ui 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`))};
+$('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];copy(t(`${prefix()} Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`${prefix()} 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`))};
 function describe(){
  const [en,zh,a,b]=demos[current-1];$('#name').textContent=t(en,zh);$('#hint').textContent=t(a+' · Original demo in Chinese.',b);
  $('#count').textContent=pad(current)+' / 36';if($('#screen iframe'))$('#screen iframe').title=t(en,zh)
@@ -215,4 +266,3 @@ for(const b of all('.ctas a')){
  };
  b.onpointerleave=()=>b.style.transform='';
 }
-

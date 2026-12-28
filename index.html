@@ -2,11 +2,11 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prism UI — Interactive design skill for Codex</title>
-<meta name="description" content="Explore 36 live interactions, from magnetic buttons to 3D product stories. Copy a prompt and build with the Prism UI skill for Codex.">
+<meta name="description" content="Explore 36 live interactions, from magnetic buttons to 3D product stories. Copy a prompt and install Prism UI in Codex, Claude Code, Cursor and five other tools.">
 <meta property="og:title" content="Prism UI — Motion for the web"><meta property="og:type" content="website">
 <meta property="og:image" content="https://yezhilei.github.io/prism-ui-skill/launch/cover-en.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="site/prism.svg"><link rel="stylesheet" href="site/site.css">
-<script defer src="site/site.js"></script><script defer src="site/knot.js"></script><script defer src="cases/gallery.js"></script><link rel="stylesheet" href="cases/gallery.css">
+<script defer src="site/tools.js"></script><script defer src="site/site.js"></script><script defer src="site/knot.js"></script><script defer src="cases/gallery.js"></script><link rel="stylesheet" href="cases/gallery.css">
 <link rel="stylesheet" href="launch/reel.css"><script defer src="launch/reel.js"></script>
 <link rel="canonical" href="https://yezhilei.github.io/prism-ui-skill/">
 <meta property="og:url" content="https://yezhilei.github.io/prism-ui-skill/">
@@ -24,9 +24,9 @@
 <main>
 <div class="wrap">
 <section class="hero">
-<div class="intro"><div class="tag"><i></i> CODEX DESIGN SKILL</div>
+<div class="intro"><div class="tag"><i></i> AGENT SKILL　 /　 V1.1</div>
 <h1>Prism <em>UI</em></h1>
-<p data-cn="让 Codex 做出有手感的网页。用 6 套设计规范和 36 组交互，从按钮反馈到沉浸式 3D 体验。">Give Codex a feel for motion. Six design systems and 36 live interactions, from tactile buttons to immersive 3D.</p>
+<p data-cn="先试玩，再把手感带进你的网页。36 组交互、6 套设计规范，提供 8 种工具的安装方式。">Try 36 live interactions, from tactile switches to 3D product views. Bring them to your project with six design systems and setup guides for eight tools.</p>
 <div class="ctas"><a class="btn primary" href="#play"><span data-cn="探索交互">Explore demos</span><i data-icon="down"></i></a><a class="btn" href="#install" data-icon="terminal"><span data-cn="安装技能">Install skill</span></a></div>
 <a href="#film" class="watch"><b data-icon="play"></b><span data-cn="看演示短片">Watch the film</span><time>00:32</time></a>
 </div>
@@ -103,9 +103,26 @@
 <div class="comparison"><div class="row"><button aria-pressed="false" data-cn="基础">Basic</button><button aria-pressed="true" data-cn="弹簧">Spring</button></div>
 <button role="switch" id="switch" aria-checked="false" data-label="Toggle|切换"><span></span></button></div></div></section>
 <section class="section" id="install"><div class="tag">03 &nbsp; / &nbsp; DOCS</div><h2 data-cn="安装与使用">Get started</h2>
-<div class="steps"><article><small>01 / INSTALL</small><h3 data-cn="在 Codex 中安装">Install in Codex</h3><p data-cn="复制下面的指令发给 Codex。安装后新建会话，如果技能没有出现，请重启 Codex。">Send this to Codex. Start a new session after installation. Restart Codex if the skill is missing.</p><code id="instructions" data-cn="请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到我的用户技能目录并核对文件。">Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill and verify the files.</code><button class="btn" data-copy="instructions" data-icon="copy"><span data-cn="复制安装指令">Copy instructions</span></button></article>
-<article><small>02 / CREATE</small><h3 data-cn="描述你想要的网页">Try a prompt</h3><p data-cn="在请求前加上 $prism-ui 指定技能，或从实验室复制喜欢的交互提示词。">Start with $prism-ui to select the skill. You can also copy any prompt from the playground.</p><code id="example" data-cn="$prism-ui 做一个耳机产品页。用滚动拆解耳机，支持拖动旋转和切换材质，手机上保留纵向滚动。">$prism-ui Build a headphone page with a scroll-driven exploded view, drag rotation and finish options. Keep native scrolling on mobile.</code><button class="btn" data-copy="example" data-icon="copy"><span data-cn="复制示例">Copy prompt</span></button></article></div>
-<div class="other-tools"><a href="downloads/prism-ui-v1.0.0.zip" download data-cn="仅下载 Skill · v1.0.0 · 69 KiB ↓">Skill only · v1.0.0 · 69 KiB ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/COMPATIBILITY.md" data-cn="安装到 Claude Code、Cursor 或 GitHub Copilot ↗">Set up Claude Code, Cursor or GitHub Copilot ↗</a></div>
+<div class="setup">
+<div class="picker" role="group" aria-label="Development tool / 开发工具" id="toolPicker"></div>
+<div class="steps">
+<article><small>01　 /　 <span id="toolTitle">Codex</span></small>
+<h3 data-cn="在项目内安装">Install in your project</h3>
+<div class="method" role="group" aria-label="Install method / 安装方式">
+<button data-method="cli" aria-pressed="true" data-cn="一行命令">Terminal</button>
+<button data-method="zip" aria-pressed="false" data-cn="手动解压">Manual</button>
+<button data-method="agent" aria-pressed="false">Codex Chat</button>
+</div>
+<p id="installHelp"></p>
+<code id="instructions"></code>
+<button class="btn primary" data-copy="instructions" data-icon="copy"><span id="copyLabel">Copy command</span></button></article>
+<article><small>02　 /　 <span id="scope"></span></small>
+<h3 data-cn="试一条提示词">Try a prompt</h3>
+<p id="promptHelp"></p><code id="example"></code>
+<button class="btn" data-copy="example" data-icon="copy"><span data-cn="复制提示词">Copy prompt</span></button></article></div>
+<div class="setup-note"><span id="statusTool" role="status"></span><a id="officialTool" target="_blank" rel="noopener" data-cn="官方文档 ↗">Tool docs ↗</a></div>
+</div>
+<div class="other-tools"><a href="downloads/prism-ui-v1.1.0.zip" download data-cn="下载 Skill · v1.1.0 · ZIP ↓">Skill · v1.1.0 · ZIP ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/COMPATIBILITY.md" data-cn="兼容性与实测记录 ↗">Compatibility &amp; tests ↗</a></div>
 <div id="license" class="license">
 <div><h3 data-cn="代码与文档采用 MIT 许可">MIT for code and docs</h3>
 <p data-cn="含 Skill 与示例代码。分发副本时请保留版权和许可声明。品牌、图片、宣传图文、视频、配乐和音效另行保留。">Includes the Skill and examples. Keep the copyright and permission notices with copies. Branding, images, promotional copy, films, music and sound effects are reserved.</p></div>

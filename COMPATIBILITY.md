@@ -1,53 +1,76 @@
-# Prism UI · Tool support / 工具兼容性
+# Prism UI 1.1 · Install and verify / 安装与验证
 
-Prism UI uses one [Agent Skill](skills/prism-ui/SKILL.md). Keep the whole directory together, including the examples, references and optional Codex metadata. The detailed design notes and most interactive prototypes are in Chinese. You can request English output.
+[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.1.0.zip) · [Checksums](downloads/checksums-1.1.0.txt) · [License scope](NOTICE.md)
 
-同一份 Skill 可按下表放进项目。只选对应工具的一行。某些客户端同时读取多种目录，重复安装可能出现多个同名技能。
+## One command / 一行命令
 
-| Tool · 官方说明 | Installer key | Project path · 项目内路径 |
-| --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills/prism-ui/` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills/prism-ui/` |
-| [Cursor](https://cursor.com/docs/context/skills) | `cursor` | `.cursor/skills/prism-ui/` |
-| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `copilot` | `.github/skills/prism-ui/` |
+From the project root with Node.js 22+ and npm, run the command below. Replace the last argument with one key in the table. This runs the versioned installer hosted by GitHub Pages. It has no third-party runtime dependencies and copies only the skill folder. No npm account or global package installation is needed.
 
-## Install / 安装
-
-[Download and extract the repository](https://github.com/yezhilei/prism-ui-skill/archive/refs/heads/main.zip). Copy `skills/prism-ui` to the chosen path, or run **one** command in the extracted repository with Node.js 22+ and your actual project folder. No package install, API keys or network requests are needed by the script.
-
-下载解压后，在仓库根目录运行一条命令，把引号里的路径换成已经存在的项目目录。没有 Node.js 时，手动复制完整文件夹即可。Codex 用户已全局安装时可直接使用。
+在项目根目录运行，把最后一项改为表中对应的工具代号。命令使用官网托管的版本包，不写入项目依赖。Windows PowerShell 如果禁用 ps1 脚本，使用 `npx.cmd` 代替 `npx`。
 
 ```sh
-node scripts/install.mjs codex "D:/projects/store"
-node scripts/install.mjs claude "D:/projects/store"
-node scripts/install.mjs cursor "D:/projects/store"
-node scripts/install.mjs copilot "D:/projects/store"
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.1.0.tgz prism-ui gemini
 ```
 
-Append `--check` for read-only comparison. The installer skips an identical copy and refuses to overwrite differences. Compare and back up local changes before replacing an older copy. To uninstall, remove only the copy of `prism-ui` you added.
+| Official guide / 官方文档 | Tool key / 代号 | Project path / 项目目录 | Client check / 客户端实测 |
+| --- | --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | [`codex`](https://yezhilei.github.io/prism-ui-skill/?tool=codex#install) | `.agents/skills/prism-ui/` | Codex CLI · project skill enabled |
+| [Claude Code](https://code.claude.com/docs/en/skills) | [`claude`](https://yezhilei.github.io/prism-ui-skill/?tool=claude#install) | `.claude/skills/prism-ui/` | Claude Code · project command |
+| [Cursor](https://cursor.com/docs/context/skills) | [`cursor`](https://yezhilei.github.io/prism-ui-skill/?tool=cursor#install) | `.cursor/skills/prism-ui/` | Path tested only / 仅验证目录 |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | [`copilot`](https://yezhilei.github.io/prism-ui-skill/?tool=copilot#install) | `.github/skills/prism-ui/` | Copilot CLI · project skill |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | [`gemini`](https://yezhilei.github.io/prism-ui-skill/?tool=gemini#install) | `.gemini/skills/prism-ui/` | Gemini CLI · enabled |
+| [Windsurf](https://docs.windsurf.com/windsurf/cascade/skills) | [`windsurf`](https://yezhilei.github.io/prism-ui-skill/?tool=windsurf#install) | `.windsurf/skills/prism-ui/` | Path tested only / 仅验证目录 |
+| [TRAE](https://docs.trae.cn/ide_skills) | [`trae`](https://yezhilei.github.io/prism-ui-skill/?tool=trae#install) | `.trae/skills/prism-ui/` | Path tested only / 仅验证目录 |
+| [Antigravity](https://antigravity.google/docs/skills/) | [`antigravity`](https://yezhilei.github.io/prism-ui-skill/?tool=antigravity#install) | `.agents/skills/prism-ui/` | Path tested only / 仅验证目录 |
 
-加上 `--check` 可只读核验。相同则跳过，有差异就停止。更新前先比较并备份自己的修改。卸载时只移除自己添加的 `prism-ui` 文件夹。
+Use one row per project unless you need separate editor folders. Codex and Antigravity share a path. Other clients may scan several directories and show duplicate entries. The Windsurf key targets the legacy path documented by Devin Desktop. The TRAE path is based on the Chinese IDE guide. Client and organization settings control discovery.
 
-The distribution includes `skills/prism-ui/LICENSE`. For a clean copy from before licensing, compare your files first, then copy the new LICENSE into the Skill folder and rerun `--check`.
+一个项目通常选一行即可。Codex 与 Antigravity 共用目录，多个客户端也可能同时搜索几个目录。重复安装可能出现同名项。Windsurf 采用官方仍支持的兼容路径，TRAE 按国内 IDE 文档适配。客户端版本、信任状态和组织策略可能影响识别。
 
-安装包内附 `skills/prism-ui/LICENSE`。若旧版仅缺许可证，先比对文件，再把新版 LICENSE 复制进该技能目录并用 `--check` 复核。
+## Inspect, install or verify / 预览、安装和校验
 
-## Try it / 验证调用
+- `auto` chooses a single existing tool directory. It ignores a bare `.github` and stops on zero or multiple candidates. It does not inspect installed applications.
+- `--dry-run` prints the planned destination without writing. `--check` compares all files without installing. Repeat installs verify identical files and reject local differences. The installer accepts an optional existing project folder after the tool name.
+- Without Node.js, extract the ZIP and put the entire `prism-ui` folder at the listed path. Confirm `SKILL.md` is directly inside it. Keep assets, both language guides and the license.
+- To upgrade, back up the existing folder outside all scanned skill directories. Compare your edits, then move the old copy out before installing. To uninstall, remove just the copy you added.
 
-Open the target project in a client with Agent Skills enabled. Start a new session. Choose `prism-ui` in its skills list, use `$prism-ui` in Codex or `/prism-ui` in Claude Code. When porting a Codex example to another editor, replace the leading `$prism-ui` with the editor's own skill selector.
+`auto` 只识别当前项目里唯一明确的工具目录，不扫描电脑上的应用。只有 `.github` 时不会猜测为 Copilot。没有候选或出现多个候选时，请指定代号。末尾加 `--dry-run` 预览，`--check` 逐文件只读核验。更新时先将旧副本备份至技能搜索范围外，核对改动后再安装。卸载只需移除自己添加的文件夹。
 
-打开目标项目，新建会话并选择技能。可以用下面这段话核对它有没有读到配套资料。
+From a full source checkout / 已有完整源码时，可离线运行以下命令：
 
-> Use prism-ui. Open references/physics.md and explain how you would implement a spring switch. Support dragging, keyboard input and reduced motion. Name the files you consulted before editing anything.
+```sh
+node scripts/install.mjs auto . --dry-run
+node scripts/install.mjs claude .
+node scripts/install.mjs claude . --check
+```
 
-> 使用 prism-ui，读取 references/physics.md，说明怎么实现支持拖动、键盘和减少动画模式的弹簧开关。先列出读取的文件，暂时不要改代码。
+## Test evidence / 测试证据
 
-If discovery fails, check for nested `prism-ui/prism-ui` folders, disabled skills, client policy and duplicate copies. You can also attach `SKILL.md` manually and grant access to its relative files. Availability of browser tools and automatic skill selection depends on the client.
+[CI run](https://github.com/yezhilei/prism-ui-skill/actions/runs/52251894899) · [Test source](scripts/install.test.mjs) · [Workflow](.github/workflows/skill-checks.yml)
 
-未自动调用时，检查是否多套了一层目录、当前客户端是否开启技能、组织设置是否允许，以及是否有同名副本。也可以直接附上 SKILL.md 并让工具读取相对路径。浏览器验收需要客户端本身具备浏览器工具。
+The CI matrix runs the installer suite and a packaged npx install on Windows, Ubuntu and macOS. Use the linked job results for each system. The tests include Chinese and spaced paths, repeated installs, a shared path, read-only checks, edited files, invalid destinations and ambiguous detection. These checks cover file installation.
 
-## Evidence / 测试范围
+在 Windows 隔离项目上另外运行了下列客户端原生检查。操作系统矩阵验证的是安装脚本，不代表每款编辑器在三个系统上都经过生成测试。
 
-`node --test scripts/install.test.mjs` exercises all four project layouts in temporary folders, including paths with spaces and Chinese characters, repeat installs, read-only checks and conflicting local edits. Tested on Windows with Node.js 24. Codex loaded this skill in the authoring session. Activation in Claude Code, Cursor and Copilot has not been tested in live sessions.
+| Windows client | Observed evidence / 观察结果 |
+| --- | --- |
+| Codex CLI 0.180.0-alpha.5.1 | `skills/list` returned an enabled repo entry. An existing user copy was listed separately. |
+| Claude Code 2.1.358 | Local SDK initialization reported `prism-ui` with project scope in its command list. |
+| GitHub Copilot CLI 1.0.129 | `copilot skill list --json` reported the project path under `.github/skills`. |
+| Gemini CLI 0.74.1 | `gemini skills list --all` showed an enabled workspace entry in a trusted test project. An untrusted folder skipped project discovery. |
 
-Windows 实测覆盖四种项目目录、中文与空格路径、只读核验、重复安装和本地冲突保护。Codex 已在制作时读取技能。另三款客户端尚未实测会话调用。
+A separate Codex session explicitly used the English guide to implement an accessible camera focus-peaking switch. Headless Edge verified keyboard, drag, cancellation and reduced motion across simulated widths. The other client checks did not run a model or measure design quality. No generation parity or automatic invocation is claimed.
+
+另一个 Codex 会话显式读取新版英文指南，完成相机峰值对焦开关原型。无头 Edge 测了键盘、拖动、取消及减少动画模式。其余客户端未比较模型输出。此处不保证自动触发或同等生成效果。
+
+## Try the skill / 试用
+
+Open a fresh session in the target project. Choose `prism-ui`, use `$prism-ui` in Codex or `/prism-ui` in Claude Code. Try the following request.
+
+> Use prism-ui. Read references/physics.md and build a two-state spring switch. Support dragging, keyboard input, cancellation and reduced motion. Explain which cases you tested.
+
+> 使用 prism-ui，阅读 references/zh-CN/physics.md，做一个支持拖动、键盘、取消和减少动画模式的弹簧开关，注明实际测试范围。
+
+If it is missing, check for a nested `prism-ui/prism-ui` folder, duplicate copies, disabled skills or untrusted workspaces. Inspect unfamiliar code before trusting a project. Some tools require a new session or reload.
+
+未出现技能时，检查是否多套一层文件夹、是否有同名副本、技能是否禁用、工作区是否受信任。先检查陌生项目再决定是否信任。必要时重新打开会话。

@@ -2,15 +2,25 @@
 
 [English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#安装到-codex)
 
-**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 36 个可操作的交互示例和 6 套设计规范整理成一个 Codex Skill。点开示例就能玩，复制提示词后可以让 Codex 在你的项目里实现。
+**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 36 个可操作的交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。点开示例就能玩，复制提示词后可以让编程助手在你的项目里实现。
 
 [试玩镜头拆解](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [甩动小球](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [对比旅宿页](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [看 32 秒短片](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-zh)
 
 [![ORBIT 50 镜头拆开再组装，点击进入可操作页面](launch/lens.gif)](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32)
 
-### 只安装技能
+### 选择你的开发工具
 
-[下载 v1.0.0 技能包 · 约 69 KiB](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.0.0.zip) · [四种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [中文技能文档](skills/prism-ui/SKILL.zh-CN.md) · [English](skills/prism-ui/SKILL.md) · [跨系统测试](https://github.com/yezhilei/prism-ui-skill/actions/runs/52251894899)
+
+在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`trae` 或 `antigravity`。已有全局副本时无需再装。
+
+```sh
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.1.0.tgz prism-ui codex
+```
+
+### 手动安装（任选其一）
+
+[下载 v1.1.0 技能包 · 约 84 KiB](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.1.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 
@@ -50,7 +60,7 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 
 [![ORBIT 50 的 WebGL 镜组拆解](immersive.png)](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/immersive.html)
 
-[接入指南和最小示例](skills/prism-ui/references/immersive.md) · [滚动及轨道控制](skills/prism-ui/assets/immersive.js) · [镜头模型和着色器](skills/prism-ui/assets/optic.js) · [场景逻辑](skills/prism-ui/assets/showcase.js)
+[接入指南和最小示例](skills/prism-ui/references/zh-CN/immersive.md) · [滚动及轨道控制](skills/prism-ui/assets/immersive.js) · [镜头模型和着色器](skills/prism-ui/assets/optic.js) · [场景逻辑](skills/prism-ui/assets/showcase.js)
 
 | 阶段 | 机制 |
 | --- | --- |
@@ -68,7 +78,7 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 
 ### 复用物理交互与页面转场
 
-[接入指南和可运行示例](skills/prism-ui/references/physics.md) · [运动工具](skills/prism-ui/assets/motion.js) · [演示逻辑](skills/prism-ui/assets/playground.js)
+[接入指南和可运行示例](skills/prism-ui/references/zh-CN/physics.md) · [运动工具](skills/prism-ui/assets/motion.js) · [演示逻辑](skills/prism-ui/assets/playground.js)
 
 物理交互包含弹簧开关、圆盘碰撞、惯性选值、越界回弹和磁吸按钮。三种转场演示同一文档中的画廊与详情视图，支持地址直达、历史导航、焦点恢复和减少动态效果。实际跨文档或异步框架路由需按项目调整。
 
@@ -96,7 +106,7 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 <script src="./interactions.js"></script>
 ```
 
-查看 [选型表、事件接口和 6 条 X 灵感出处](skills/prism-ui/references/controls.md)。生成壁纸会在本地绘制实际 PNG，可取消或下载。保存与重试使用模拟请求，刷新会清空演示状态。长按解锁只用于界面反馈。
+查看 [选型表、事件接口和 6 条 X 灵感出处](skills/prism-ui/references/zh-CN/controls.md)。生成壁纸会在本地绘制实际 PNG，可取消或下载。保存与重试使用模拟请求，刷新会清空演示状态。长按解锁只用于界面反馈。
 
 <details>
 <summary>查看基础交互示例</summary>
@@ -107,7 +117,7 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 
 ## 其他开发工具
 
-[跨工具安装脚本和验证方法](COMPATIBILITY.md)覆盖 Codex、Claude Code、Cursor 和 GitHub Copilot。四种目录安装均通过测试，客户端实际调用目前仅验证了 Codex。[MIT 许可与素材范围](#许可范围)
+[跨工具安装与实测记录](COMPATIBILITY.md)覆盖八种项目安装方式。Codex、Claude Code、Gemini CLI 和 GitHub Copilot CLI 均已识别项目技能。[MIT 许可与素材范围](#许可范围)
 
 ## 安装到 Codex
 
@@ -115,7 +125,7 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 
 > 请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到我的用户技能目录，并核对文件。
 
-也可将解压后的整个 `skills/prism-ui` 文件夹复制到用户目录的 `.agents/skills/` 下，保留 agents、references 和 assets。已有同名目录请先核对版本，避免重复安装。打开新会话，在技能列表里搜索 `prism-ui`，未显示时重启 Codex。参阅 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+完整仓库中取 `skills/prism-ui`，独立技能包中取 `prism-ui`。如需用户级安装，将整个 `prism-ui` 文件夹复制到用户目录的 `.agents/skills/` 下，保留 agents、references 和 assets。已有同名目录请先核对版本，避免重复安装。打开新会话，在技能列表里搜索 `prism-ui`，未显示时重启 Codex。参阅 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
 
 ## 什么时候用
 
@@ -131,10 +141,10 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 
 ## 工作方式
 
-1. [选主体系](skills/prism-ui/references/systems.md)。Apple HIG、Material Design 3、IBM Carbon、Microsoft Fluent 2、Ant Design 和 Atlassian。逐条链接官方出处，区分原始原则与 Web 实现建议。
-2. [记录设计决策](skills/prism-ui/references/design.md)，按需采用 [CSS 变量](skills/prism-ui/assets/tokens.css)。优先保留原项目的设计语言和技术栈。
-3. [按操作选交互](skills/prism-ui/references/motion.md)，覆盖触控、键盘与减少动态效果。
-4. [在浏览器验收](skills/prism-ui/references/qa.md)，检查窄屏、内容溢出、关键状态和恢复路径。
+1. [选主体系](skills/prism-ui/references/zh-CN/systems.md)。Apple HIG、Material Design 3、IBM Carbon、Microsoft Fluent 2、Ant Design 和 Atlassian。逐条链接官方出处，区分原始原则与 Web 实现建议。
+2. [记录设计决策](skills/prism-ui/references/zh-CN/design.md)，按需采用 [CSS 变量](skills/prism-ui/assets/tokens.css)。优先保留原项目的设计语言和技术栈。
+3. [按操作选交互](skills/prism-ui/references/zh-CN/motion.md)，覆盖触控、键盘与减少动态效果。
+4. [在浏览器验收](skills/prism-ui/references/zh-CN/qa.md)，检查窄屏、内容溢出、关键状态和恢复路径。
 
 灵感来自 [这则设计规范与动效演示](https://x.com/2363yzzy/status/2136672098303267135)。本项目是独立整理的非官方工具，未打包原视频或各厂商的组件库。波形示例中的模拟播放器不含音频，波形与任务进度为本地模拟。示例只演示前端状态，不连接账户、上传服务或业务后台。
 
