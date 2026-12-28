@@ -1,0 +1,22 @@
+{
+  "name": "prism-ui-skill",
+  "version": "1.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Project installer for the Prism UI agent skill",
+  "bin": {
+    "prism-ui": "scripts/install.mjs"
+  },
+  "files": [
+    "scripts/install.mjs",
+    "site/tools.js",
+    "skills/prism-ui/",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test scripts/install.test.mjs"
+  }
+}

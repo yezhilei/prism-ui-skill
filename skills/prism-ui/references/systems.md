@@ -1,43 +1,31 @@
-# 如何选主体系
+# Choose a design system
 
-已有组件库与品牌约束先于下表。以下每项第一段提炼官方依据，第二段是 Prism 的网页实现建议。核对组件 API 时以项目锁定版本为准。链接仅供查证，离线时仍可按这些原则工作。
+Start with the current product's conventions. For a new project use the dominant task to choose a starting point. The following web adaptations are examples. Check the installed component version for exact APIs.
 
-## Apple HIG · 沉浸式内容、移动端工具
+## Apple HIG · Immersive media and compact tools
 
-[Apple Layout](https://developer.apple.com/design/human-interface-guidelines/layout) 强调布局随窗口和方向调整，安全区保护主要信息与控件不被系统界面遮挡。
+[Layout](https://developer.apple.com/design/human-interface-guidelines/layout) accounts for variable space, orientations and safe areas. Extend backgrounds to the edge. Give a fixed toolbar `padding-block-end: max(1rem, env(safe-area-inset-bottom, 0px))` and reserve its full height in the scroll area. Test landscape, the on-screen keyboard and text zoom. Check translucent overlays against the brightest frame and supply an opaque fallback.
 
-网页建议：全出血背景可以伸到边缘。固定导航为底部系统区域留空间，例如 padding-block-end: max(1rem, env(safe-area-inset-bottom, 0px))，滚动区另留导航实际高度。检查横屏、输入法和放大文字。玻璃层给出不透明背景兜底，在最亮一帧验证文字。单纯添加模糊无法解决遮挡。
+## Material Design 3 · List and detail views
 
-## Material Design 3 · 多窗口应用与列表详情
+Use the [available window](https://m3.material.io/foundations/layout/overview) as it changes. See [adaptive size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes). A list needing 18rem, a detail panel needing 28rem and a 1.5rem gap require 47.5rem of usable width. Below that, keep selection and restore the list scroll position on return. Prefer container queries in sidebars. Test short landscape windows. Avoid translating Android dp directly to CSS px.
 
-[Material 布局](https://m3.material.io/foundations/layout/overview) 的自适应原则可由 [Google 开发文档](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) 核对。按当前可用窗口空间决策，窗口大小可以在运行中改变。
+## IBM Carbon · Data and analytics
 
-网页建议：例如列表至少需要 18rem，详情至少 28rem，间隔 1.5rem，则容器可用内宽达到 47.5rem 才并列。较窄时单列，打开详情保留选中项和返回滚动位置。嵌入侧栏时优先容器查询。验证矮横屏可滚动。不要照搬 Android dp 为 CSS px。
+[Named spacing steps](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) make dense rows predictable. Try 8px between an icon and its label, 16px within a field group and 24px between sections. Align numeric columns to the end and use tabular figures. Preserve headings and sorting. Keep identity, key value and actions visible on narrow screens and scroll only the table if necessary.
 
-## IBM Carbon · 高密度数据、表格与分析
+## Microsoft Fluent 2 · Editors and command bars
 
-[Carbon Spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) 使用具名间距等级。例：$spacing-03 为 8px，-05 为 16px，-06 为 24px，-10 为 64px，-13 为 160px。不同断点可选择不同等级。
+Use the [layout guidance](https://fluent2.microsoft.design/layout) to reflow commands in 4px steps. A small icon can have a generous target. Move secondary commands into overflow first, keep the active task and save status visible and return focus to the trigger after closing the menu. Name icon-only actions.
 
-网页建议：表内图标与文字用 8px，字段组用 16px，分区用 24px 作为试排起点。数字列向末端对齐并使用等宽数字。表格保留列标题和排序状态，窄屏优先保留标识、关键值和操作，必要时让表格容器局部滚动。勿把整页改成小字号。
+## Ant Design · Forms and administration
 
-## Microsoft Fluent 2 · 命令栏、编辑器与办公工具
+Map [layout](https://ant.design/docs/spec/layout/) and [24-column grids](https://ant.design/components/grid/) to `repeat(24,minmax(0,1fr))` with a separate gap. Try spans of 16 and 8 for the main task and a supporting panel, or 8 each for three peers. Stack in task order on narrow screens. Align hints and errors with fields and test long labels. Use a reading measure for articles.
 
-[Fluent Layout](https://fluent2.microsoft.design/layout) 以 4px 为间距基础单元，提供重排、移动、显隐等响应式策略。
+## Atlassian · Boards and collaboration
 
-网页建议：用 4、8、12、16px 试排图标、命令组与工具栏。图标可小于点击区域。空间不足先移动低频项到更多菜单，保留当前任务和保存状态。菜单关闭将焦点还给入口。仅有图标时给出可访问名称。
+Use [semantic spacing](https://atlassian.design/foundations/spacing/) for inline, card and group gaps. Try 8px between compact rows and 16px in a comfortable view. Keep hit areas, selection and scroll anchors stable. Announce a moved item's position and support reordering without dragging.
 
-## Ant Design · 多栏后台、筛选和表单
+## Resolve conflicts
 
-[布局](https://ant.design/docs/spec/layout/) 与 [栅格](https://ant.design/components/grid/) 将一行分为 24 份，超出时列会换行。
-
-网页建议：详情加辅助栏可用 16+8，三等分用 8+8+8，单主图可用 12+6+6。使用 repeat(24,minmax(0,1fr)) 配合 span，列间距交给 gap。窄屏按任务顺序逐项跨 24 列。输入框、字段提示及错误左边对齐，检查长标签换行。只有单列文章时用阅读宽度即可。
-
-## Atlassian · 协作列表、看板与跨页一致性
-
-[Atlassian Spacing](https://atlassian.design/foundations/spacing/) 中 space.100 是 8px，较小值适合紧密内容，较大值能表达组与区块的关系。
-
-网页建议：用语义名区分行内间距、卡片内边距、分组间距。例：紧凑模式将行距设为 8px，舒适模式切换至 16px，命中区、选择和滚动锚点保持稳定。拖动后给出位置反馈与键盘替代路径。
-
-## 冲突例子
-
-已使用 Ant 的项目希望有 Apple 风格的底栏。沿用 Ant 主题、栅格与按钮状态，只引入安全区和受控半透明层。若要处理跨页密度，在语义变量上切换，不同时保留三套同义间距。
+For an Ant project with a translucent bottom toolbar, keep its grid, theme and button states. Borrow only safe area handling and the opaque fallback. Use one semantic token per spacing role across pages.

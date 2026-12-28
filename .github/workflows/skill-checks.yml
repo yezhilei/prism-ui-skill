@@ -1,0 +1,37 @@
+name: Prism UI installer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/prism-ui/**'
+      - 'scripts/**'
+      - 'site/tools.js'
+      - 'downloads/*'
+      - 'package.json'
+      - '.github/workflows/skill-checks.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node --test scripts/install.test.mjs
+      - name: Verify the packaged installer against source
+        shell: bash
+        run: |
+          mkdir demo
+          npx --offline --yes --package=./downloads/prism-ui-skill-1.1.0.tgz prism-ui gemini demo
+          node scripts/install.mjs gemini demo --check

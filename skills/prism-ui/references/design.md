@@ -1,11 +1,11 @@
-# 项目 DESIGN.md 的最小记录
+# A compact DESIGN.md
 
-按实际项目改写，删除无关项。项目已有文档时只更新受影响的章节。下列示例取自假设的任务列表，数字是可改的项目选择。
+Update only the affected sections. This sample uses a task list. Replace its choices with the actual implementation.
 
-- 用户任务与优先级。查看任务，按状态过滤，进入详情。保留返回后的过滤条件。
-- 主体系与例外。以 Atlassian 分组间距组织任务列表，详情切换借用可用宽度判断。记录组件库版本与样式入口。
-- 布局规则。页面左右共用内容边线，窄屏一列，内宽达到列表、详情和间隙的最小总宽后分栏。记录实际测试的边界两侧和列宽。
-- 主题变量。记录背景、正文、次要文字、操作色、错误色、焦点、字号及行高、圆角、控件高度、行内和组间间距。指向唯一实现文件，避免双份数值漂移。
-- 状态表。写明默认、悬停、焦点、选中、禁用、空、载入、错误及恢复方式，只保留组件具备的状态。
-- 动效与降级。记录触发操作、持续时间、打断规则、键盘与触控等价动作、减少动态效果时如何展示终态。
-- 验收。列出实际执行命令、浏览器、测试宽度、关键操作结果与未测场景。截图使用脱敏样例数据。
+- **Task.** Browse work, filter by status and open details. Preserve filters on return.
+- **System.** Use Atlassian spacing for groups. Base the detail view on available width. Record the installed component version and style entry point.
+- **Layout.** Share content edges. Stack first, split once the list, detail and gap fit. Record tested widths just below and above that boundary.
+- **Tokens.** Point to one source of truth for background, body, muted text, action, error, focus, type scale, line height, corners, control height and gaps.
+- **States.** Record applicable defaults, hover, focus, selection, disabled, empty, loading, errors and recovery.
+- **Motion.** Record the trigger, duration, interruption rule, touch and keyboard equivalents, and reduced-motion result.
+- **Evidence.** List commands, browsers, tested widths, observed outcomes and gaps. Use sanitized screenshot data.
