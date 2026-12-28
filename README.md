@@ -2,17 +2,25 @@
 
 **English** · [简体中文](README.zh-CN.md)　/　[Website](https://yezhilei.github.io/prism-ui-skill/) · [Playground](https://yezhilei.github.io/prism-ui-skill/#play) · [Install](#install-in-codex)
 
-A design skill for Codex with **6 design systems and 36 live interactions**. Try a gesture, copy its prompt, and ask Codex to adapt it to your project.
+**Scroll a camera lens apart. Scroll back to put it together.** Prism UI gives Codex 36 hands-on web interactions and six design systems. Try a demo in your browser, copy its prompt, then adapt it to your project.
 
-[![Prism UI website with a draggable WebGL knot and four interaction collections](site/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/)
+[Try the lens](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [Throw a ball](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [Compare two cabin sites](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [Watch the 32s film](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-en)
 
-## Watch the 32-second tour
+[![ORBIT 50 lens coming apart and reassembling. Open the live demo.](launch/lens.gif)](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32)
 
-[![Watch the Prism UI film](launch/cover-en.jpg)](https://yezhilei.github.io/prism-ui-skill/#film-en)
+### Install just the skill
 
-[Watch and try each demo](https://yezhilei.github.io/prism-ui-skill/#film-en) · [English MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui-en.mp4) · [Chinese MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [Chinese vertical MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [Media kit](launch/README.md)
+[Download v1.0.0 · 69 KiB](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.0.0.zip) · [Four editor setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
-The English cut includes localized controls and case studies. All cuts feature an instrumental score, tactile sound effects and on-screen titles. [Try the switch sound](https://yezhilei.github.io/prism-ui-skill/#spring) with audio enabled.
+Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
+
+```text
+$prism-ui Add a scroll-driven exploded lens to my product page. Reverse it on scroll up. Include keyboard chapter controls and a static diagram for reduced motion.
+```
+
+If this helped you ship something, star the repo to find it again. [Suggest interaction 37](https://github.com/yezhilei/prism-ui-skill/issues/new?template=interaction.md) with a page and a gesture you need.
+
+[Chinese film](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-zh) · [Portrait](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-vertical) · [Switch sound](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#spring) · [Media kit](launch/README.md)
 
 ## Live case studies
 

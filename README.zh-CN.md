@@ -2,23 +2,25 @@
 
 [English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#安装到-codex)
 
-为 Codex 网页开发准备的中文技能。根据已有前端项目、用户任务和可用空间选择设计体系，生成可复用的样式变量与可操作组件，再用浏览器检查关键状态。
+**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 36 个可操作的交互示例和 6 套设计规范整理成一个 Codex Skill。点开示例就能玩，复制提示词后可以让 Codex 在你的项目里实现。
 
-**6 套设计规范 · 36 组交互 · 无需前端构建即可试用示例**
+[试玩镜头拆解](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [甩动小球](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [对比旅宿页](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [看 32 秒短片](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-zh)
 
-[![拖动三维扭结，切换材质，选择交互示例](site/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/)
+[![ORBIT 50 镜头拆开再组装，点击进入可操作页面](launch/lens.gif)](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32)
 
-[流光导航](https://yezhilei.github.io/prism-ui-skill/#demo-1) · [层叠画册](https://yezhilei.github.io/prism-ui-skill/#demo-13) · [小球碰撞](https://yezhilei.github.io/prism-ui-skill/#demo-22) · [共享元素](https://yezhilei.github.io/prism-ui-skill/#demo-26) · [镜组拆解](https://yezhilei.github.io/prism-ui-skill/#demo-32)
+### 只安装技能
 
-点击任一效果即可在线试用。选中喜欢的交互，点「复制提示词」，安装技能后粘贴到 Codex。链接按钮可分享当前示例。
+[下载 v1.0.0 技能包 · 约 69 KiB](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.0.0.zip) · [四种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
-## 32 秒演示短片
+解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 
-[![Prism UI 演示视频](launch/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/#film-zh)
+```text
+$prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路径组装，键盘可切换章节，减少动画模式下显示静态分解图。
+```
 
-[分章观看与试玩](https://yezhilei.github.io/prism-ui-skill/#film-zh) · [全英文 MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui-en.mp4) · [中文横版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [竖版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [图文与发布素材](launch/README.md)
+觉得有用可以给仓库点个 Star。想要第 37 个交互？[告诉我你在哪个页面遇到了什么问题](https://github.com/yezhilei/prism-ui-skill/issues/new?template=interaction.md)。
 
-三版都有配乐和交互音效，无旁白。英文版连控件和案例界面都已翻译。也可以在[弹簧开关](https://yezhilei.github.io/prism-ui-skill/#spring)打开音效试试。
+[英文短片](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-en) · [中文竖版](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-vertical) · [开关音效](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#spring) · [发布素材](launch/README.md)
 
 ## 行业案例与真实页面对比
 

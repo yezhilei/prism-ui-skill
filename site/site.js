@@ -65,7 +65,7 @@ Iris reveal|圆形揭幕|Click a cover to reveal a detail page in a circle.|点�
 Sticky chapters|固定分章|Scroll inside the scene or select chapters.|在场景内滚动，或点击章节。
 Parallax|分层视差|Scroll slowly and compare the background and lens.|缓慢滚动，观察背景与镜头移动的差异。
 Camera rail|滚动视角|Scroll between chapters to move the camera.|在章节之间滚动，移动相机视角。
-Exploded view|可逆拆解|Scroll back to reassemble the lens.|向上滚动重新组装镜头。
+Exploded view|可逆拆解|Scroll inside the lens to separate the parts. Scroll back to reassemble them.|在镜头区域向下滚动拆开镜组，再向上滚动重新组装。
 Orbit control|轨道旋转|Drag the lens sideways or use the arrow keys.|横拖镜头或使用方向键。
 Local zoom|局部缩放|Adjust zoom to inspect the focus ring.|调节缩放，查看对焦环细节。
 Material swap|材质换色|Try all three finishes.|点击色块切换三种材质。
@@ -91,7 +91,8 @@ async function copy(value){
  catch{const area=$('textarea');area.value=value;$('dialog').showModal();area.select()}
 }
 all('[data-copy]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.copy).textContent));
-$('#link').onclick=()=>copy(location.href.split('#')[0]+'#demo-'+current);
+// 仅分享示例编号，避免传递原访问链接中的渠道参数或其他内容。
+$('#link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'#demo-'+current);
 $('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];copy(t(`$prism-ui Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`$prism-ui 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`))};
 function describe(){
  const [en,zh,a,b]=demos[current-1];$('#name').textContent=t(en,zh);$('#hint').textContent=t(a+' · Original demo in Chinese.',b);
@@ -99,6 +100,10 @@ function describe(){
 }
 function select(n){
  current=n;describe();
+ for(const link of all('.quick-tour a')){
+  if(link.hash==='#demo-'+n)link.setAttribute('aria-current','true');
+  else link.removeAttribute('aria-current')
+ }
  for(const b of list.children)b.toggleAttribute('aria-current',+b.dataset.id===n);
  const b=list.querySelector('[aria-current]');if(b){
    b.setAttribute('aria-current','true');const r=b.getBoundingClientRect(),s=list.getBoundingClientRect();
@@ -144,10 +149,10 @@ let started=false;
 function start(){if(!started){started=true;show(current)}}
 function route(){
  const n=Number(location.hash.match(/^#demo-(\d+)$/)?.[1]);if(!demos[n-1])return;
- group=groups.findIndex(g=>n<=g[3]);search.value='';current=n;filter();started=true;show(n);$('#play').scrollIntoView()
+ group=groups.findIndex(g=>n<=g[3]);search.value='';current=n;filter();started=true;show(n);$(matchMedia('(max-width: 900px)').matches?'#viewer':'#play').scrollIntoView()
 }
 window.addEventListener('hashchange',route);
-$('#families').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash)route()};
+$('.quick-tour').onclick=$('#families').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash)route()};
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;group=+b.dataset.group;search.value='';filter();start()};
 list.onclick=e=>{const n=+e.target.closest('button')?.dataset.id;if(n)show(n)};
 search.oninput=filter;
