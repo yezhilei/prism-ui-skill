@@ -2,25 +2,27 @@
 
 [English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#安装到-codex)
 
-**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 36 个可操作的交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。点开示例就能玩，复制提示词后可以让编程助手在你的项目里实现。
+**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 36 个中英双语交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。点开示例就能玩，复制提示词后可以让编程助手在你的项目里实现。
 
 [试玩镜头拆解](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [甩动小球](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [对比旅宿页](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [看 32 秒短片](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-zh)
 
 [![ORBIT 50 镜头拆开再组装，点击进入可操作页面](launch/lens.gif)](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32)
 
+**[试玩三个 AI 生成的网页](https://yezhilei.github.io/prism-ui-skill/#models)** · 同一份静音混音器需求，三个 OpenAI 模型各生成一次。[查看原始提示词、网页与浏览器实测](models/README.md)。
+
 ### 选择你的开发工具
 
-[官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [中文技能文档](skills/prism-ui/SKILL.zh-CN.md) · [English](skills/prism-ui/SKILL.md) · [跨系统测试](https://github.com/yezhilei/prism-ui-skill/actions/runs/52251894899)
+[官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [中文技能文档](skills/prism-ui/SKILL.zh-CN.md) · [English](skills/prism-ui/SKILL.md) · [跨系统测试](https://github.com/yezhilei/prism-ui-skill/actions/workflows/skill-checks.yml)
 
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.1.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.2.0.tgz prism-ui codex
 ```
 
 ### 手动安装（任选其一）
 
-[下载 v1.1.0 技能包 · 约 84 KiB](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.1.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.2.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.2.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 

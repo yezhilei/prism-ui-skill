@@ -19,6 +19,8 @@ section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 footer{margin-top:24px;flex-wrap:wrap}
 @media(max-width:760px){section{grid-template-columns:1fr}header{height:70px}.line{margin:22px 0 18px}small{font-size:12px}}
 @media(min-width:1100px){section{grid-template-columns:repeat(6,minmax(0,1fr))}prism-demo{grid-column:span 2}prism-demo:nth-child(-n+2){grid-column:span 3}}
+header .prism-language{flex:none;min-width:42px;height:36px;border:1px solid currentColor;border-radius:20px;color:inherit;background:none;cursor:pointer;font:600 13px system-ui;padding:0 8px;display:inline-grid;place-items:center}
+@media(max-width:500px){header:has(.prism-language){gap:5px}header:has(.prism-language) .logo,header:has(.prism-language) strong{font-size:14px}#pin header:has(.prism-language) strong{display:none}header:has(.prism-language) a{padding:2px!important;font-size:11px}}
 </style>
 <main>
 <header><strong>Prism UI</strong><a href="lab.html">基础交互 12 组　↗</a></header>
@@ -35,5 +37,6 @@ footer{margin-top:24px;flex-wrap:wrap}
 </section>
 <footer><span>所有操作均在本页生效，刷新后重置。</span><a href="motion.html">物理交互与页面转场 ↗</a><a href="immersive.html">沉浸滚动与 3D 交互 ↗</a></footer>
 </main>
+<script src="language.js" defer></script>
 <script src="interactions.js"></script>
 </html>

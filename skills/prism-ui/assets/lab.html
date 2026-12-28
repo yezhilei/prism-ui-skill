@@ -36,11 +36,14 @@ dialog{color:inherit;background:#191c22;border:1px solid #555b65;border-radius:1
 dialog .stack{margin-top:16px}.dragging{opacity:.45}
 @media(max-width:700px){nav{grid-template-columns:repeat(3,1fr)}header{padding-block:18px}nav button{font-size:13px}main{padding-top:16px}section{padding-inline:12px;min-height:340px}footer{align-items:start;flex-wrap:wrap}footer .row{margin-left:auto}.album.open{grid-template-columns:1fr;gap:10px;width:220px}.album:not(.open) .info{height:0}.line{padding:8px}.tools{gap:min(var(--gap,8px),max(5px,calc((100vw - 280px)/4)))}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+header .prism-language{flex:none;min-width:42px;height:36px;border:1px solid currentColor;border-radius:20px;color:inherit;background:none;cursor:pointer;font:600 13px system-ui;padding:0 8px;display:inline-grid;place-items:center}
+@media(max-width:500px){header:has(.prism-language){gap:5px}header:has(.prism-language) .logo,header:has(.prism-language) strong{font-size:14px}#pin header:has(.prism-language) strong{display:none}header:has(.prism-language) a{padding:2px!important;font-size:11px}}
 </style>
 <header><b class="logo">Prism UI</b><div class="row" style="gap:5px"><a href="studio.html" style="font-size:12px;padding:8px;color:var(--mint)">按钮与手势 ↗</a><a href="motion.html" style="font-size:12px;padding:8px;color:var(--mint)">物理与转场 ↗</a></div></header>
 <nav aria-label="选择交互"></nav>
 <main><section id="stage" aria-label="交互演示"></section>
 <footer><div aria-live="polite"><aside id="count"></aside><h1></h1><p id="hint"></p></div><div class="row"><button id="prev" aria-label="上一组">←</button><button id="next" aria-label="下一组">→</button></div></footer><a href="immersive.html">沉浸滚动与 3D 交互 ↗</a></main>
+<script src="language.js" defer></script>
 <script>
 const $=s=>document.querySelector(s),stage=$('#stage'),nav=$('nav'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const names=['流光导航','播放器展开','图标浮起','动态波形','列表密度','弹性栅格','前后对比','拖拽排序','折叠详情','进度反馈','命令面板','撤销操作'];
@@ -57,7 +60,7 @@ function show(i){
 const views=[
 ()=>{
  stage.innerHTML='<div class="tools"><button style="--c:#00a4df" aria-label="打开流光导航">≋</button><button style="--c:#bb5299" aria-label="打开流光导航">⌕</button><button style="--c:#7068e4" aria-label="打开流光导航">⊞</button><button style="--c:#21ba88" aria-label="打开流光导航">☷</button></div><a class="cta" href="dock.html">体验全屏导航 ↗</a>';
- stage.querySelectorAll('button').forEach(b=>b.onclick=()=>location.href='dock.html');
+ stage.querySelectorAll('button').forEach(b=>b.onclick=()=>location.href=$('a.cta').href);
 },
 ()=>{
  stage.innerHTML='<div class="panel album"><div class="art"></div><div class="info" inert><small>01 / PRISM</small><h2>余晖</h2><p>琥珀系列</p></div></div><button aria-expanded="false">展开播放器</button>';
@@ -79,7 +82,7 @@ const views=[
 },
 ()=>{
  stage.innerHTML='<div class="stack" id="density"></div><button id="toggle" aria-pressed="false">宽松间距</button>';
- ['晨雾','潮汐','晚风'].forEach((x,j)=>{const b=document.createElement('button');b.className='line';b.textContent=x;b.onclick=()=>[...$('#density').children].forEach(v=>{v.setAttribute('aria-pressed',v===b);v.style.color=v===b?'var(--mint)':'white';v.textContent=v.textContent.replace(' ✓','')+(v===b?' ✓':'')});$('#density').append(b);if(j===1)b.click()});
+ ['晨雾','潮汐','晚风'].forEach((x,j)=>{const b=document.createElement('button');b.className='line';b.dataset.name=x;b.textContent=x;b.onclick=()=>[...$('#density').children].forEach(v=>{v.setAttribute('aria-pressed',v===b);v.style.color=v===b?'var(--mint)':'white';v.textContent=v.dataset.name+(v===b?' ✓':'')});$('#density').append(b);if(j===1)b.click()});
  const b=$('#toggle');b.onclick=()=>{const wide=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',wide);$('#density').style.gap=wide?'16px':'8px'};$('#density').style.gap='8px';
 },
 ()=>{
@@ -100,9 +103,9 @@ const views=[
 ()=>{
  stage.innerHTML='<div class="stack" id="sort"></div>'+note();
  const list=$('#sort');let drag=null;
- function update(){[...list.children].forEach((r,i)=>{r.children[1].disabled=i===0;r.children[2].disabled=i===2});$('output').textContent=[...list.children].map(r=>r.firstChild.textContent).join(' → ')}
+ function update(){[...list.children].forEach((r,i)=>{r.children[1].disabled=i===0;r.children[2].disabled=i===2});$('output').textContent=[...list.children].map(r=>r.dataset.name).join(' → ')}
  function move(row,i){const rows=[...list.children];if(i<0||i>=rows.length)return;row.remove();list.insertBefore(row,list.children[i]||null);update();row.querySelector('button:not(:disabled)').focus()}
- for(const label of ['草图','配色','交付']){const r=document.createElement('div');r.className='line';r.draggable=true;r.innerHTML='<span>'+label+'</span><button aria-label="上移'+label+'">↑</button><button aria-label="下移'+label+'">↓</button>';list.append(r);
+ for(const label of ['草图','配色','交付']){const r=document.createElement('div');r.className='line';r.dataset.name=label;r.draggable=true;r.innerHTML='<span>'+label+'</span><button aria-label="上移'+label+'">↑</button><button aria-label="下移'+label+'">↓</button>';list.append(r);
  r.ondragstart=e=>{drag=r;e.dataTransfer.setData('text/plain',label);r.classList.add('dragging')};r.ondragover=e=>e.preventDefault();r.ondrop=e=>{e.preventDefault();if(drag)move(drag,[...list.children].indexOf(r));r.classList.remove('dragging');if(drag)drag.classList.remove('dragging');drag=null};r.ondragend=()=>{r.classList.remove('dragging');drag=null};
  [1,2].forEach(k=>r.children[k].onclick=()=>move(r,[...list.children].indexOf(r)+(k===1?-1:1)))}update();
 },
@@ -126,6 +129,8 @@ const views=[
 names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);nav.append(b)});
 $('#next').onclick=()=>show(current+1);$('#prev').onclick=()=>show(current-1);show(1);
 </script>
-<style>[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}header .prism-language{flex:none;min-width:42px;height:36px;border:1px solid currentColor;border-radius:20px;color:inherit;background:none;cursor:pointer;font:600 13px system-ui;padding:0 8px;display:inline-grid;place-items:center}
+@media(max-width:500px){header:has(.prism-language){gap:5px}header:has(.prism-language) .logo,header:has(.prism-language) strong{font-size:14px}#pin header:has(.prism-language) strong{display:none}header:has(.prism-language) a{padding:2px!important;font-size:11px}}
+</style>
 </html>
 

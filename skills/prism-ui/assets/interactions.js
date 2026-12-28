@@ -164,13 +164,13 @@ morph:{
   function open(on){f.classList.toggle('open',on);add.hidden=on;add.setAttribute('aria-expanded',on);input.hidden=$('.ok').hidden=$('.cancel').hidden=!on;msg.textContent='';input.value='';(on?input:add).focus({preventScroll:true})}
   add.onclick=()=>open(true);$('.cancel').onclick=()=>open(false);
   f.onkeydown=e=>{if(e.key==='Escape'&&!e.isComposing)open(false)};
-  function insert(name){
-   const b=document.createElement('button');b.append(document.createTextNode(name));b.insertAdjacentHTML('beforeend',icon('close'));b.setAttribute('aria-label','移除标签 '+name);
+  function insert(name,sample=false){
+   const b=document.createElement('button');if(!sample)b.dataset.userTag='';b.append(document.createTextNode(name));b.insertAdjacentHTML('beforeend',icon('close'));b.setAttribute('aria-label','移除标签 '+name);
    tags.append(b);items.add(name);animate(b,[{transform:'scale(.6)',opacity:0},{transform:'none',opacity:1}]);
    b.onclick=()=>{items.delete(name);b.remove();(input.hidden?add:input).focus({preventScroll:true});emit({tags:[...items]})}
   }
-  insert('灵感');
-  f.onsubmit=e=>{e.preventDefault();const name=input.value.trim();const error=!name?'请输入标签':items.has(name)?'标签已存在':items.size>=4?'最多 4 个，请先移除一个':'';
+  insert('灵感',true);
+  f.onsubmit=e=>{e.preventDefault();const name=input.value.trim();const error=!name?'请输入标签':(items.has(name)||[...tags.children].some(b=>b.textContent===name))?'标签已存在':items.size>=4?'最多 4 个，请先移除一个':'';
    if(error){msg.textContent=error;input.focus();return}
    insert(name);open(false);msg.textContent='已添加 '+name;emit({tags:[...items]})
   }
@@ -219,7 +219,7 @@ actions:{
   b.onclick=()=>open(list.hidden);
   items.forEach((item,i)=>item.onclick=()=>{
    const active=tile.classList.toggle(['layer','outline','star'][i]);item.setAttribute('aria-pressed',active);if(i===2)tile.innerHTML=active?icon('star'):'';
-   const labels=items.filter(v=>v.getAttribute('aria-pressed')==='true').map(v=>v.textContent);$('output').textContent=labels.join(' · ')||'原始图形';emit({labels});open(false)
+   const labels=['图层','描边','标记'].filter((_,i)=>items[i].getAttribute('aria-pressed')==='true');$('output').textContent=labels.join(' · ')||'原始图形';emit({labels});open(false)
   });
   pad.onkeydown=e=>{if(list.hidden)return;if(e.key==='Escape')open(false);if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();items[(items.indexOf(e.target)+(e.key==='ArrowDown'?1:2))%3].focus()}};
   const outside=e=>{if(!list.hidden&&!e.composedPath().includes(pad))open(false,false)};

@@ -1,0 +1,243 @@
+{
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "samples": [
+    {
+      "id": "gpt-6.3-astra",
+      "width": 1280,
+      "geometry": [
+        1280,
+        800,
+        717
+      ],
+      "init": [
+        60,
+        30,
+        10
+      ],
+      "moved": [
+        61,
+        31,
+        11
+      ],
+      "live": [
+        "61%",
+        "31%",
+        "11%"
+      ],
+      "reset": [
+        60,
+        30,
+        10
+      ],
+      "after": [
+        "60%",
+        "30%",
+        "10%"
+      ],
+      "before": "Play",
+      "playing": "Pause",
+      "paused": "Play",
+      "anim": 0,
+      "errors": []
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "width": 390,
+      "geometry": [
+        390,
+        844,
+        771
+      ],
+      "init": [
+        60,
+        30,
+        10
+      ],
+      "moved": [
+        61,
+        31,
+        11
+      ],
+      "live": [
+        "61%",
+        "31%",
+        "11%"
+      ],
+      "reset": [
+        60,
+        30,
+        10
+      ],
+      "after": [
+        "60%",
+        "30%",
+        "10%"
+      ],
+      "before": "Play",
+      "playing": "Pause",
+      "paused": "Play",
+      "anim": 0,
+      "errors": []
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "width": 1280,
+      "geometry": [
+        1280,
+        800,
+        724
+      ],
+      "init": [
+        60,
+        30,
+        10
+      ],
+      "moved": [
+        61,
+        31,
+        11
+      ],
+      "live": [
+        "61%",
+        "31%",
+        "11%"
+      ],
+      "reset": [
+        60,
+        30,
+        10
+      ],
+      "after": [
+        "60%",
+        "30%",
+        "10%"
+      ],
+      "before": "Play",
+      "playing": "Pause",
+      "paused": "Play",
+      "anim": 0,
+      "errors": [
+        "Missing slider label: Rain"
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "width": 390,
+      "geometry": [
+        390,
+        844,
+        775
+      ],
+      "init": [
+        60,
+        30,
+        10
+      ],
+      "moved": [
+        61,
+        31,
+        11
+      ],
+      "live": [
+        "61%",
+        "31%",
+        "11%"
+      ],
+      "reset": [
+        60,
+        30,
+        10
+      ],
+      "after": [
+        "60%",
+        "30%",
+        "10%"
+      ],
+      "before": "Play",
+      "playing": "Pause",
+      "paused": "Play",
+      "anim": 0,
+      "errors": [
+        "Missing slider label: Rain"
+      ]
+    },
+    {
+      "id": "gpt-6-luna",
+      "width": 1280,
+      "geometry": [
+        1280,
+        860,
+        734
+      ],
+      "init": [
+        60,
+        30,
+        10
+      ],
+      "moved": [
+        61,
+        31,
+        11
+      ],
+      "live": [
+        "61%",
+        "31%",
+        "11%"
+      ],
+      "reset": [
+        60,
+        30,
+        10
+      ],
+      "after": [
+        "60%",
+        "30%",
+        "10%"
+      ],
+      "before": "Play soundscape",
+      "playing": "Pause soundscape",
+      "paused": "Play soundscape",
+      "anim": 0,
+      "errors": []
+    },
+    {
+      "id": "gpt-6-luna",
+      "width": 390,
+      "geometry": [
+        390,
+        1084,
+        982
+      ],
+      "init": [
+        60,
+        30,
+        10
+      ],
+      "moved": [
+        61,
+        31,
+        11
+      ],
+      "live": [
+        "61%",
+        "31%",
+        "11%"
+      ],
+      "reset": [
+        60,
+        30,
+        10
+      ],
+      "after": [
+        "60%",
+        "30%",
+        "10%"
+      ],
+      "before": "Play soundscape",
+      "playing": "Pause soundscape",
+      "paused": "Play soundscape",
+      "anim": 0,
+      "errors": []
+    }
+  ]
+}

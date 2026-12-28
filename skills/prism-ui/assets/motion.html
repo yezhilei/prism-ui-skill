@@ -57,6 +57,8 @@ footer{margin-top:24px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}article,article:nth-child(-n+2){grid-column:span 1}article:nth-child(2){grid-column:1/-1;grid-row:2}.previous,#stage{min-height:295px;padding:18px}.poster{aspect-ratio:1}.detail .poster{aspect-ratio:1.25}}
 @media(max-width:660px){header{gap:5px}nav{gap:12px;font-size:12px}strong{font-size:18px}.line{margin:22px 0 14px}#modes{width:100%}#modes button{padding:0;flex:1;font-size:13px}.covers{grid-template-columns:1fr;gap:10px}.cover{grid-template-columns:40% 1fr;align-items:center}.poster{aspect-ratio:1.32}.detail{grid-template-columns:1fr;gap:4px}.detail .poster{aspect-ratio:1.65}.words{padding:0}.words h3,.words p{margin:6px 0}.words p{font-size:14px}.previous,#stage{padding:14px;min-height:310px}.grid{grid-template-columns:1fr}article{padding:17px 15px;min-height:246px}.caption{font-size:14px}.caption span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.cover:hover svg{scale:1}}
+header .prism-language{flex:none;min-width:42px;height:36px;border:1px solid currentColor;border-radius:20px;color:inherit;background:none;cursor:pointer;font:600 13px system-ui;padding:0 8px;display:inline-grid;place-items:center}
+@media(max-width:500px){header:has(.prism-language){gap:5px}header:has(.prism-language) .logo,header:has(.prism-language) strong{font-size:14px}#pin header:has(.prism-language) strong{display:none}header:has(.prism-language) a{padding:2px!important;font-size:11px}}
 </style>
 <main>
 <header><strong>Prism UI</strong><nav><a href="lab.html">基础交互 ↗</a><a href="studio.html">按钮与手势 ↗</a></nav></header>
@@ -80,6 +82,7 @@ footer{margin-top:24px}
 </div>
 <footer><span>PRISM UI　/　MOTION STUDIES</span><a href="immersive.html">沉浸滚动与 3D 交互 ↗</a></footer>
 </main>
+<script src="language.js" defer></script>
 <script src="motion.js"></script>
 <script src="playground.js"></script>
 </html>

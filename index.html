@@ -14,21 +14,22 @@
 <meta property="og:image:alt" content="Prism UI · 36 interactive web demos for Codex">
 <meta name="twitter:title" content="Prism UI · Interactive web design for Codex">
 <meta name="twitter:image" content="https://yezhilei.github.io/prism-ui-skill/launch/cover-en.jpg">
+<link rel="stylesheet" href="models/lab.css"><script defer src="models/lab.js"></script>
 </head><body id="top">
 <header><div class="wrap bar">
 <a class="logo" href="#top"><img src="site/prism.svg" width="33" height="31" alt="">Prism UI</a>
-<nav><a href="#play" data-cn="交互实验室">Playground</a><a href="#show" data-cn="案例展示">Showcase</a><a href="#compare" data-cn="前后对比">Compare</a><a href="#install" data-cn="安装指南">Docs</a></nav>
+<nav><a href="#play" data-cn="交互实验室">Playground</a><a href="#show" data-cn="案例展示">Showcase</a><a href="#compare" data-cn="前后对比">Compare</a><a href="#models" data-cn="模型实测">Models</a><a href="#install" data-cn="安装指南">Docs</a></nav>
 <div class="actions"><button id="lang" aria-label="切换为中文">中</button><button id="theme" data-icon="sun" data-label="Switch theme|切换主题"></button>
 <a class="star btn" href="https://github.com/yezhilei/prism-ui-skill" data-icon="star"><span data-cn="GitHub 加星">Star on GitHub</span></a></div>
 </div></header>
 <main>
 <div class="wrap">
 <section class="hero">
-<div class="intro"><div class="tag"><i></i> AGENT SKILL　 /　 V1.1</div>
+<div class="intro"><div class="tag"><i></i> AGENT SKILL　 /　 V1.2</div>
 <h1>Prism <em>UI</em></h1>
-<p data-cn="先试玩，再把手感带进你的网页。36 组交互、6 套设计规范，提供 8 种工具的安装方式。">Try 36 live interactions, from tactile switches to 3D product views. Bring them to your project with six design systems and setup guides for eight tools.</p>
+<p data-cn="先试玩，再把手感带进你的网页。36 组中英双语交互、6 套设计规范，提供 8 种工具的安装方式。">Try 36 bilingual interactions, from tactile switches to 3D product views. Bring them to your project with six design systems and setup guides for eight tools.</p>
 <div class="ctas"><a class="btn primary" href="#play"><span data-cn="探索交互">Explore demos</span><i data-icon="down"></i></a><a class="btn" href="#install" data-icon="terminal"><span data-cn="安装技能">Install skill</span></a></div>
-<a href="#film" class="watch"><b data-icon="play"></b><span data-cn="看演示短片">Watch the film</span><time>00:32</time></a>
+<a href="#film" class="watch"><b data-icon="play"></b><span data-cn="看演示短片">Watch the film</span><time>00:32</time></a> <a class="model-shortcut" href="#models" data-cn="三款 AI 实测 ↓">3 AI builds ↓</a>
 </div>
 <div class="stage">
 <div class="sky"></div><canvas id="knot" tabindex="0" role="img" data-label="Drag or use arrow keys to rotate the knot. Home resets.|拖动或按方向键旋转，按 Home 复位"></canvas>
@@ -102,7 +103,43 @@
 <button class="btn" id="switch-sound" aria-pressed="false" data-cn="开关音效">Switch sound</button></div>
 <div class="comparison"><div class="row"><button aria-pressed="false" data-cn="基础">Basic</button><button aria-pressed="true" data-cn="弹簧">Spring</button></div>
 <button role="switch" id="switch" aria-checked="false" data-label="Toggle|切换"><span></span></button></div></div></section>
-<section class="section" id="install"><div class="tag">03 &nbsp; / &nbsp; DOCS</div><h2 data-cn="安装与使用">Get started</h2>
+<section class="section" id="models">
+<div class="tag">03 &nbsp; / &nbsp; MODEL LAB</div>
+<h2 data-cn="一份需求，三种实现">One brief, three builds</h2>
+<p data-cn="三个 OpenAI 模型各用一次 Prism UI 1.1，独立制作同一个静音混音器。拖动滑块、按播放，试试它们如何呈现同一场雨。原始页面保留英文。">Three OpenAI models each used Prism UI 1.1 once to build Drift, a silent mixer. Move the sliders and press play to see three interpretations of rain. The original builds are in English.</p>
+<div class="model-tools"><div role="group" aria-label="Preview size / 预览尺寸">
+<button aria-pressed="true" data-size="390" data-cn="手机 · 390">Mobile · 390</button>
+<button aria-pressed="false" data-size="1280" data-cn="桌面 · 1280">Desktop · 1280</button></div>
+<a href="https://github.com/yezhilei/prism-ui-skill/blob/main/models/README.md" data-cn="查看测试记录 ↗">Test records ↗</a></div>
+<div class="model-grid">
+ <article>
+ <h3><small>01</small> gpt-6.3-astra</h3>
+ <div class="sample-frame"><iframe loading="lazy" sandbox="allow-scripts" title="Drift · gpt-6.3-astra" lang="en" src="models/gpt-6.3-astra/index.html" width="390" height="844"></iframe></div>
+ <p data-cn="灯塔插画下方用了三条刻度滑轨。三个滑块都有无障碍名称，两种尺寸均能一屏显示。">The lighthouse scene uses a graduated dial for each layer. All three sliders had accessible names. Both layouts fit the viewport.</p>
+ <div class="model-links"><a href="models/gpt-6.3-astra/index.html" target="_blank" rel="noopener" data-cn="打开原版 ↗">Open original ↗</a>
+ <a href="https://github.com/yezhilei/prism-ui-skill/blob/main/models/gpt-6.3-astra/index.html" data-cn="源码 ↗">Source ↗</a></div>
+ </article>
+ <article>
+ <h3><small>02</small> gpt-6.2-sol</h3>
+ <div class="sample-frame"><iframe loading="lazy" sandbox="allow-scripts" title="Drift · gpt-6.2-sol" lang="en" src="models/gpt-6.2-sol/index.html" width="390" height="844"></iframe></div>
+ <p data-cn="播放键叠在落日上。雨量滑块能用键盘调节，但与 SVG 图案共用 ID，浏览器读不到它的名称。">The play button sits over the sunset. Rain works by keyboard, but the SVG and input share an ID, leaving the slider without an accessible name.</p>
+ <div class="model-links"><a href="models/gpt-6.2-sol/index.html" target="_blank" rel="noopener" data-cn="打开原版 ↗">Open original ↗</a>
+ <a href="https://github.com/yezhilei/prism-ui-skill/blob/main/models/gpt-6.2-sol/index.html" data-cn="源码 ↗">Source ↗</a></div>
+ </article>
+ <article>
+ <h3><small>03</small> gpt-6-luna</h3>
+ <div class="sample-frame"><iframe loading="lazy" sandbox="allow-scripts" title="Drift · gpt-6-luna" lang="en" src="models/gpt-6-luna/index.html" width="390" height="844"></iframe></div>
+ <p data-cn="深色界面为每种声音单独分区。390 × 844 下页面高 1,084 像素，需要向下滚动才能播放。">The dark layout gives each sound a separate panel. At 390 × 844, scroll down for playback. The page is 1,084 px tall.</p>
+ <div class="model-links"><a href="models/gpt-6-luna/index.html" target="_blank" rel="noopener" data-cn="打开原版 ↗">Open original ↗</a>
+ <a href="https://github.com/yezhilei/prism-ui-skill/blob/main/models/gpt-6-luna/index.html" data-cn="源码 ↗">Source ↗</a></div>
+ </article>
+</div>
+<details><summary data-cn="查看同题提示词和测试方法">View the prompt and test method</summary>
+<p id="modelPrompt" lang="en">Design and implement a polished single-screen interactive soundscape mixer for a fictional product called Drift. Use English UI. Give it original visual artwork, a clear typographic hierarchy and tactile feedback. Provide three named native range inputs Rain, Wind and Waves initially at 60, 30 and 10 percent, visible live numeric values and a Reset button that restores all three. Include a Play/Pause control with a visual state change. This is a silent visual prototype, label it as such. Support keyboard, reduced motion and responsive layouts at 390 and 1280 px. Deliver one self-contained index.html using only inline HTML, CSS, SVG and JavaScript. No network, storage, audio, external assets or libraries.</p>
+<button class="btn" data-copy="modelPrompt" data-cn="复制英文提示词">Copy prompt</button>
+<p data-cn="每个模型仅生成一次，未手工修改。用 Edge 在 390 × 844 与 1280 × 800 下检查了布局、键盘调节、重置、播放切换与减少动态效果。结果仅代表这三份作品，不能据此判断哪个模型普遍更强。">One independent run per model, with no manual edits. We checked layout, arrow keys, reset, playback state and reduced motion in Edge at 390 × 844 and 1280 × 800. This sample describes three outputs and cannot establish a model ranking.</p></details>
+</section>
+<section class="section" id="install"><div class="tag">04 &nbsp; / &nbsp; DOCS</div><h2 data-cn="安装与使用">Get started</h2>
 <div class="setup">
 <div class="picker" role="group" aria-label="Development tool / 开发工具" id="toolPicker"></div>
 <div class="steps">
@@ -122,7 +159,7 @@
 <button class="btn" data-copy="example" data-icon="copy"><span data-cn="复制提示词">Copy prompt</span></button></article></div>
 <div class="setup-note"><span id="statusTool" role="status"></span><a id="officialTool" target="_blank" rel="noopener" data-cn="官方文档 ↗">Tool docs ↗</a></div>
 </div>
-<div class="other-tools"><a href="downloads/prism-ui-v1.1.0.zip" download data-cn="下载 Skill · v1.1.0 · ZIP ↓">Skill · v1.1.0 · ZIP ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/COMPATIBILITY.md" data-cn="兼容性与实测记录 ↗">Compatibility &amp; tests ↗</a></div>
+<div class="other-tools"><a href="downloads/prism-ui-v1.2.0.zip" download data-cn="下载 Skill · v1.2.0 · ZIP ↓">Skill · v1.2.0 · ZIP ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/COMPATIBILITY.md" data-cn="兼容性与实测记录 ↗">Compatibility &amp; tests ↗</a></div>
 <div id="license" class="license">
 <div><h3 data-cn="代码与文档采用 MIT 许可">MIT for code and docs</h3>
 <p data-cn="含 Skill 与示例代码。分发副本时请保留版权和许可声明。品牌、图片、宣传图文、视频、配乐和音效另行保留。">Includes the Skill and examples. Keep the copyright and permission notices with copies. Branding, images, promotional copy, films, music and sound effects are reserved.</p></div>

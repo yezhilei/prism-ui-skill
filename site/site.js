@@ -108,7 +108,7 @@ function renderSetup(){
  $('#toolTitle').textContent=name;
  $('#scope').textContent=dest;
  $('#officialTool').href=docs;
- const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.1.0.tgz prism-ui '+tool;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.2.0.tgz prism-ui '+tool;
  const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
  const [help,content,label]={
   cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],
@@ -125,6 +125,7 @@ function renderSetup(){
 }
 function localize(){
  renderSetup();
+ $('.feature').href=assets+'immersive.html?lang='+t('en','zh');
  document.documentElement.lang=cn?'zh-CN':'en';document.documentElement.classList.toggle('light',light);
  for(const b of all('[data-cn]')){b.dataset.en??=b.textContent;b.textContent=t(b.dataset.en,b.dataset.cn)}
  $('#theme').dataset.icon=light?'moon':'sun';
@@ -135,7 +136,7 @@ function localize(){
  $('#filters').innerHTML=[t('All','全部'),...groups.map(g=>t(...g))].map((s,i)=>`<button data-group="${i-1}">${s}</button>`).join('');
 }
 function remember(){try{localStorage.lang=t('en','zh');localStorage.theme=light?'light':'dark'}catch{/* 浏览器禁用存储时不写入。 */}}
-$('#lang').onclick=()=>{cn=!cn;localize();filter();describe();remember()};
+$('#lang').onclick=()=>{cn=!cn;localize();filter();describe();remember();syncDemo()};
 $('#theme').onclick=()=>{light=!light;document.documentElement.classList.toggle('light',light);$('#theme').dataset.icon=light?'moon':'sun';paintIcon($('#theme'));remember()};
 async function copy(value){
  try{await navigator.clipboard.writeText(value);$('#toast').textContent=t('Copied','已复制');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',1550)}
@@ -145,8 +146,14 @@ all('[data-copy]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.copy).textConte
 // 仅分享示例编号，避免传递原访问链接中的渠道参数或其他内容。
 $('#link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'#demo-'+current);
 $('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];copy(t(`${prefix()} Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`${prefix()} 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`))};
+function syncDemo(){
+ const lang=t('en','zh'),frame=$('#screen iframe');
+ if(!frame)return;
+ const link=new URL($('#open').href);link.searchParams.set('lang',lang);$('#open').href=link.href;
+ frame.contentDocument?.defaultView?.setPrismLanguage?.(lang)
+}
 function describe(){
- const [en,zh,a,b]=demos[current-1];$('#name').textContent=t(en,zh);$('#hint').textContent=t(a+' · Original demo in Chinese.',b);
+ const [en,zh,a,b]=demos[current-1];$('#name').textContent=t(en,zh);$('#hint').textContent=t(a,b);
  $('#count').textContent=pad(current)+' / 36';if($('#screen iframe'))$('#screen iframe').title=t(en,zh)
 }
 function select(n){
@@ -176,10 +183,11 @@ function show(n){
  select(n);if(location.hash.startsWith('#demo-')||location.hash==='#play')history.replaceState(null,'','#demo-'+n);
  const file=n===1?'dock':n<=12?'lab':n<=20?'studio':n<=28?'motion':'immersive';
  $('#source').href=repo+'/blob/main/'+assets+({studio:'interactions.js',motion:'playground.js',immersive:'showcase.js'}[file]||file+'.html');
- $('#open').href=assets+file+'.html';
+ $('#open').href=assets+file+'.html?lang='+t('en','zh');
  const frame=document.createElement('iframe');frame.title=$('#name').textContent;
  frame.onload=()=>{
   const d=frame.contentDocument;if(!d||!d.body){$('#hint').textContent=t('Offline preview shows the original file. Use the website to isolate this demo.','离线预览显示整份原版示例。请通过官网单独查看所选交互。');return}
+  syncDemo();
   let css='';
   if(file==='lab'){
     d.querySelectorAll('nav button')[n-1].click();css='header,nav,footer{display:none}main{padding:0;width:100%}#stage{min-height:100dvh;border:0;border-radius:0}'

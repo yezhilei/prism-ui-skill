@@ -57,7 +57,7 @@
  init();
  const orbit=M.orbit(canvas,(a,b)=>{yaw=a;pitch=b;schedule()});
  function swatch(i){
-  mat=i;chips.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#finish').textContent=chips[i].getAttribute('aria-label');schedule()
+  mat=i;chips.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#finish').textContent=['石墨黑','雾银色','苔绿色'][i];schedule()
  }
  chips.forEach((b,i)=>b.onclick=()=>swatch(i));
  function values(){

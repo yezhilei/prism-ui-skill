@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drift — Coastal rain</title>
+<style>
+*{box-sizing:border-box}
+body{--p-bg:#f6f4eb;--p-ink:#132d44;--p-action:#165e90;--p-ring:#cd4a23;--p-hit:44px;--p-fast:150ms;margin:0;background:var(--p-bg);color:var(--p-ink);font:16px Arial,sans-serif;min-height:100svh;display:grid;align-items:center}
+main{width:min(1120px,89%);margin:auto;padding:clamp(20px,4vh,56px) 0}
+header,.brand,.note,.transport,button,label{display:flex;align-items:center}
+header,.transport{justify-content:space-between}
+.brand{gap:10px;font:bold 34px Georgia,serif;letter-spacing:-2px}
+.note{gap:8px;font-size:13px;color:#475e6d}
+.icon{width:24px;height:24px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.note svg{width:17px}
+.scene{width:100%;height:clamp(240px,41vh,470px);display:block;border-radius:18px;margin:clamp(20px,3.4vh,42px) 0;background:#a2c9d4}
+.transport{gap:20px;border-bottom:1px solid #c7cfca;padding-bottom:clamp(20px,3.4vh,40px)}
+h1{font:normal clamp(40px,4.7vw,68px)/1.08 Georgia,serif;margin:4px 0 0;letter-spacing:-.058em}
+.kicker{font:600 11px Arial;letter-spacing:.19em;text-transform:uppercase;color:#446578}
+.title{margin-right:auto}
+button{border:0;justify-content:center;gap:8px;min-height:var(--p-hit);font:600 15px Arial;color:inherit;background:none;cursor:pointer;border-radius:100px;transition:transform var(--p-fast),background var(--p-fast)}
+#play{width:132px;height:58px;background:var(--p-ink);color:white;font-size:17px}
+#play:hover,.playing #play{background:var(--p-action)}
+#play svg{fill:currentColor;width:20px}
+#reset{padding:0 14px}
+#reset:hover{background:#e3e8e3}
+#reset svg{width:18px}
+button:active{transform:scale(.94)}
+:focus-visible{outline:3px solid var(--p-ring);outline-offset:4px}
+form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;margin-top:clamp(20px,3.4vh,42px)}
+label{font-weight:600;font-size:19px;gap:12px}
+label svg{color:var(--p-action)}
+output{margin-left:auto;font:16px Consolas,monospace}
+.scrub{position:relative;height:48px;margin-top:6px}
+.ticks{display:flex;justify-content:space-between;align-items:center;position:absolute;inset:0 11px}
+i{width:2px;height:var(--h);background:#b9c6c8;border-radius:3px;transition:height var(--p-fast)}
+i.on{background:var(--p-action)}
+input{appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;cursor:pointer;border-radius:8px}
+input::-webkit-slider-thumb{appearance:none;background:var(--p-ink);border:3px solid var(--p-bg);width:22px;height:38px;border-radius:14px;transition:transform var(--p-fast)}
+input::-moz-range-thumb{background:var(--p-ink);border:3px solid var(--p-bg);width:16px;height:32px;border-radius:14px}
+input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.pause,.playing .start{display:none}
+.playing .pause{display:block}
+#rainfall,#surf,#breeze{animation:fall .85s linear infinite}
+#surf{animation:roll 5s ease-in-out infinite alternate}
+#breeze{animation:roll 12s ease-in-out infinite alternate-reverse}
+body:not(.playing) .scene g[id]{animation-play-state:paused}
+@keyframes fall{to{transform:translate(-20px,64px)}}
+@keyframes roll{to{transform:translateX(26px)}}
+@media(max-width:700px){
+main{width:90%;padding:20px 0}
+.brand{font-size:29px}.note{font-size:12px}
+.scene{height:clamp(180px,30svh,295px);margin:18px 0}
+.transport{display:grid;grid-template-columns:1fr auto;gap:12px;padding-bottom:14px}
+.title{grid-column:1/-1}h1{font-size:42px}
+#play{height:48px;width:115px}#reset{padding:0 6px}
+form{grid-template-columns:100%;gap:10px;margin-top:16px}
+label{font-size:17px;gap:9px}.scrub{margin:0;height:44px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(forced-colors:active){input{appearance:auto}.ticks{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 10Q9 2 19 9T38 7M2 17Q9 9 19 16T38 14M2 24Q9 16 19 23T38 21"/></svg>Drift</div>
+<div class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></svg>Silent visual prototype</div>
+</header>
+<svg class="scene" role="img" aria-label="A white lighthouse above a blue bay in the rain, facing a tangerine sun" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8cbacb"/><stop offset=".6" stop-color="#f8e6c6"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#6eacb8"/><stop offset="1" stop-color="#175676"/></linearGradient>
+<filter id="paper"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="drops" width="100" height="64" patternUnits="userSpaceOnUse" patternTransform="skewX(-17.35)"><path stroke="#fffde8" d="M4 7v17m31 6v9m14-35v12m26 22v19m17-40v7M19 51v9"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v420H0z"/>
+<circle cx="744" cy="157" r="77" fill="#fa7142"/>
+<g id="breeze" fill="#fff5da" opacity=".66">
+<path d="M60 104l148-10 53-10 36 4 90-1 43 6 146 9zM546 144l95-9 23-4 108 11zM824 88l81-14 30 3 93-16 187 27zM791 180l150-13 97 13z"/>
+</g>
+<path fill="#82a8af" d="M0 155L230 186 313 173 443 203 502 198 657 243H0zM708 244l106-27 45 3 79-26 23 3 129-58 110-12v134z"/>
+<path fill="#497f91" d="M795 248l67-14 23 2 39-11 45-5 98-39 41 1 92-45v124z"/>
+<path fill="url(#sea)" d="M0 245h1200v175H0z"/>
+<g id="surf"></g>
+<path fill="#245a72" d="M0 143l70 20 37 28 69 7 53 23 62 15 53 34 85 14H0zM1200 178l-53 18-30 34-50 11-11 14-79 15 223-2z"/>
+<g fill="#12374e">
+<path d="M432 134v-16h34v16zm-5-17 22-15 22 15zm21-13V92h2v12zM425 135h48v6h-48z"/>
+<path d="M432 141h34l10 103h-55z" fill="#fff3d5"/>
+<path d="M432 141h12l-3 100h-20z" fill="#a8babe"/>
+<path fill="#dc542f" d="M430 161h38l2 20h-42z"/>
+<path d="M447 149h4v8h-4zm0 44h4v9h-4zm-4 27q6-8 12 0v19h-12z"/>
+<path fill="#ffbd59" d="M437 121h24v11h-24z"/>
+<path fill="#fff2cd" d="M379 218h48v22h-48z"/>
+<path fill="#d35332" d="M369 219l15-16h30l17 16z"/>
+<path d="M0 173l119 44 81-9 65 31 69-13 28 8 66-6 45 9 31-1 17 16 30 7 6 18 58 30 22 26 54 15-20 6-126-6-163 43-48 29H0z"/>
+<g id="trees"></g>
+<path d="M1200 304l-60 23-56 7-58 41-98 22-46 23h318z"/>
+</g>
+<path fill="#376b7a" d="M320 244l100-8 52 10-114 5-79 31zm116 37 55-31 26 11-23-2zm65 30 42-31 12 11-23-1zm-286 71 98-83 66-19-66 44zM989 405l97-58 25-3z"/>
+<path fill="#0d293f" d="M0 280l60 28 53-4 78 41 40-4 81 47 56 2 56 30H0z"/>
+<g fill="none" stroke="#15354b" stroke-width="3" stroke-linecap="round"><path d="M554 139q10-2 17 6 5-12 19-14M601 109q7 1 12 7 5-8 13-8M619 164q6-3 13 3 3-8 10-9"/></g>
+<g id="rainfall"><path fill="url(#drops)" d="M-50-70h1350v520H-50z"/></g>
+<path filter="url(#paper)" opacity=".26" style="mix-blend-mode:overlay" d="M0 0h1200v420H0z"/>
+</svg>
+<div class="transport">
+<div class="title"><div class="kicker">Soundscape mixer</div><h1>Coastal rain</h1></div>
+<button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/><path class="pause" d="M4 3h6v18H4zm10 0h6v18h-6z"/></svg><span>Play</span></button>
+<button id="reset" form="mix" type="reset"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Reset</button>
+</div>
+<form id="mix">
+<div><label for="rain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11 1 4 4 0 0 1 2 8M9 13l-2 5m7-5-3 8m6-4-1 3"/></svg>Rain<output for="rain" aria-live="off">60%</output></label><div class="scrub"><input type="range" name="Rain" id="rain" value="60"></div></div>
+<div><label for="wind"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-2-5M5 16h9a3 3 0 1 1-3 3"/></svg>Wind<output for="wind" aria-live="off">30%</output></label><div class="scrub"><input type="range" name="Wind" id="wind" value="30"></div></div>
+<div><label for="waves"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7q4-4 10 0t10 0M2 12q4-4 10 0t10 0M2 17q4-4 10 0t10 0"/></svg>Waves<output for="waves" aria-live="off">10%</output></label><div class="scrub"><input type="range" name="Waves" id="waves" value="10"></div></div>
+</form>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+let seed=715;
+const random=()=> (seed=seed*16807%2147483647)/2147483647;
+for(let i=0;i<400;i++){
+ const x=random()*1290-60,y=247+random()*175,w=4+random()*80;
+ $('#surf').insertAdjacentHTML('beforeend','<path fill="'+(Math.abs(x-738)<20+random()*56?'#ffd29c':random()<.6?'#bde0dd':'#184b66')+'" opacity="'+(.28+random()*.63)+'" d="M'+x+' '+y+'l'+w+' -1 -'+w*.73+' '+(1+random()*3)+'z"/>')
+}
+for(let i=0;i<80;i++){
+ const x=random()*362,y=234+random()*18,h=(16+random()*104)*(1-x/450);
+ $('#trees').insertAdjacentHTML('beforeend','<path transform="translate('+x+' '+y+') scale('+h/100+')" d="M0-100L-10-62H-6L-16-34H-10L-23 0H23L10-34H16L6-62H10Z"/>')
+}
+const updates=Array.from(document.querySelectorAll('input'),(input,n)=>{
+ const ticks=document.createElement('div');ticks.className='ticks';ticks.ariaHidden='true';
+ input.before(ticks);
+ const marks=Array.from({length:61},()=>ticks.appendChild(document.createElement('i')));
+ const update=()=>{
+ const v=input.valueAsNumber;
+ input.closest('.scrub').previousElementSibling.querySelector('output').value=v+'%';
+ input.setAttribute('aria-valuetext',v+' percent');
+ marks.forEach((m,i)=>{
+ const d=Math.abs(i-v*.6);
+ m.classList.toggle('on',i<=v*.6&&v>0);
+ m.style.setProperty('--h',((i%6===0?17:10)+Math.max(0,13-d*2))+'px');
+ });
+ const layer=$(['#rainfall','#breeze','#surf'][n]);
+ layer.style.opacity=[v*.007,v*.01,.42+v*.0058][n];
+ layer.style.animationDuration=[1.4-v*.01,19-v*.15,6-v*.05][n]+'s';
+ };
+ input.addEventListener('input',update);update();return update;
+});
+$('#mix').addEventListener('reset',()=>queueMicrotask(()=>updates.forEach(fn=>fn())));
+$('#play').onclick=()=>{$('#play span').textContent=document.body.classList.toggle('playing')?'Pause':'Play'};
+</script>
+</body>
+</html>

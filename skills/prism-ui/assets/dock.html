@@ -33,6 +33,8 @@ canvas{position:absolute;z-index:-1;width:100%;height:min(100vh, max(400px,55vw)
 .home{position:absolute;top:calc(100% + 7cqw);width:22%;height:clamp(3px,.73cqw,5px);background:#fff;opacity:.92;left:39%;border-radius:4px}
 @media(max-width:600px){header,footer{font-size:12px}strong{font-size:17px}.home{top:calc(100% + 10cqw)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header .prism-language{flex:none;min-width:42px;height:36px;border:1px solid currentColor;border-radius:20px;color:inherit;background:none;cursor:pointer;font:600 13px system-ui;padding:0 8px;display:inline-grid;place-items:center}
+@media(max-width:500px){header:has(.prism-language){gap:5px}header:has(.prism-language) .logo,header:has(.prism-language) strong{font-size:14px}#pin header:has(.prism-language) strong{display:none}header:has(.prism-language) a{padding:2px!important;font-size:11px}}
 </style>
 <main>
  <header><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-7v10M12 4v16m4.5-14v12M21 9v6" stroke-width="2.8"/></svg>Prism</strong><span>流光导航　/　<span id="label" aria-live="polite">声波</span></span></header>
@@ -49,6 +51,7 @@ canvas{position:absolute;z-index:-1;width:100%;height:min(100vh, max(400px,55vw)
  </div>
  <footer><span id="hint">悬停预览，点击选中</span><button id="motion" aria-label="暂停光带"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></svg></button></footer>
 </main>
+<script src="language.js" defer></script>
 <script>
 const $=s=>document.querySelector(s),dock=$('.dock'),keys=[...dock.querySelectorAll('button')];
 let selected=0,preview=0,drag=null;
@@ -61,7 +64,7 @@ function show(i){
 function select(i){
  selected=i; show(i);
  keys.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- $('#label').textContent=keys[i].getAttribute('aria-label');
+ $('#label').textContent=['声波','搜索','应用','调节'][i];
 }
 function indexAt(e){
  const r=dock.getBoundingClientRect();

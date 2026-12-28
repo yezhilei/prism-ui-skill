@@ -61,6 +61,8 @@ footer{min-height:22vh;background:#161819;color:#f6f6f1;padding:38px 5vw;flex-wr
 @media(max-width:370px){nav{gap:12px}nav button[aria-current]:before{display:none}.buttons{gap:1px}#pin{padding-inline:12px}h2{font-size:15px}.kicker{display:none}}
 @media(prefers-reduced-motion:reduce),(max-height:540px){#journey{height:auto}#pin{height:auto;min-height:100svh;position:relative}#scene{min-height:400px}#stage{min-height:300px}#type{display:none}}
 @media(max-height:670px) and (min-height:541px){header{height:53px}#desc{margin:2px 0}.copy{padding-top:4px}.kicker{display:none}.bar,.controls{padding-block:2px}#hint{display:none}h1{font-size:clamp(34px,6vw,65px)}}
+header .prism-language{flex:none;min-width:42px;height:36px;border:1px solid currentColor;border-radius:20px;color:inherit;background:none;cursor:pointer;font:600 13px system-ui;padding:0 8px;display:inline-grid;place-items:center}
+@media(max-width:500px){header:has(.prism-language){gap:5px}header:has(.prism-language) .logo,header:has(.prism-language) strong{font-size:14px}#pin header:has(.prism-language) strong{display:none}header:has(.prism-language) a{padding:2px!important;font-size:11px}}
 </style>
 <main id="journey">
 <section id="pin" aria-label="Orbit 镜头探索">
@@ -91,5 +93,6 @@ footer{min-height:22vh;background:#161819;color:#f6f6f1;padding:38px 5vw;flex-wr
 </section>
 </main>
 <footer><small>PRISM UI　/　29 — 36</small><a href="motion.html">物理交互与页面转场 ↗</a><a href="studio.html">按钮与手势 ↗</a><a href="lab.html">基础交互 ↗</a></footer>
+<script src="language.js" defer></script>
 <script src="immersive.js"></script><script src="optic.js"></script><script src="showcase.js"></script>
 </html>

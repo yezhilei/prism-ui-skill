@@ -5,7 +5,7 @@ description: Design, build or refine responsive websites, dashboards, product pa
 
 # Prism UI
 
-Read the existing design notes, styles and relevant components first. Identify the main task, target devices and constraints. Match the project's language, framework and accessibility conventions. Answer in the user's language. For Chinese guidance, see the [Chinese edition](SKILL.zh-CN.md). The live examples use Chinese labels.
+Read the existing design notes, styles and relevant components first. Identify the main task, target devices and constraints. Match the project's language, framework and accessibility conventions. Answer in the user's language. For Chinese guidance, see the [Chinese edition](SKILL.zh-CN.md). All 36 examples support English and Simplified Chinese. Keep [language.js](assets/language.js) beside the examples. Use the header switch or append `?lang=en` or `?lang=zh` to a demo URL. Check both languages after interaction, including errors, accessible names and narrow layouts.
 
 ## Build from the task
 

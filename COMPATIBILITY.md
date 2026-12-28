@@ -1,6 +1,6 @@
-# Prism UI 1.1 · Install and verify / 安装与验证
+# Prism UI 1.2 · Install and verify / 安装与验证
 
-[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.1.0.zip) · [Checksums](downloads/checksums-1.1.0.txt) · [License scope](NOTICE.md)
+[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.2.0.zip) · [Checksums](downloads/checksums-1.2.0.txt) · [License scope](NOTICE.md)
 
 ## One command / 一行命令
 
@@ -9,7 +9,7 @@ From the project root with Node.js 22+ and npm, run the command below. Replace t
 在项目根目录运行，把最后一项改为表中对应的工具代号。命令使用官网托管的版本包，不写入项目依赖。Windows PowerShell 如果禁用 ps1 脚本，使用 `npx.cmd` 代替 `npx`。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.1.0.tgz prism-ui gemini
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.2.0.tgz prism-ui gemini
 ```
 
 | Official guide / 官方文档 | Tool key / 代号 | Project path / 项目目录 | Client check / 客户端实测 |
@@ -46,7 +46,7 @@ node scripts/install.mjs claude . --check
 
 ## Test evidence / 测试证据
 
-[CI run](https://github.com/yezhilei/prism-ui-skill/actions/runs/52251894899) · [Test source](scripts/install.test.mjs) · [Workflow](.github/workflows/skill-checks.yml)
+[CI run](https://github.com/yezhilei/prism-ui-skill/actions/workflows/skill-checks.yml) · [Test source](scripts/install.test.mjs) · [Workflow](.github/workflows/skill-checks.yml)
 
 The CI matrix runs the installer suite and a packaged npx install on Windows, Ubuntu and macOS. Use the linked job results for each system. The tests include Chinese and spaced paths, repeated installs, a shared path, read-only checks, edited files, invalid destinations and ambiguous detection. These checks cover file installation.
 
@@ -74,3 +74,11 @@ Open a fresh session in the target project. Choose `prism-ui`, use `$prism-ui` i
 If it is missing, check for a nested `prism-ui/prism-ui` folder, duplicate copies, disabled skills or untrusted workspaces. Inspect unfamiliar code before trusting a project. Some tools require a new session or reload.
 
 未出现技能时，检查是否多套一层文件夹、是否有同名副本、技能是否禁用、工作区是否受信任。先检查陌生项目再决定是否信任。必要时重新打开会话。
+
+## Interactive checks / 交互实测
+
+[Three independent builds](models/README.md) · [Live model comparison](https://yezhilei.github.io/prism-ui-skill/#models)
+
+With Edge and `playwright-core` installed, run `node scripts/check-demos.cjs` for the live site or append a local HTTP root URL with a trailing slash. It switches languages in 36 previews at widths of 390 and 1280 CSS pixels, scans the document and open shadow roots for untranslated Chinese in English mode, and exercises selected state changes. This is a smoke test. It cannot judge translation quality or replace device and screen reader testing.
+
+在 Edge 中检查 36 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.2 的双语更新单独测试。

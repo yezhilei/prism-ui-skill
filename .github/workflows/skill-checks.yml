@@ -33,5 +33,5 @@ jobs:
         shell: bash
         run: |
           mkdir demo
-          npx --offline --yes --package=./downloads/prism-ui-skill-1.1.0.tgz prism-ui gemini demo
+          npx --offline --yes --package=./downloads/prism-ui-skill-1.2.0.tgz prism-ui gemini demo
           node scripts/install.mjs gemini demo --check
