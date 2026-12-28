@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
  }return vals};
  const list=scan(d);return {lang:d.documentElement.lang,zh:list.filter(x=>/[\u3400-\u9fff]/.test(x)).slice(0,4),overflow:d.documentElement.scrollWidth-d.documentElement.clientWidth};
  });
- for(let i=1;i<=36;i++){
+ for(let i=1;i<=42;i++){
  if(i!==1){
  await p.evaluate(n=>{window.old=document.querySelector('#screen iframe');location.hash='demo-'+n},i);
  await p.waitForFunction(()=>{const f=document.querySelector('#screen iframe');return f!==window.old&&f.contentWindow?.setPrismLanguage&&f.contentDocument?.readyState==='complete'});
@@ -60,8 +60,8 @@ const assert=require('node:assert/strict');
  await f.locator('.back').click();
  }
  }
- console.log('36 demos checked',width);
- for(const file of ['lab','studio','motion','immersive','dock']){
+ console.log('42 demos checked',width);
+ for(const file of ['lab','studio','motion','immersive','dock','tactile']){
  await p.goto(base+'skills/prism-ui/assets/'+file+'.html?lang=en');
  const toggle=p.locator('.prism-language');await toggle.waitFor();
  await toggle.click();assert.equal(await p.locator('html').getAttribute('lang'),'zh-CN');await toggle.click();

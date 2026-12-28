@@ -1,6 +1,6 @@
-# Prism UI 1.2 · Install and verify / 安装与验证
+# Prism UI 1.3 · Install and verify / 安装与验证
 
-[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.2.0.zip) · [Checksums](downloads/checksums-1.2.0.txt) · [License scope](NOTICE.md)
+[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.3.0.zip) · [Checksums](downloads/checksums-1.3.0.txt) · [License scope](NOTICE.md)
 
 ## One command / 一行命令
 
@@ -9,7 +9,7 @@ From the project root with Node.js 22+ and npm, run the command below. Replace t
 在项目根目录运行，把最后一项改为表中对应的工具代号。命令使用官网托管的版本包，不写入项目依赖。Windows PowerShell 如果禁用 ps1 脚本，使用 `npx.cmd` 代替 `npx`。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.2.0.tgz prism-ui gemini
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.3.0.tgz prism-ui gemini
 ```
 
 | Official guide / 官方文档 | Tool key / 代号 | Project path / 项目目录 | Client check / 客户端实测 |
@@ -79,6 +79,6 @@ If it is missing, check for a nested `prism-ui/prism-ui` folder, duplicate copie
 
 [Three independent builds](models/README.md) · [Live model comparison](https://yezhilei.github.io/prism-ui-skill/#models)
 
-With Edge and `playwright-core` installed, run `node scripts/check-demos.cjs` for the live site or append a local HTTP root URL with a trailing slash. It switches languages in 36 previews at widths of 390 and 1280 CSS pixels, scans the document and open shadow roots for untranslated Chinese in English mode, and exercises selected state changes. This is a smoke test. It cannot judge translation quality or replace device and screen reader testing.
+With Edge and `playwright-core` installed, run `node scripts/check-demos.cjs` for the live site or append a local HTTP root URL with a trailing slash. It switches languages in 42 previews at widths of 390 and 1280 CSS pixels, scans the document and open shadow roots for untranslated Chinese in English mode, and exercises selected state changes. This is a smoke test. It cannot judge translation quality or replace device and screen reader testing.
 
-在 Edge 中检查 36 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.2 的双语更新单独测试。
+在 Edge 中检查 42 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.3 的双语示例单独测试。

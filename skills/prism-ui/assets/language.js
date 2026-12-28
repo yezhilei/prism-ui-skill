@@ -1,6 +1,36 @@
 // 只翻译示例的文字和辅助标签。保留现有控件、焦点、滚动位置和动画。
 (() => {
  const words = {
+  "水波海报": "Ripple poster",
+  "刮开显影": "Scratch to reveal",
+  "黑胶唱盘": "Vinyl scrubber",
+  "精密放大镜": "Precision loupe",
+  "机械翻牌": "Split-flap timer",
+  "立体翻书": "Folding atlas",
+  "划过字面，或按「滴水」让光线折射。": "Drag across the type or press Drop to bend the light.",
+  "擦掉银箔揭开版画，也可以一键揭晓。": "Rub off the foil to uncover a print, or reveal it in one tap.",
+  "转动唱片或用方向键定位进度。无音频。": "Drag the record to scrub, or use the arrow keys. Silent demo.",
+  "移动镜片检查雕纹，点击切换放大倍率。": "Move the lens across the engraving. Toggle magnification to inspect fine lines.",
+  "启动短倒计时，试试暂停、继续和重置。": "Start a short countdown. Pause, resume or reset it.",
+  "向书脊方向拖动左右书页，也可以按按钮翻页。": "Drag either page across the spine, or use the page buttons.",
+  "触感实验": "Tactile studies",
+  "滴水": "Drop",
+  "平复水面": "Clear",
+  "一键揭晓": "Reveal",
+  "重新刮开": "Start over",
+  "日落版画已揭晓": "Sunset print revealed",
+  "唱片进度": "Record position",
+  "转动唱片": "Spin",
+  "暂停唱片": "Pause",
+  "归零": "Reset",
+  "放大倍率": "Magnify",
+  "镜片居中": "Center",
+  "开始计时": "Start",
+  "暂停计时": "Pause",
+  "继续计时": "Resume",
+  "再来一次": "Again",
+  "上一页": "Previous",
+  "下一页": "Next",
   "流光导航": "Light dock",
   "播放器展开": "Expanding player",
   "图标浮起": "Hover lift",
@@ -279,9 +309,9 @@
    if (node.nodeType===1) {
      if (node.matches('script,style,.prism-language')) return;
      for (const key of attributes) if(node.hasAttribute(key)) translate(node,key);
-     if (node.matches('a[href$=".html"],a[data-prism-file]')) {
+     if (node.matches('a[href$=".html"],a[href^="?demo="],a[data-prism-file]')) {
        node.dataset.prismFile ||= node.getAttribute('href');
-       node.href=node.dataset.prismFile+'?lang='+lang;
+       node.href=node.dataset.prismFile+(node.dataset.prismFile.includes('?')?'&':'?')+'lang='+lang;
      }
      if (node.shadowRoot) watch(node.shadowRoot);
    }

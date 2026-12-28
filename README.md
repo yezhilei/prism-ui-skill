@@ -2,9 +2,11 @@
 
 **English** · [简体中文](README.zh-CN.md)　/　[Website](https://yezhilei.github.io/prism-ui-skill/) · [Playground](https://yezhilei.github.io/prism-ui-skill/#play) · [Install](#install-in-codex)
 
-**Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 36 hands-on web interactions in English and Chinese and six design systems. Try a demo in your browser, copy its prompt, then adapt it to your project.
+**Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 42 hands-on web interactions in English and Chinese and six design systems. Try a demo in your browser, copy its prompt, then adapt it to your project.
 
 [Try the lens](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [Throw a ball](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [Compare two cabin sites](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [Watch the 32s film](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-en)
+
+[Make waves](https://yezhilei.github.io/prism-ui-skill/#demo-37) · [Scratch a foil print](https://yezhilei.github.io/prism-ui-skill/#demo-38) · [Turn a page](https://yezhilei.github.io/prism-ui-skill/#demo-42)
 
 [![ORBIT 50 lens coming apart and reassembling. Open the live demo.](launch/lens.gif)](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32)
 
@@ -17,12 +19,12 @@
 Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.2.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.3.0.tgz prism-ui codex
 ```
 
 ### Manual alternative
 
-[Download v1.2.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.2.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.3.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.3.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 
@@ -30,7 +32,7 @@ Extract the `prism-ui` folder into your project’s `.agents/skills/` directory.
 $prism-ui Add a scroll-driven exploded lens to my product page. Reverse it on scroll up. Include keyboard chapter controls and a static diagram for reduced motion.
 ```
 
-If this helped you ship something, star the repo to find it again. [Suggest interaction 37](https://github.com/yezhilei/prism-ui-skill/issues/new?template=interaction.md) with a page and a gesture you need.
+If this helped you ship something, star the repo to find it again. [Suggest interaction 43](https://github.com/yezhilei/prism-ui-skill/issues/new?template=interaction.md) with a page and a gesture you need.
 
 [Chinese film](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-zh) · [Portrait](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-vertical) · [Switch sound](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#spring) · [Media kit](launch/README.md)
 
@@ -57,6 +59,7 @@ Sequential redesigns include extra development time. These fictional, Chinese-la
 | 13–20 · Buttons & gestures | [Card deck](https://yezhilei.github.io/prism-ui-skill/#demo-13) · [Liquid favorite](https://yezhilei.github.io/prism-ui-skill/#demo-15) · [Hold to unlock](https://yezhilei.github.io/prism-ui-skill/#demo-20) | [Web components](skills/prism-ui/references/controls.md) |
 | 21–28 · Physics & transitions | [Collision lab](https://yezhilei.github.io/prism-ui-skill/#demo-22) · [Magnetic button](https://yezhilei.github.io/prism-ui-skill/#demo-25) · [Shared element](https://yezhilei.github.io/prism-ui-skill/#demo-26) | [Physics guide](skills/prism-ui/references/physics.md) |
 | 29–36 · Scroll & 3D | [Exploded lens](https://yezhilei.github.io/prism-ui-skill/#demo-32) · [Orbit](https://yezhilei.github.io/prism-ui-skill/#demo-33) · [Light sweep](https://yezhilei.github.io/prism-ui-skill/#demo-36) | [Scroll and 3D guide](skills/prism-ui/references/immersive.md) |
+| 37–42 · Tactile studies | [Ripple poster](https://yezhilei.github.io/prism-ui-skill/#demo-37) · [Vinyl](https://yezhilei.github.io/prism-ui-skill/#demo-39) · [Page turn](https://yezhilei.github.io/prism-ui-skill/#demo-42) | [Guide and sources](skills/prism-ui/references/tactile.md) |
 
 The website includes English and Chinese instructions and prompts. [English skill guide](skills/prism-ui/SKILL.md) · [中文指南](skills/prism-ui/SKILL.zh-CN.md). Switch languages in the playground or any standalone demo. Your current interaction stays in place.
 

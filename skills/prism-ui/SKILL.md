@@ -5,7 +5,7 @@ description: Design, build or refine responsive websites, dashboards, product pa
 
 # Prism UI
 
-Read the existing design notes, styles and relevant components first. Identify the main task, target devices and constraints. Match the project's language, framework and accessibility conventions. Answer in the user's language. For Chinese guidance, see the [Chinese edition](SKILL.zh-CN.md). All 36 examples support English and Simplified Chinese. Keep [language.js](assets/language.js) beside the examples. Use the header switch or append `?lang=en` or `?lang=zh` to a demo URL. Check both languages after interaction, including errors, accessible names and narrow layouts.
+Read the existing design notes, styles and relevant components first. Identify the main task, target devices and constraints. Match the project's language, framework and accessibility conventions. Answer in the user's language. For Chinese guidance, see the [Chinese edition](SKILL.zh-CN.md). All 42 examples support English and Simplified Chinese. Keep [language.js](assets/language.js) beside the examples. Use the header switch or append `?lang=en` or `?lang=zh` to a demo URL. Check both languages after interaction, including errors, accessible names and narrow layouts.
 
 ## Build from the task
 
@@ -23,5 +23,6 @@ Read the existing design notes, styles and relevant components first. Identify t
 | Buttons, gestures and task feedback | [13–20 Controls](references/controls.md) | [Studio](assets/studio.html) · [Web components](assets/interactions.js) |
 | Springs, collisions, drag and navigation | [21–28 Physics](references/physics.md) | [Gallery](assets/motion.html) · [Helpers](assets/motion.js) |
 | Scroll narratives and 3D products | [29–36 Immersive](references/immersive.md) | [Lens](assets/immersive.html) · [Scroll and orbit](assets/immersive.js) |
+| Ripples, foil reveals, turntables, magnifiers, flip timers and page turns | [37–42 Tactile studies](references/tactile.md) | [Studio](assets/tactile.html) · [Implementation](assets/tactile.js) |
 
 Keep neighboring scripts with each HTML demo. Read only the relevant guide and implementation. When porting a route transition, preserve deep links and restoration of scroll position and focus.

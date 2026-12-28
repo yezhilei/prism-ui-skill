@@ -18,9 +18,9 @@ window.paintIcon=b=>{
   if(b.dataset.icon){b.querySelector('svg')?.remove();b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon))}
   if(b.dataset.label)b.title=b.ariaLabel=t(...b.dataset.label.split('|'))
 };
-const groups=[['Essentials','基础交互',1,12,'#8dffe3'],['Buttons & gestures','按钮与手势',13,20,'#be9bff'],['Physics & transitions','物理与转场',21,28,'#ffc58b'],['Scroll & 3D','滚动与 3D',29,36,'#84c4ff']];
+const groups=[['Essentials','基础交互',1,12,'#8dffe3'],['Buttons & gestures','按钮与手势',13,20,'#be9bff'],['Physics & transitions','物理与转场',21,28,'#ffc58b'],['Scroll & 3D','滚动与 3D',29,36,'#84c4ff'],['Tactile studies','触感实验',37,42,'#ffa5c1']];
 const pad=i=>String(i).padStart(2,'0');
-// 用四组参数曲线区分导航类别。
+// 用五组参数曲线区分导航类别。
 function art(i){
  let nodes='';
  for(let j=0;j<18;j++){
@@ -29,7 +29,8 @@ function art(i){
     `<ellipse cx="0" cy="0" rx="42" ry="17" transform="rotate(${j*7})"/>`,
     `<rect x="-30" y="-30" width="60" height="60" rx="13" transform="translate(${f*27-14} ${12-24*f}) rotate(${j*3})"/>`,
     `<ellipse rx="17" ry="31" transform="rotate(-32) translate(${f*55-25} ${Math.sin(j*.36)*10}) rotate(${j*5})"/>`,
-    `<path d="M-43 ${j*2-23} Q-13 ${j*4-72} 0 ${j*2-16} T43 ${j*2-10}" transform="rotate(-25)"/>`
+    `<path d="M-43 ${j*2-23} Q-13 ${j*4-72} 0 ${j*2-16} T43 ${j*2-10}" transform="rotate(-25)"/>`,
+    `<ellipse rx="${12+f*31}" ry="${6+f*20}" transform="translate(0 ${15-30*f}) rotate(-18)"/>`
    ][i]
  }
  return `<svg viewBox="-54 -54 108 108" class="art" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">${nodes}</svg>`
@@ -69,7 +70,13 @@ Exploded view|可逆拆解|Scroll inside the lens to separate the parts. Scroll 
 Orbit control|轨道旋转|Drag the lens sideways or use the arrow keys.|横拖镜头或使用方向键。
 Local zoom|局部缩放|Adjust zoom to inspect the focus ring.|调节缩放，查看对焦环细节。
 Material swap|材质换色|Try all three finishes.|点击色块切换三种材质。
-Light sweep|可控光照|Move the light slider and watch the highlights.|移动光照滑块，观察高光变化。`.split('\n').map(line=>line.split('|'));
+Light sweep|可控光照|Move the light slider and watch the highlights.|移动光照滑块，观察高光变化。
+Ripple poster|水波海报|Drag across the type or press Drop to bend the light.|划过字面，或按「滴水」让光线折射。
+Scratch to reveal|刮开显影|Rub off the foil to uncover a print, or reveal it in one tap.|擦掉银箔揭开版画，也可以一键揭晓。
+Vinyl scrubber|黑胶唱盘|Drag the record to scrub, or use the arrow keys. Silent demo.|转动唱片或用方向键定位进度。无音频。
+Precision loupe|精密放大镜|Move the lens across the engraving. Toggle magnification to inspect fine lines.|移动镜片检查雕纹，点击切换放大倍率。
+Split-flap timer|机械翻牌|Start a short countdown. Pause, resume or reset it.|启动短倒计时，试试暂停、继续和重置。
+Folding atlas|立体翻书|Drag either page across the spine, or use the page buttons.|向书脊方向拖动左右书页，也可以按按钮翻页。`.split('\n').map(line=>line.split('|'));
 const repo='https://github.com/yezhilei/prism-ui-skill',assets='skills/prism-ui/assets/';
 let group=-1,current=1,filtered=[],toastTimer;
 const search=$('#search'),list=$('#list');
@@ -108,7 +115,7 @@ function renderSetup(){
  $('#toolTitle').textContent=name;
  $('#scope').textContent=dest;
  $('#officialTool').href=docs;
- const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.2.0.tgz prism-ui '+tool;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.3.0.tgz prism-ui '+tool;
  const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
  const [help,content,label]={
   cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],
@@ -144,6 +151,10 @@ async function copy(value){
 }
 all('[data-copy]').forEach(b=>b.onclick=()=>copy($('#'+b.dataset.copy).textContent));
 // 仅分享示例编号，避免传递原访问链接中的渠道参数或其他内容。
+$('#share-friend').onclick=()=>copy(t(
+ 'Try this ripple poster. Drag across the letters to bend the light. https://yezhilei.github.io/prism-ui-skill/#demo-37 — If you like Prism UI, a GitHub star would help! '+repo,
+ '给你看个能玩的网页，手指划过字面就会泛起水波 👉 https://yezhilei.github.io/prism-ui-skill/#demo-37\n喜欢的话，帮忙在 GitHub 点个 Star ⭐ 吧！'+repo
+));
 $('#link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'#demo-'+current);
 $('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];copy(t(`${prefix()} Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`${prefix()} 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`))};
 function syncDemo(){
@@ -154,7 +165,7 @@ function syncDemo(){
 }
 function describe(){
  const [en,zh,a,b]=demos[current-1];$('#name').textContent=t(en,zh);$('#hint').textContent=t(a,b);
- $('#count').textContent=pad(current)+' / 36';if($('#screen iframe'))$('#screen iframe').title=t(en,zh)
+ $('#count').textContent=pad(current)+' / '+demos.length;if($('#screen iframe'))$('#screen iframe').title=t(en,zh)
 }
 function select(n){
  current=n;describe();
@@ -181,9 +192,9 @@ function filter(){
 }
 function show(n){
  select(n);if(location.hash.startsWith('#demo-')||location.hash==='#play')history.replaceState(null,'','#demo-'+n);
- const file=n===1?'dock':n<=12?'lab':n<=20?'studio':n<=28?'motion':'immersive';
- $('#source').href=repo+'/blob/main/'+assets+({studio:'interactions.js',motion:'playground.js',immersive:'showcase.js'}[file]||file+'.html');
- $('#open').href=assets+file+'.html?lang='+t('en','zh');
+ const file=n===1?'dock':n<=12?'lab':n<=20?'studio':n<=28?'motion':n<=36?'immersive':'tactile';
+ $('#source').href=repo+'/blob/main/'+assets+({studio:'interactions.js',motion:'playground.js',immersive:'showcase.js',tactile:'tactile.js'}[file]||file+'.html');
+ $('#open').href=assets+file+'.html?lang='+t('en','zh')+(file==='tactile'?'&demo='+n:'');
  const frame=document.createElement('iframe');frame.title=$('#name').textContent;
  frame.onload=()=>{
   const d=frame.contentDocument;if(!d||!d.body){$('#hint').textContent=t('Offline preview shows the original file. Use the website to isolate this demo.','离线预览显示整份原版示例。请通过官网单独查看所选交互。');return}
@@ -202,7 +213,7 @@ function show(n){
   }
   const style=d.createElement('style');style.textContent=css;d.head.append(style)
  };
- frame.src=$('#open').href;$('#screen').classList.toggle('tall',n>=29);$('#screen').replaceChildren(frame)
+ frame.src=$('#open').href;$('#screen').classList.toggle('tall',n>=29&&n<=36);$('#screen').replaceChildren(frame)
 }
 let started=false;
 function start(){if(!started){started=true;show(current)}}

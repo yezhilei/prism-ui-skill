@@ -2,9 +2,11 @@
 
 [English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#安装到-codex)
 
-**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 36 个中英双语交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。点开示例就能玩，复制提示词后可以让编程助手在你的项目里实现。
+**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 42 个中英双语交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。点开示例就能玩，复制提示词后可以让编程助手在你的项目里实现。
 
 [试玩镜头拆解](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [甩动小球](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [对比旅宿页](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [看 32 秒短片](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-zh)
+
+[用手指划出水波](https://yezhilei.github.io/prism-ui-skill/#demo-37) · [刮开一张版画](https://yezhilei.github.io/prism-ui-skill/#demo-38) · [翻一本地图册](https://yezhilei.github.io/prism-ui-skill/#demo-42)
 
 [![ORBIT 50 镜头拆开再组装，点击进入可操作页面](launch/lens.gif)](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32)
 
@@ -17,12 +19,12 @@
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.2.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.3.0.tgz prism-ui codex
 ```
 
 ### 手动安装（任选其一）
 
-[下载 v1.2.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.2.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.3.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.3.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 
@@ -30,7 +32,7 @@ npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-sk
 $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路径组装，键盘可切换章节，减少动画模式下显示静态分解图。
 ```
 
-觉得有用可以给仓库点个 Star。想要第 37 个交互？[告诉我你在哪个页面遇到了什么问题](https://github.com/yezhilei/prism-ui-skill/issues/new?template=interaction.md)。
+觉得有用可以给仓库点个 Star。想要第 43 个交互？[告诉我你在哪个页面遇到了什么问题](https://github.com/yezhilei/prism-ui-skill/issues/new?template=interaction.md)。
 
 [英文短片](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-en) · [中文竖版](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-vertical) · [开关音效](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#spring) · [发布素材](launch/README.md)
 
@@ -68,6 +70,7 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 | --- | --- |
 | 29–32 沉浸式滚动 | 固定舞台分章、分层视差、滚动视角轨道、可逆拆解 |
 | 33–36 三维交互 | 轨道旋转、局部缩放、材质换色、可控光照 |
+| 37–42 触感实验 | [水波](https://yezhilei.github.io/prism-ui-skill/#demo-37)、刮开显影、黑胶定位、精密放大镜、翻牌计时与[翻书](https://yezhilei.github.io/prism-ui-skill/#demo-42) · [接入与灵感来源](skills/prism-ui/references/zh-CN/tactile.md) |
 
 演示使用程序生成的三维几何与纹理，无外部模型或在线依赖。保留同目录的三个 JS 文件。设备不支持 WebGL 时提供二维结构图，旋转和调光会停用。减少动态效果与短横屏模式下用按钮选章。镜头是原创概念模型，标记和光学效果仅用于展示。
 
