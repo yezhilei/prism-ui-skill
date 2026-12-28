@@ -4,9 +4,15 @@
 <title>Prism UI — Interactive design skill for Codex</title>
 <meta name="description" content="Explore 36 live interactions, from magnetic buttons to 3D product stories. Copy a prompt and build with the Prism UI skill for Codex.">
 <meta property="og:title" content="Prism UI — Motion for the web"><meta property="og:type" content="website">
-<meta property="og:image" content="https://yezhilei.github.io/prism-ui-skill/site/cover.jpg">
+<meta property="og:image" content="https://yezhilei.github.io/prism-ui-skill/launch/cover.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="site/prism.svg"><link rel="stylesheet" href="site/site.css">
 <script defer src="site/site.js"></script><script defer src="site/knot.js"></script><script defer src="cases/gallery.js"></script><link rel="stylesheet" href="cases/gallery.css">
+<link rel="stylesheet" href="launch/reel.css"><script defer src="launch/reel.js"></script>
+<meta property="og:url" content="https://yezhilei.github.io/prism-ui-skill/">
+<meta property="og:description" content="Watch the 32-second tour, play with 36 demos and compare four Prism UI redesigns.">
+<meta property="og:image:alt" content="Prism UI · 36 interactive web demos for Codex">
+<meta name="twitter:title" content="Prism UI · Interactive web design for Codex">
+<meta name="twitter:image" content="https://yezhilei.github.io/prism-ui-skill/launch/cover.jpg">
 </head><body id="top">
 <header><div class="wrap bar">
 <a class="logo" href="#top"><img src="site/prism.svg" width="33" height="31" alt="">Prism UI</a>
@@ -21,6 +27,7 @@
 <h1>Prism <em>UI</em></h1>
 <p data-cn="让 Codex 做出有手感的网页。用 6 套设计规范和 36 组交互，从按钮反馈到沉浸式 3D 体验。">Give Codex a feel for motion. Six design systems and 36 live interactions, from tactile buttons to immersive 3D.</p>
 <div class="ctas"><a class="btn primary" href="#play"><span data-cn="探索交互">Explore demos</span><i data-icon="down"></i></a><a class="btn" href="#install" data-icon="terminal"><span data-cn="安装技能">Install skill</span></a></div>
+<a href="#film" class="watch"><b data-icon="play"></b><span data-cn="看演示短片">Watch the film</span><time>00:32</time></a>
 </div>
 <div class="stage">
 <div class="sky"></div><canvas id="knot" tabindex="0" role="img" data-label="Drag or use arrow keys to rotate the knot. Home resets.|拖动或按方向键旋转，按 Home 复位"></canvas>
@@ -29,6 +36,17 @@
 </div>
 </section>
 <div id="families"></div><a class="showShortcut" href="#show" data-cn="查看 4 个行业案例与前后对比 ↓">Explore four case studies &amp; compare versions ↓</a>
+<section id="film">
+<div class="panel"><div class="player"><video controls playsinline preload="none" poster="launch/cover.jpg" aria-label="Prism UI · 32 s" src="launch/prism-ui.mp4"><a href="launch/prism-ui.mp4">MP4</a></video></div>
+<div class="notes">
+<div class="tag">PRISM UI　/　00:32</div><h2 data-cn="看完，动手试试">Watch &amp; try</h2>
+<div class="cue"><button data-at="4" aria-label="Play at 4s / 从第 4 秒播放">00:04</button><a href="#demo-32" data-cn="滚动拆解镜头">Take a lens apart</a></div>
+<div class="cue"><button data-at="10" aria-label="Play at 10s / 从第 10 秒播放">00:10</button><a href="#demo-22" data-cn="试试碰撞沙盘">Fling a ball</a></div>
+<div class="cue"><button data-at="16" aria-label="Play at 16s / 从第 16 秒播放">00:16</button><a href="#show" data-cn="探索四个行业案例">Explore four sites</a></div>
+<div class="cue"><button data-at="24" aria-label="Play at 24s / 从第 24 秒播放">00:24</button><a href="#compare-vela" data-cn="对比旅宿页前后">Compare both builds</a></div>
+<div class="cue"><button data-at="28" aria-label="Play at 28s / 从第 28 秒播放">00:28</button><a href="#install" data-cn="安装到 Codex">Install in Codex</a></div>
+<div class="downloads"><a href="launch/prism-ui.mp4" download data-cn="下载横版 ↓">Landscape ↓</a><a href="launch/vertical.mp4" download data-cn="下载竖版 ↓">Portrait ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/tree/main/launch" data-cn="发布素材 ↗">Media kit ↗</a></div></div></div>
+<details><summary data-cn="静音短片 · 画面说明">Silent film · Visual description</summary><p data-cn="彩色立体扭结旋转后，一枚镜头沿光轴拆开并重新组装。开关、小球、滚轮与收藏按钮依次响应。随后展示咖啡选购、旅宿试订、销售趋势和演出选座，再拖动分隔线对比旅宿页的两版布局。最后在 Codex 中用 $prism-ui 指定技能。">A rotating knot gives way to a lens that comes apart and reassembles. A spring switch, bouncing balls, a dial and a magnetic button respond in turn. Four fictional sites show a coffee cart, a cabin quote, a sales chart and seat selection. A divider reveals the cabin redesign. Use $prism-ui in Codex to select the skill.</p></details></section>
 <section id="play" class="section">
 <div class="tag">01 &nbsp; / &nbsp; PLAYGROUND</div>
 <div class="heading"><h2 data-cn="交互实验室">Playground</h2><label data-icon="search"><input id="search" type="search" aria-label="Search demos" placeholder="Search demos"></label></div>

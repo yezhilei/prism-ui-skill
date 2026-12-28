@@ -1,0 +1,6 @@
+What happens when you let go?
+
+I built Prism UI for Codex. Flick a dial, throw a ball, or scroll a 3D lens apart. Pick one of 36 interactions and copy the prompt into your project.
+
+Compare 4 sites before and after ↓
+https://yezhilei.github.io/prism-ui-skill/

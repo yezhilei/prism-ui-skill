@@ -6,6 +6,12 @@ A design skill for Codex with **6 design systems and 36 live interactions**. Try
 
 [![Prism UI website with a draggable WebGL knot and four interaction collections](site/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/)
 
+## Watch the 32-second tour
+
+[![Watch the Prism UI film](launch/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/#film)
+
+[Watch and try each demo](https://yezhilei.github.io/prism-ui-skill/#film) · [Landscape MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [Vertical MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [Media kit](launch/README.md)
+
 ## Live case studies
 
 [Explore four case studies](https://yezhilei.github.io/prism-ui-skill/#show). Drag the divider to compare the actual pages, switch viewport sizes or open either working build.

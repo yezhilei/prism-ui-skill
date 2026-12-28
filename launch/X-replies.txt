@@ -1,0 +1,13 @@
+中文跟帖
+
+想看源码，或者给项目点个 Star？仓库在这里。
+https://github.com/yezhilei/prism-ui-skill
+
+我最想听听你的使用场景。下一组交互，你会把它用在哪个页面？
+
+English reply
+
+Source, installation steps, and the original builds are on GitHub. If Prism UI is useful to you, a star helps others find it.
+https://github.com/yezhilei/prism-ui-skill
+
+What interaction would you add to your own site?

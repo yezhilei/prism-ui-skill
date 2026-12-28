@@ -12,6 +12,12 @@
 
 点击任一效果即可在线试用。选中喜欢的交互，点「复制提示词」，安装技能后粘贴到 Codex。链接按钮可分享当前示例。
 
+## 32 秒演示短片
+
+[![Prism UI 演示视频](launch/cover.jpg)](https://yezhilei.github.io/prism-ui-skill/#film)
+
+[分章观看与试玩](https://yezhilei.github.io/prism-ui-skill/#film) · [横版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/prism-ui.mp4) · [竖版 MP4](https://yezhilei.github.io/prism-ui-skill/launch/vertical.mp4) · [图文与发布素材](launch/README.md)
+
 ## 行业案例与真实页面对比
 
 [打开四个行业案例](https://yezhilei.github.io/prism-ui-skill/#show)，拖动分隔线比较初版和 Prism UI 改造版。两版共用业务逻辑与主图，可分别打开操作。
