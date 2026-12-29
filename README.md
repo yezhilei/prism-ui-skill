@@ -1,10 +1,15 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
+**v1.7.0 · Premium Motion** · [Interactive studio](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [Changes and rollback](CHANGELOG.md) · [Integration](COMPONENTS.md) · [Coverage](MATRIX.md) · [Screenshots](https://yezhilei.github.io/prism-ui-skill/review/)
+
+[43 Glass navigation](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [44 Number flow](https://yezhilei.github.io/prism-ui-skill/#demo-44) · [45 Reorder board](https://yezhilei.github.io/prism-ui-skill/#demo-45) · [46 Kinetic type](https://yezhilei.github.io/prism-ui-skill/#demo-46) · [47 Easing studio](https://yezhilei.github.io/prism-ui-skill/#demo-47)
+
+
 [Chinese setup & alternate downloads](https://yezhilei.github.io/prism-ui-skill/cn/) · [DeepSeek Harness, Doubao Work & TRAE CN](cn/README.md) · [Try the same-prompt builds](https://yezhilei.github.io/prism-ui-skill/cn/#results)
 
 **English** · [简体中文](README.zh-CN.md)　/　[Website](https://yezhilei.github.io/prism-ui-skill/) · [Playground](https://yezhilei.github.io/prism-ui-skill/#play) · [Install](https://yezhilei.github.io/prism-ui-skill/#install)
 
-**Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 42 hands-on web interactions in English and Chinese and six design systems. Search by intent, tune a live demo and copy React, Vue 3 or vanilla JS code. You can also send a prompt with your settings to your coding agent.
+**Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 47 hands-on web interactions in English and Chinese and six design systems. Search by intent, tune a live demo and copy React, Vue 3 or vanilla JS code. You can also send a prompt with your settings to your coding agent.
 
 [Tune the magnetic button](https://yezhilei.github.io/prism-ui-skill/#demo-25) · [Component API and async saves](COMPONENTS.md) · [Upgrade](https://yezhilei.github.io/prism-ui-skill/#install)
 
@@ -23,14 +28,14 @@
 Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `deepseek`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.6.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.7.0.tgz prism-ui codex
 ```
 
 Already installed in this project? Append --upgrade to the command above. The installer backs up unmodified official versions in the project root and refuses to overwrite edits. Add --dry-run to preview the changes.
 
 ### Manual alternative
 
-[Download v1.6.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.6.0.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.7.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.7.0.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 
@@ -59,7 +64,7 @@ Sequential redesigns include extra development time. These fictional, Chinese-la
 
 ## Copy runnable code
 
-Pick any of the [42 interactions](https://yezhilei.github.io/prism-ui-skill/#demo-37), choose **React**, **Vue** or **Vanilla JS**, then press **Copy code**. Preview code also offers a file download. In a standalone demo, open the **Code** button and check the selected number.
+Pick any of the [47 interactions](https://yezhilei.github.io/prism-ui-skill/#demo-37), choose **React**, **Vue** or **Vanilla JS**, then press **Copy code**. Preview code also offers a file download. In a standalone demo, open the **Code** button and check the selected number.
 
 | Format | Where to paste the ripple poster |
 | --- | --- |
@@ -78,6 +83,7 @@ The React and Vue components mount the same DOM implementation in a shadow root 
 | 21–28 · Physics & transitions | [Collision lab](https://yezhilei.github.io/prism-ui-skill/#demo-22) · [Magnetic button](https://yezhilei.github.io/prism-ui-skill/#demo-25) · [Shared element](https://yezhilei.github.io/prism-ui-skill/#demo-26) | [Physics guide](skills/prism-ui/references/physics.md) |
 | 29–36 · Scroll & 3D | [Exploded lens](https://yezhilei.github.io/prism-ui-skill/#demo-32) · [Orbit](https://yezhilei.github.io/prism-ui-skill/#demo-33) · [Light sweep](https://yezhilei.github.io/prism-ui-skill/#demo-36) | [Scroll and 3D guide](skills/prism-ui/references/immersive.md) |
 | 37–42 · Tactile studies | [Ripple poster](https://yezhilei.github.io/prism-ui-skill/#demo-37) · [Vinyl](https://yezhilei.github.io/prism-ui-skill/#demo-39) · [Page turn](https://yezhilei.github.io/prism-ui-skill/#demo-42) | [Guide and sources](skills/prism-ui/references/tactile.md) |
+| 43–47 · Premium motion | Glass, metrics, board, typography and easing | [Guide](skills/prism-ui/references/premium.md) |
 
 The website includes English and Chinese instructions and prompts. [English skill guide](skills/prism-ui/SKILL.md) · [中文指南](skills/prism-ui/SKILL.zh-CN.md). Switch languages in the playground or any standalone demo. Your current interaction stays in place.
 

@@ -89,12 +89,17 @@ const views=[
  stage.innerHTML='<div class="grid"></div>'+note();
  const g=$('.grid');
  ['霞','澜','森'].forEach((x,j)=>{let b=document.createElement('button');g.append(b);b.className='art '+['','blue','green'][j];b.textContent=x;b.onclick=()=>{
- const all=[...g.children];all.forEach(v=>v.getAnimations().forEach(a=>a.cancel()));const before=all.map(v=>v.getBoundingClientRect());
+ const all=[...g.children];const before=all.map(v=>v.getBoundingClientRect());all.forEach(v=>v.getAnimations().forEach(a=>a.cancel()));
  all.forEach(v=>{v.style.gridColumn='span '+(v===b?12:6);v.setAttribute('aria-pressed',v===b)});
  const after=all.map(v=>v.getBoundingClientRect());
  if(!reduced.matches)all.forEach((v,k)=>{v.style.transformOrigin='left';v.animate([{transform:'translateX('+(before[k].left-after[k].left)+'px) scaleX('+before[k].width/after[k].width+')'},{transform:'none'}],{duration:300,easing:'ease-out'})});
  $('output').textContent=all.map(v=>v===b?12:6).join(' + ')+' = 24';}});
  g.firstChild.click();
+ g.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+  e.preventDefault();const items=[...g.children],i=items.indexOf(e.target)
+  const next=items[e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3]
+  next.focus();next.click()
+ }};
 },
 ()=>{
  stage.innerHTML='<div class="art compare"><div class="art blue"></div></div><input type="range" aria-label="蓝色占比" value="50">'+note();

@@ -1,12 +1,12 @@
-# Prism UI 1.6 · Install and verify / 安装与验证
+# Prism UI 1.7 · Install and verify / 安装与验证
 
-[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.6.0.zip) · [Checksums](downloads/checksums-1.6.0.txt) · [License scope](NOTICE.md)
+[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.7.0.zip) · [Checksums](downloads/checksums-1.7.0.txt) · [License scope](NOTICE.md)
 
 ## 中文入口 / Chinese clients
 
 [中文安装与测试](cn/README.md) · [交互式指南](https://yezhilei.github.io/prism-ui-skill/cn/) · [同题实测](https://yezhilei.github.io/prism-ui-skill/cn/#results)
 
-Doubao Work takes a [flat ZIP](downloads/prism-ui-doubao-1.6.0.zip), not a CLI target. The personal upload package contains a Chinese entry file and local resources. The official store has separate submission requirements. For regular chat, paste the [Chinese prompt](downloads/prism-ui-zh-1.6.0.txt). Prompt-only runs do not verify skill discovery.
+Doubao Work takes a [flat ZIP](downloads/prism-ui-doubao-1.7.0.zip), not a CLI target. The personal upload package contains a Chinese entry file and local resources. The official store has separate submission requirements. For regular chat, paste the [Chinese prompt](downloads/prism-ui-zh-1.7.0.txt). Prompt-only runs do not verify skill discovery.
 
 ## One command / 一行命令
 
@@ -15,7 +15,7 @@ From the project root with Node.js 22+ and npm, run the command below. Replace t
 在项目根目录运行，把最后一项改为表中对应的工具代号。命令使用官网托管的版本包，不写入项目依赖。Windows PowerShell 如果禁用 ps1 脚本，使用 `npx.cmd` 代替 `npx`。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.6.0.tgz prism-ui gemini
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.7.0.tgz prism-ui gemini
 ```
 
 | Official guide / 官方文档 | Tool key / 代号 | Project path / 项目目录 | Client check / 客户端实测 |
@@ -87,13 +87,13 @@ If it is missing, check for a nested `prism-ui/prism-ui` folder, duplicate copie
 
 [Three independent builds](models/README.md) · [Live model comparison](https://yezhilei.github.io/prism-ui-skill/#models)
 
-With Edge and `playwright-core` installed, run `node scripts/check-demos.cjs` for the live site or append a local HTTP root URL with a trailing slash. It switches languages in 42 previews at widths of 390 and 1280 CSS pixels, scans the document and open shadow roots for untranslated Chinese in English mode, and exercises selected state changes. This is a smoke test. It cannot judge translation quality or replace device and screen reader testing.
+With Edge and `playwright-core` installed, run `node scripts/check-demos.cjs` for the live site or append a local HTTP root URL with a trailing slash. It switches languages in 47 previews at widths of 390 and 1280 CSS pixels, scans the document and open shadow roots for untranslated Chinese in English mode, and exercises selected state changes. This is a smoke test. It cannot judge translation quality or replace device and screen reader testing.
 
-在 Edge 中检查 42 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.6 的双语示例单独测试。
+在 Edge 中检查 47 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.7 的双语示例单独测试。
 
 ## Code exports
 
-All 42 demos export React JSX, Vue 3 single-file components and standalone HTML with vanilla JavaScript. React and Vue share the same local DOM engine. The host project supplies the framework. The component uses a shadow root, so external selectors do not style its internals. Adapt the included styles or custom properties. Route examples 26–28 keep navigation local to the component. Examples 29–36 share the ORBIT scene, with a selected chapter and focus control. The lens has a non-WebGL fallback. Strict Content Security Policy settings can require moving inline scripts and styles into approved project files.
+All 47 demos export React JSX, Vue 3 single-file components and standalone HTML with vanilla JavaScript. React and Vue share the same local DOM engine. The host project supplies the framework. The component uses a shadow root, so external selectors do not style its internals. Adapt the included styles or custom properties. Route examples 26–28 keep navigation local to the component. Examples 29–36 share the ORBIT scene, with a selected chapter and focus control. The lens has a non-WebGL fallback. Strict Content Security Policy settings can require moving inline scripts and styles into approved project files.
 
 Run `npm install` for development in the repository root. After changing demo assets, run `npm run build:examples`. Commit the updated `skills/prism-ui/assets/recipes.js`. The website and the downloaded skill use this catalog without a build server. The installer does not need these development dependencies.
 
@@ -109,3 +109,12 @@ Run `npm install` for development in the repository root. After changing demo as
 See [React and Vue integration](COMPONENTS.md). Run npm run test:studio for a loopback-only test server, mobile and desktop search, customized exports, clipboard and downloads. Run npm run test:touch for the tactile gallery. The installer tests extract official 1.1 through 1.5 packages using tar and check backup, repeat upgrade and local edits. For rollback, move the installed copy out of the skill path and put the intact backup back at that path. Close running editors before moving folders.
 
 官网“升级”会复制当前工具的项目级命令。页面无法直接改动电脑文件，需要在对应项目里执行一次。回退时先关闭编辑器，移出新版目录，再将备份目录改名为 prism-ui 放回原路径。全局安装需单独管理。
+
+## 1.7 · Verification levels / 验证层级
+
+1. Installer verification covers project files for nine targets. The portable package and the flat Doubao ZIP have separate layouts.
+2. Client discovery observations in earlier versions remain historical. No new editor or hosted model recognition test was performed for this release.
+3. The cabin outputs in cn/ remain the two prompt-only DeepSeek results from 1.6. A valid path or recognized name cannot predict design quality.
+4. Local browser results and platform limitations are in [QA](QA.md). No Safari, physical mobile or assistive technology certification. Actual CSP, iframe permissions and SSR requirements depend on the consuming app.
+
+本次只验证本地文件、安装升级和浏览器运行。历史客户端识别与模型样本按原版本保留，未把它们记作本版新增实测。

@@ -179,7 +179,7 @@ morph:{
 // 17. 本地模拟保存。同步防重入，只有成功时才改变已保存状态。
 save:{
  title:'保存与重试',hint:'勾选失败选项，体验错误恢复',bg:'#e7dcff',
- css:`.save{position:relative;min-width:158px;background:#38266a;transition:min-width .3s,background .3s}.save[data-state=busy]{min-width:182px}
+ css:`.save{position:relative;min-width:182px;background:#38266a;transition:background .28s}.save[data-state=busy]{min-width:182px}
  .badge{display:grid;place-items:center;position:absolute;right:-4px;top:-6px;width:27px;height:27px;border-radius:50%;background:white;color:#38266a;box-shadow:0 2px 4px #0002}
  .badge svg{width:16px;stroke-width:3}.busy{border:2px solid #ded6ee;border-top-color:#38266a;border-radius:50%;width:16px;height:16px;animation:spin .8s linear infinite}
  @keyframes spin{to{transform:rotate(1turn)}}label{font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px}input{accent-color:#38266a;width:17px;height:17px}
@@ -294,7 +294,7 @@ class PrismDemo extends HTMLElement{
   root.innerHTML=`<style>${base}article{--bg:${demo.bg}}${demo.css}
    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
    @media(forced-colors:active){button,a{border:1px solid ButtonText}.liquid{display:none}input[type=range]{appearance:auto}}
-   </style><article aria-label="${demo.title}"><header><b>${demo.title}</b><small>${num} / 42</small></header><div class="center">${demo.html}</div><footer>${demo.hint}</footer></article>`;
+   </style><article aria-label="${demo.title}"><header><b>${demo.title}</b><small>${num} / 47</small></header><div class="center">${demo.html}</div><footer>${demo.hint}</footer></article>`;
   const emit=detail=>this.dispatchEvent(new CustomEvent('prism-change',{detail:{kind,...detail},bubbles:true,composed:true}));
   this.cleanup=demo.init({$:s=>root.querySelector(s),emit,host:this})
  }

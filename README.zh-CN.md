@@ -1,10 +1,15 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-[国内下载和中文教程](https://yezhilei.github.io/prism-ui-skill/cn/) · [DeepSeek Harness / 豆包工作 / TRAE 国内版](cn/README.md) · [中文纯提示词](downloads/prism-ui-zh-1.6.0.txt) · [同题生成实测](https://yezhilei.github.io/prism-ui-skill/cn/#results)
+**v1.7.0 · Premium Motion**　[在线调参](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [变更和回退](CHANGELOG.md) · [接入示例](COMPONENTS.md) · [差距表](MATRIX.md) · [截图与试用](https://yezhilei.github.io/prism-ui-skill/review/)
+
+[43 玻璃导航](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [44 金额动画](https://yezhilei.github.io/prism-ui-skill/#demo-44) · [45 拖拽看板](https://yezhilei.github.io/prism-ui-skill/#demo-45) · [46 标题入场](https://yezhilei.github.io/prism-ui-skill/#demo-46) · [47 曲线实验室](https://yezhilei.github.io/prism-ui-skill/#demo-47)
+
+
+[国内下载和中文教程](https://yezhilei.github.io/prism-ui-skill/cn/) · [DeepSeek Harness / 豆包工作 / TRAE 国内版](cn/README.md) · [中文纯提示词](downloads/prism-ui-zh-1.7.0.txt) · [同题生成实测](https://yezhilei.github.io/prism-ui-skill/cn/#results)
 
 [English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#选择你的开发工具)
 
-**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 42 个中英双语交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。按场景搜索，实时调节主题色、圆角和反馈，复制 React、Vue 3 或原生 JS 代码，或把定制参数连同提示词交给 AI。
+**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 47 个中英双语交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。按场景搜索，实时调节主题色、圆角和反馈，复制 React、Vue 3 或原生 JS 代码，或把定制参数连同提示词交给 AI。
 
 [调节磁吸按钮](https://yezhilei.github.io/prism-ui-skill/#demo-25) · [组件接入与保存失败处理](COMPONENTS.md) · [一键升级](https://yezhilei.github.io/prism-ui-skill/#install)
 
@@ -23,14 +28,14 @@
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`deepseek`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.6.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.7.0.tgz prism-ui codex
 ```
 
 已有项目版时，在上面命令末尾加 `--upgrade`。官方旧版会自动备份至项目根目录，已修改的文件保留原样。追加 `--dry-run` 可预览差异。
 
 ### 手动安装（任选其一）
 
-[下载 v1.6.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.6.0.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.7.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.7.0.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 
@@ -89,6 +94,7 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 | 29–32 沉浸式滚动 | 固定舞台分章、分层视差、滚动视角轨道、可逆拆解 |
 | 33–36 三维交互 | 轨道旋转、局部缩放、材质换色、可控光照 |
 | 37–42 触感实验 | [水波](https://yezhilei.github.io/prism-ui-skill/#demo-37)、刮开显影、黑胶定位、精密放大镜、翻牌计时与[翻书](https://yezhilei.github.io/prism-ui-skill/#demo-42) · [接入与灵感来源](skills/prism-ui/references/zh-CN/tactile.md) |
+| 43–47 精细动效 | 玻璃导航、数字滚动、拖拽看板、标题入场、曲线实验室 · [指南](skills/prism-ui/references/zh-CN/premium.md) |
 
 演示使用程序生成的三维几何与纹理，无外部模型或在线依赖。保留同目录的三个 JS 文件。设备不支持 WebGL 时提供二维结构图，旋转和调光会停用。减少动态效果与短横屏模式下用按钮选章。镜头是原创概念模型，标记和光学效果仅用于展示。
 

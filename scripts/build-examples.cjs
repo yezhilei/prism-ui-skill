@@ -93,11 +93,12 @@ function example(n){
 }
 async function build(){
  const ids=new Map(),items=[];
- for(let n=1;n<=42;n++){
-  const raw=example(n);
+ for(let n=1;n<=47;n++){
+  const raw=n<=42?example(n):'';
+  const premium=read('premium.js').split(/(?=^function scene\d+\()/m);
   const versions=[];
   for(const lang of ['en','zh']){
-   const body=lang==='zh'?raw:en(raw.replace(/^\s*\/\/[^\n]*$/gm,'').replace(/\/\*[^*]*[\u4e00-\u9fff][^*]*\*\//g,''));
+   const body=n>=43?premium[0]+premium[n-42]+'\nreturn premium(root,'+n+','+(lang==='zh')+', defaults.motion,scene'+n+');':lang==='zh'?raw:en(raw.replace(/^\s*\/\/[^\n]*$/gm,'').replace(/\/\*[^*]*[\u4e00-\u9fff][^*]*\*\//g,''));
    const text=`function mountPrism${n}(host){
     const root=host.shadowRoot||host.attachShadow({mode:'open'});
     const dispose=setup();
@@ -111,7 +112,7 @@ async function build(){
   }
   items.push(versions);
  }
- if(names.length!==42)throw Error('名称数量不符');
+ if(names.length!==47)throw Error('名称数量不符');
  const data={license,names,lines:[...ids.keys()],items};
  const target=path.join(base,'recipes.js');
  const output='// 由 scripts/build-examples.cjs 生成。请修改源示例后重新构建。\nif(self===top||document.getElementById("prism-code"))window.PrismRecipes='+JSON.stringify(data)+';\n';

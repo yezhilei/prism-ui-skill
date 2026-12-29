@@ -15,7 +15,7 @@
    loading=true;
    host.textContent=document.documentElement.lang.startsWith('zh')?'正在加载调参和代码…':'Loading controls and code…';
    const script=document.createElement('script');
-   script.src='skills/prism-ui/assets/recipes.js?v=1.5.0';
+   script.src='skills/prism-ui/assets/recipes.js?v=1.7.0';
    script.onload=()=>{host.replaceChildren();boot(window.PrismRecipes)};
    script.onerror=()=>{
     loading=false;script.remove();
@@ -43,16 +43,26 @@
  const t=(en,cn)=>zh()?cn:en;
  const pad=n=>String(n).padStart(2,'0');
  const page=location.pathname.split('/').pop().split('.')[0];
- const limits={lab:[1,12],studio:[13,20],motion:[21,28],immersive:[29,36],dock:[1,1],tactile:[37,42]};
- const [lo,hi]=standalone?limits[page]||[1,42]:[1,42];
+ const limits={lab:[1,12],studio:[13,20],motion:[21,28],immersive:[29,36],dock:[1,1],tactile:[37,42],premium:[43,47]};
+ const [lo,hi]=standalone?limits[page]||[1,47]:[1,47];
  const requested=Number(new URL(location.href).searchParams.get('demo'));
  let number=Number.isInteger(requested)&&requested>=lo&&requested<=hi?requested:lo;
 // 同一函数用于官网即时预览和独立导出，所有数值都有边界，颜色只接受六位十六进制。
 function prismBridge(root,n,defaults){
+ if(n>=43&&root.host){
+  const host=root.host;
+  const controller=new AbortController()
+  let props={}
+  for(const type of ['click','input','change'])root.addEventListener(type,e=>{
+   const el=e.target.closest('button,input,select')
+   if(el&&!props.disabled&&!props.busy)props.onAction?.({demo:n,type,control:el.id||el.ariaLabel||el.textContent,value:el.value})
+  },{signal:controller.signal})
+  return {update(next={}){props=next;host.prismUpdate?.(next)},destroy(){controller.abort()}}
+ }
  const doc=root.ownerDocument||root;
  const win=doc.defaultView;
  
- const surface=root.querySelector('.prism-surface')||doc.body;
+ const surface=root.querySelector('.prism-surface')||root.querySelector('article')||doc.body;
  const control=root.querySelector(n===21?'#spring':n===24?'#pull':'#mag');
  const signal=new win.AbortController();
  const sheets=[];
@@ -67,8 +77,61 @@ function prismBridge(root,n,defaults){
  for(const node of root.querySelectorAll('*'))if(node.shadowRoot)sheet(node.shadowRoot);
  const clamp=(v,lo,hi,f)=>typeof v==='number'&&Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):f;
  const colors=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:null;
+ // 业务回调只作用于导出的组件，官网示例继续使用本地数据。
+ const task=root.host&&[14,17].includes(n)?root.querySelector(n===14?'.run':'.save'):null
+ const lang=root.host?.lang?.startsWith('zh')
+ const status=doc.createElement('div')
+ status.setAttribute('role','status')
+ status.style.cssText='font:14px/1.5 system-ui;text-align:center;background:Canvas;color:CanvasText'
+ if(control&&root.host)root.append(status)
+ let taskJob
+ const cancel=doc.createElement('button')
+ const original=task?.querySelector('span').textContent
+ if(task){
+  cancel.type='button';cancel.textContent=lang?'取消':'Cancel';cancel.hidden=true
+  cancel.style.cssText='min-height:44px;min-width:64px;cursor:pointer'
+  task.parentElement.append(cancel)
+  const out=root.querySelector('output');out.setAttribute('role','status')
+  const caption=task.querySelector('span')
+  function finish(state){
+    taskJob=null;task.removeAttribute('aria-disabled');task.removeAttribute('aria-busy');cancel.hidden=true
+    task.dataset.state=state;caption.textContent=props.label||original
+    task.style.setProperty('--pct',state==='done'?'100%':'0%')
+    out.textContent=state==='done'?(lang?'已完成':'Completed'):state==='cancel'?(lang?'已取消':'Cancelled'):(lang?'操作失败，请重试':'Failed. Try again.')
+    if(!props.disabled&&!props.busy)task.focus({preventScroll:true})
+  }
+  cancel.onclick=()=>{taskJob?.abort();finish('cancel')}
+  task.addEventListener('click',async e=>{
+   if(!props.commit)return
+   e.stopImmediatePropagation()
+   if(taskJob||props.disabled||props.busy)return
+   const job=new win.AbortController();taskJob=job
+   task.setAttribute('aria-disabled','true');task.setAttribute('aria-busy','true')
+   cancel.hidden=false;out.textContent=lang?'处理中…':'Working…'
+   task.dataset.state='busy'
+   const report=pct=>{if(taskJob===job&&Number.isFinite(pct)){
+    const label=Math.round(clamp(pct,0,100,0))+'%'
+    task.style.setProperty('--pct',label);out.textContent=label
+   }}
+   props.onAction?.({demo:n,type:'submit'})
+   try{
+    await props.commit(props.value,job.signal,report)
+    if(!job.signal.aborted)finish('done')
+   }catch(error){if(!job.signal.aborted){finish('error');props.onError?.(error)}}
+  },{capture:true,signal:signal.signal})
+ }
  function update(next={}){
   props=next;
+  if(task&&props.commit){
+   task.querySelector('span').textContent=props.label||original
+   task.setAttribute('aria-label',props.label||original)
+   for(const el of root.querySelectorAll('label,.sheet,footer,.badge'))el.hidden=true
+   if(!task.dataset.connected){
+    task.dataset.connected='1';root.querySelector('output').textContent=''
+   }
+  }
+  if(task&&props.compact)root.querySelector('header').hidden=true
+ 
   const v={...defaults,...next.theme};
   const color=colors(v.accent)||colors(defaults.accent);
   const radius=clamp(v.radius,0,52,null);
@@ -107,26 +170,26 @@ function prismBridge(root,n,defaults){
  if(control)control.prismRequest=async value=>{
   if(props.disabled||props.busy||pending)return;
   if(props.commit){
-   pending=true;update(props);
+   pending=true;status.textContent=lang?'保存中…':'Saving…';update(props);
    try{await props.commit(value,signal.signal)}
    catch(error){
     if(!signal.signal.aborted){
-     if(props.onError)props.onError(error);
+     status.textContent=lang?'保存失败，请重试':'Save failed. Try again.';if(props.onError)props.onError(error);
      else console.error(error)
     }
     return
    }finally{
     pending=false;
-    if(!signal.signal.aborted)update(props)
+    if(!signal.signal.aborted){update(props);if(!control.disabled)control.focus({preventScroll:true})}
    }
    if(signal.signal.aborted)return;
-   if(typeof props.checked!=='boolean')control.prismSet?.(value)
+   status.textContent='';if(typeof props.checked!=='boolean')control.prismSet?.(value)
   }
   props.onCheckedChange?.(value)
  };
  update();
  return {update,destroy(){
-  signal.abort();
+  taskJob?.abort();status.remove();signal.abort();
   for(const a of animations)a.cancel();
   for(const s of sheets)s.remove();
   if(control){delete control.prismRequest;delete control.prismMotion}
@@ -138,12 +201,12 @@ function prismBridge(root,n,defaults){
   const content=data.items[n-1][cn?1:0].map(i=>data.lines[i]).join('\n');
   const license='/*\n'+data.license+'\n*/';
   const notice='// Prism UI · '+pad(n)+' · '+title+'\n';
-  const core=notice+'const defaults = '+JSON.stringify(tuned(n))+';\n'+prismBridge.toString()+'\n'+content+'\n'+license+'\n';
+  const core=notice+'const defaults = '+JSON.stringify(tuned(n)).replaceAll('<','\\u003c').replaceAll('>','\\u003e')+';\n'+prismBridge.toString()+'\n'+content+'\n'+license+'\n';
 if(type==='react')return {file:symbol+'.jsx',code:`'use client';
 
 import * as React from 'react';
 
-export default function ${symbol}({theme, disabled, busy, label, compact, commit, onError, checked, onCheckedChange, onAction, className, style}) {
+export default function ${symbol}({value, settings, onValueChange, theme, disabled, busy, label, compact, commit, onError, checked, onCheckedChange, onAction, className, style}) {
   const host = React.useRef(null);
   const api = React.useRef(null);
   React.useEffect(() => {
@@ -154,7 +217,7 @@ export default function ${symbol}({theme, disabled, busy, label, compact, commit
     return () => { api.current = null; bridge.destroy(); dispose(); };
   }, []);
   React.useEffect(() => {
-    api.current.update({theme, disabled, busy, label, compact, commit, onError, checked, onCheckedChange, onAction});
+    api.current.update({value, settings, onValueChange, theme, disabled, busy, label, compact, commit, onError, checked, onCheckedChange, onAction});
   });
   return <div className={className} style={style} ref={host} lang="${cn?'zh-CN':'en'}" />;
 }
@@ -168,10 +231,10 @@ ${core}`};
 import { ref, onMounted, onBeforeUnmount, watchEffect } from 'vue';
 
 const props = defineProps({
-  theme: Object, compact: Boolean, commit: Function, disabled: Boolean, busy: Boolean, label: String,
+  value: null, settings: Object, theme: Object, compact: Boolean, commit: Function, disabled: Boolean, busy: Boolean, label: String,
   checked: { type: Boolean, default: undefined }
 });
-const emit = defineEmits(['action','update:checked','error']);
+const emit = defineEmits(['action','update:value','update:checked','error']);
 const host = ref(null);
 let dispose, bridge, stop;
 onMounted(() => {
@@ -179,6 +242,7 @@ onMounted(() => {
   bridge = prismBridge(host.value.shadowRoot, ${n}, defaults);
   stop = watchEffect(() => bridge.update({
     ...props,
+    onValueChange: value => emit('update:value', value),
     onCheckedChange: value => emit('update:checked', value),
     onAction: event => emit('action', event),
     onError: error => emit('error', error)
@@ -204,6 +268,7 @@ ${core}
 const host = document.getElementById('prism-${n}');
 const dispose = mount${symbol}(host);
 const api = prismBridge(host.shadowRoot, ${n}, defaults);
+host.setProps = api.update;
 window.addEventListener('pagehide', event => {
   if (!event.persisted) { api.destroy(); dispose(); }
 });
@@ -261,13 +326,29 @@ window.addEventListener('pagehide', event => {
  $('#open-code').hidden=!standalone;
  if(page==='dock')$('#open-code').style.bottom='max(92px,12vh)';
  if(page==='immersive')$('#open-code').style.bottom='max(193px,24vh)';
- picker.hidden=!standalone||lo===hi;
+ if(page==='premium'){Object.assign($('#open-code').style,{position:'static',display:'flex',margin:'18px auto',width:'min(100%,920px)'})}
+ picker.hidden=page==='premium'||!standalone||lo===hi;
  let blobURL,timer,revision=0;
 // 调参不会重建当前示例。分别保存每个示例的会话值。
  const edits=new Map();
  let bridge,activeFrame;
  const initial=n=>({accent:null,radius:null,hue:0,saturation:100,duration:180,...([21,24,25].includes(n)?{damping:n===21?22:n===24?14:20,stiffness:n===21?290:n===24?240:230}:{}),...(n===25?{strength:100}:{})});
- const tuned=n=>({...initial(n),...edits.get(n)});
+ const settings=new Map()
+ function attach(scene,n){
+  if(!scene||scene.dataset.listen)return
+  scene.dataset.listen='1'
+  const read=()=>{
+   if(!scene.prismOptions)return
+   settings.set(n,{...scene.prismOptions})
+   if(number===n)host.dataset.custom=JSON.stringify(settings.get(n))
+   revision++
+  }
+  scene.addEventListener('prism-tuned',read)
+  if(settings.has(n))scene.prismSet?.(settings.get(n))
+  read()
+ }
+ if(standalone&&page==='premium')attach(document.getElementById('premium'),number)
+ const tuned=n=>n>=43?{motion:settings.get(n)||{}}:({...initial(n),...edits.get(n)});
  const fields=[
   ['strength','Magnet force','磁吸强度',0,180,5,'%'],
   ['stiffness','Spring','弹簧刚度',80,480,10,''],
@@ -281,11 +362,15 @@ window.addEventListener('pagehide', event => {
   if(!frame?.contentDocument?.body||frame!==document.querySelector('#screen iframe'))return;
   if(activeFrame!==frame){
    bridge?.destroy();
-   activeFrame=frame;bridge=prismBridge(frame.contentDocument,number,{})
+   activeFrame=frame;bridge=null
+   if(number>=43){attach(frame.contentDocument.getElementById('premium'),number);return}
+   bridge=prismBridge(frame.contentDocument,number,{})
   }
-  bridge.update({theme:tuned(number)})
+  bridge?.update({theme:tuned(number)})
  }
  function paint(){
+  $('.tune').hidden=number>=43
+  if(number>=43){host.dataset.custom=JSON.stringify(settings.get(number)||{});return}
   const values=tuned(number);
   const custom=edits.has(number);
   $('#reset').disabled=!custom;

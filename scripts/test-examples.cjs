@@ -25,7 +25,7 @@ async function collect(browser,lang){
  }
  await p.close();
 }
-const list=Array.from({length:42},(_,i)=>i+1);
+const list=Array.from({length:47},(_,i)=>i+1);
 async function compile(){
  const entry=`import React from 'react'; import { createRoot } from 'react-dom/client';import {createApp,h} from 'vue';
  const components={};
@@ -45,6 +45,27 @@ async function compile(){
  }
  window.render(false,false)
  };
+ window.feed=(type,n)=>{
+ const el=document.querySelector('#app'),C=components[type+n]
+ const value=n===44?981.5:[{id:'unique',title:'Demo',lane:0}]
+ const write=v=>{window.published=v}
+ const options={value,compact:true,label:'Revenue',settings:n===44?{unit:'decimal',precision:1}:{layout:'board'}}
+ window.published=null
+ if(type==='jsx'){
+  const client=createRoot(el);client.render(React.createElement(C,{...options,onValueChange:write}));window.clean=()=>client.unmount()
+ }else{const client=createApp(C,{...options,'onUpdate:value':write});client.mount(el);window.clean=()=>client.unmount()}
+ }
+ window.business=(type,n)=>{
+ const el=document.querySelector('#app'),C=components[type+n]
+ const data=window.jobState={calls:0,errors:0,aborted:0}
+ const options={compact:true,label:'Upload',value:123,commit:(x,signal,progress)=>new Promise((ok,bad)=>{
+  data.calls++;data.value=x;signal.addEventListener('abort',()=>data.aborted++)
+  progress(35);window.finish=ok;window.rejectSave=()=>bad(Error('offline'))
+ }),onError:()=>data.errors++}
+ if(type==='jsx'){
+  const client=createRoot(el);client.render(React.createElement(C,options));window.clean=()=>client.unmount()
+ }else{const client=createApp(C,options);client.mount(el);window.clean=()=>client.unmount()}
+ }
  window.start=(type,n)=>{
  const element=document.querySelector('#app'),com=components[type+n];
  if(type==='jsx'){const client=createRoot(element);client.render(React.createElement(React.StrictMode,null,React.createElement(com)));window.clean=()=>client.unmount()}
@@ -98,6 +119,11 @@ function exercise(n){
  case 39:click('.controls button');range('input');break;
  case 40:click('.controls button');check($('output').textContent==='5×','lens');break;
  case 41:click('.controls button');break;
+ case 43:check(click('.tab:last-child').ariaPressed==='true','glass');break;
+ case 44:click('#plus');check(+$('#target').value>28500,'flow');break;
+ case 45:check(click('#fail').ariaPressed==='true','board');break;
+ case 46:check(click('#read').ariaExpanded==='true','type');break;
+ case 47:click('#run');check($('#css').textContent.includes('cubic-bezier'),'curve');break;
  case 42:click('.controls button:last-child');check($('output').textContent==='2 / 4','page');break;
  }
  return [host.offsetWidth,host.offsetHeight];
@@ -108,7 +134,7 @@ function exercise(n){
  try{
  for(const lang of ['en','zh-CN']){
  await collect(browser,lang);await compile();
- console.log('Compiled',lang,'42 JSX + 42 Vue SFC');const errors=[],results=[];
+ console.log('Compiled',lang,'47 JSX + 47 Vue SFC');const errors=[],results=[];
  for(const type of ['html','jsx','vue']){
  const p=await browser.newPage({viewport:{width:type==='jsx'?1024:390,height:800},reducedMotion:'reduce'});
  p.setDefaultTimeout(7000);let id;
@@ -145,6 +171,32 @@ function exercise(n){
   await p.waitForFunction(()=>window.writeStatus.join(',')==='pending,offline');
   if(await button.getAttribute(attr)!=='false'||await button.isDisabled())throw Error('保存失败后状态不正确');
   await p.evaluate(()=>window.clean());
+ }
+ if(type!=='html')for(const n of [14,17]){
+  await p.evaluate(([type,n])=>window.business(type,n),[type,n])
+  const submit=p.locator('button[aria-label="Upload"]')
+  await submit.waitFor()
+  await submit.evaluate(b=>{b.click();b.click()})
+  await p.waitForFunction(()=>window.jobState.calls===1)
+  if(await p.locator('output').textContent()!=='35%')throw Error('progress')
+  await p.evaluate(()=>window.rejectSave())
+  await p.waitForFunction(()=>window.jobState.errors===1)
+  await submit.click();await p.evaluate(()=>window.finish())
+  await p.waitForFunction(()=>window.jobState.calls===2)
+  await submit.click();await p.evaluate(()=>window.clean())
+  await p.waitForFunction(()=>window.jobState.aborted===1&&window.jobState.value===123)
+ }
+ if(type!=='html')for(const n of [44,45]){
+   await p.evaluate(([t,id])=>window.feed(t,id),[type,n])
+   if(n===44){
+    await p.waitForFunction(()=>document.querySelector('#app>div')?.shadowRoot?.querySelector('.sr')?.textContent==='981.5')
+    if(await p.locator('.tools').isVisible())throw Error('外部数据混入模拟按钮')
+   }else{
+    await p.locator('.ticket button').press('ArrowRight')
+    await p.waitForFunction(()=>window.published?.[0].id==='unique'&&window.published[0].lane===1)
+    if(await p.locator('.lane').first().locator('.ticket').count()!==1)throw Error('受控数组被提前修改')
+   }
+   await p.evaluate(()=>window.clean())
  }
  console.log(type,results.length,errors.length);await p.close()
  }

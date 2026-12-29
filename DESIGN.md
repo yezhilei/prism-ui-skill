@@ -21,3 +21,9 @@
 ## v1.6 · Chinese setup
 
 The primary action follows the host. Use a project path for Harness and TRAE, an archive for Doubao Work, and editable text for ordinary chat. The guide pairs paper surfaces with pine and orange accents. Native links keep downloads available without JavaScript. Sandbox live samples, show measured states alongside them, and let the narrow layout stack the two results.
+
+## 1.7 · Premium motion
+
+延续深色舞台、薄荷操作色、系统字体与等宽标记。每个场景只留一个视觉主体。43 用暖色山脊说明透镜位置，44 的金额与走势采用同一数据源，45 用细线缺口标识目标列，46 的静态文字始终可读，47 以薄荷方块和琥珀圆点区分两类运动。所有图形使用局部 CSS 或内联 SVG。
+
+使用 44px 操作热区、12px 基础圆角和 14–30px 内边距。按钮内的图标与文字共用中心线。窄屏标题与控制区垂直排列。按 150、280、420、720ms 区分快速反馈、状态变化、布局和叙事。可直接操作的物体始终先跟手，释放时再吸附。详见 [状态过程](MOTION.md)。

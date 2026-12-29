@@ -20,3 +20,9 @@ Prism UI 品牌与标识、独立图片、截图、宣传图文、视频、配�
 - 案例中的产品与旅宿图使用 AI 生成，交易、品牌场景和数据均为演示用途。[案例说明](cases/README.md)
 - Prism UI is an independent project. References to design systems, software products and their names belong to their respective owners. Links to outside work point to the original authors. [Interaction credits](skills/prism-ui/references/controls.md)
 - 项目独立制作，与提及的软件厂商没有隶属关系。外部演示、文档和商标的权利由各自权利人保留。
+
+## Premium Motion 1.7
+
+The five new studies are independent implementations. The [reference matrix](MATRIX.md) records public demos, source links, APIs and upstream license labels, including Commons Clause additions for Animate UI and React Bits. No upstream runtime code or artwork from those eight references is distributed with these studies. No new third-party runtime dependency. Example exports retain the MIT notice. Preview screenshots follow the existing reserved materials policy.
+
+新增示例的可运行代码和文档按项目 MIT 条款提供。预览截图沿用素材保留条款。项目未获得参考品牌的授权或背书。

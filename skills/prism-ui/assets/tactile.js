@@ -34,7 +34,7 @@ demos.forEach(([name],i)=>{
  if(id===37+i)a.setAttribute('aria-current','page');
  $('nav').append(a);
 });
-$('h1').textContent=demos[id-37][0];$('.meta small').textContent=id+' / 42';
+$('h1').textContent=demos[id-37][0];$('.meta small').textContent=id+' / 47';
 $('p').textContent=demos[id-37][1];
 function canvas(w=W,h=H,root=art){
  const el=document.createElement('canvas');el.width=w;el.height=h;el.ariaHidden='true';

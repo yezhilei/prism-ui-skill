@@ -56,3 +56,7 @@ jobs:
       - run: npm run test:examples
       - run: npm run test:studio
       - run: npm run test:touch
+      - run: npm run test:premium
+      - run: npm run test:cn
+      - run: npm run test:gallery
+      - run: npm run test:lifecycle

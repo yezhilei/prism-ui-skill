@@ -1,6 +1,6 @@
 # Prism UI
 
-42 组示例均支持简体中文和英文。保留同目录的 [language.js](assets/language.js)。可用页首按钮切换，或在示例网址后加 `?lang=zh` 或 `?lang=en`。交互后检查两种语言的状态提示、无障碍名称和窄屏排版。
+47 组示例均支持简体中文和英文。保留同目录的 [language.js](assets/language.js)。可用页首按钮切换，或在示例网址后加 `?lang=zh` 或 `?lang=en`。交互后检查两种语言的状态提示、无障碍名称和窄屏排版。
 
 ## 先读项目
 
@@ -23,6 +23,7 @@
 | 弹簧、碰撞、惯性、越界回弹、磁吸、共享元素与页面转场 | [物理与转场 21–28](references/zh-CN/physics.md) · [画廊](assets/motion.html) · [运动工具](assets/motion.js) |
 | 滚动叙事、分层视差、产品拆解、旋转缩放、材质和光照 | [沉浸滚动与 3D 交互 29–36](references/zh-CN/immersive.md) · [镜头演示](assets/immersive.html) · [滚动和视角工具](assets/immersive.js) |
 | 水波文字、刮开显影、黑胶定位、放大镜、翻牌倒计时、翻书 | [触感实验 37–42](references/zh-CN/tactile.md) · [操作示例](assets/tactile.html) · [源码](assets/tactile.js) |
+| 玻璃导航、金额动画、跨列看板、品牌官网标题、贝塞尔曲线与弹簧 | [精细动效 43–47](references/zh-CN/premium.md) · [调参](assets/premium.html) · [实现](assets/premium.js) |
 
 路由转场要保留历史、滚动锚点和焦点。沉浸式页面保留原生滚动、章节直达、减少动态效果和无 WebGL 的替代路径。优先复用项目现有三维渲染器。避免把特效套在普通表单、长文或高频操作上。
 

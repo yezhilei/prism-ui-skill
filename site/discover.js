@@ -42,7 +42,12 @@ window.prismRank = (() => {
  '唱片 音乐 播放器 进度 转盘 record audio scrub music',
  '放大镜 商品 纹理 图片 细节 zoom magnifier product',
  '倒计时 时钟 计时 翻牌 数字 timer countdown clock',
- '地图 翻页 画册 翻书 书本 作品集 杂志 book page flip portfolio'
+ '地图 翻页 画册 翻书 书本 作品集 杂志 book page flip portfolio',
+ '玻璃导航 导航栏 液态折射 磨砂 底部菜单 glass liquid dock navbar',
+ '金额动画 数字滚动 动态价格 数据看板 销售额 千分位 number currency price ticker metrics',
+ '拖拽看板 拖动排序 跨列 任务列表 drag reorder kanban sortable',
+ '品牌官网 标题入场 文字动效 排版 首屏 hero text reveal typography ambient',
+ '贝塞尔曲线 弹簧参数 曲线调节 动画缓动 cubic bezier easing spring editor'
  ];
  function normalize(s){return s.normalize('NFKC').toLowerCase().replace(/三维|立体模型/g,'3d').replace(/一键|帮我|想要|我要|一个|做个|设计|高级感|有质感|好看|效果|实现|交互|动效/g,' ')}
  function tokens(s){

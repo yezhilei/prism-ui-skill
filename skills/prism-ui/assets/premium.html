@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism UI · Premium Motion</title>
+<style>
+*{box-sizing:border-box}body{background:#0c0e11;color:#edf4f2;margin:0;font:15px system-ui;padding:0 16px 96px}
+body.light{background:#eef2f0;color:#14201e}header,main{width:min(100%,920px);margin:auto}
+header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{padding:24px 0 18px}header b{margin-right:auto;letter-spacing:-.04em;font-size:21px}
+button,select{background:transparent;color:inherit;border:1px solid #91999566;padding:0 12px;min-height:44px;max-width:100%;border-radius:12px;font:inherit;cursor:pointer}
+option{color:#14171c;background:white}
+main{border:1px solid #92989542;border-radius:18px;overflow:clip}
+.embed{padding:0}.embed header{display:none}.embed main{border:none;border-radius:0}
+</style></head><body><header><b>Prism UI　 /　 Motion</b><div class="bar"><button class="tone"></button><button class="prism-language"></button></div><select id="example" aria-label="Demo"></select></header>
+<main><div id="premium"></div></main>
+<script src="premium.js"></script><script>
+const params=new URLSearchParams(location.search),host=document.getElementById('premium'),sel=document.querySelector('select')
+const idx=Number(params.get('demo')),id=[43,44,45,46,47].includes(idx)?idx:43
+let clear,lang,tone=params.get('theme')||'dark'
+document.body.classList.toggle('embed',self!==top)
+function theme(s){tone=s;document.body.classList.toggle('light',tone==='light');host.dataset.tone=tone;document.querySelector('.tone').textContent=tone==='light'?(lang==='zh'?'◐ 深色':'◐ Dark'):(lang==='zh'?'◑ 浅色':'◑ Light')}
+document.querySelector('.tone').onclick=()=>theme(tone==='light'?'dark':'light')
+window.setPrismTheme=theme
+window.setPrismLanguage=l=>{
+ if(l===lang)return
+ const saved={...host.prismOptions}; if(["The shape of silence.","听见风的形状。"].includes(saved.headline))delete saved.headline
+ clear?.();lang=l;const zh=lang==='zh'
+ document.documentElement.lang=zh?'zh-CN':'en';host.lang=document.documentElement.lang;theme(tone)
+ document.querySelector('.prism-language').textContent=zh?'English':self===top?'中文':'ZH'
+ sel.replaceChildren()
+ ;(zh?['玻璃浮动导航','数字滚动','跨列拖拽看板','标题入场','动效曲线实验室']:['Liquid glass navigation','Number flow metrics','Reorder board','Kinetic typography','Motion & easing studio']).forEach((s,i)=>sel.add(new Option((43+i)+'   '+s,43+i)))
+ sel.value=id
+ document.title='Prism UI · '+sel.selectedOptions[0].text
+ clear=premium(host.shadowRoot||host.attachShadow({mode:'open'}),id,zh,saved,window['scene'+id])
+}
+sel.onchange=()=>{params.set('demo',sel.value);params.set('lang',lang);params.set('theme',tone);location.search=params}
+document.querySelector('.prism-language').onclick=()=>setPrismLanguage(lang==='zh'?'en':'zh')
+theme(tone);setPrismLanguage(params.get('lang')||'en')
+window.addEventListener('pagehide',e=>{if(!e.persisted)clear()})
+</script><script src="recipes.js"></script><script src="code.js"></script></body></html>

@@ -67,7 +67,7 @@ test('A shared project path is verified, never duplicated', t => {
   assert.equal(run('auto','--check').status,0)
   assert.equal(run('auto','--check','--dry-run').status,1)
 })
-for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0']){
+for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0','1.6.0']){
  test('升级并保留旧版备份 '+version,t=>{
   const {root,run}=setup(t),base=join(root,'.agents','skills'),skill=join(base,'prism-ui')
   mkdirSync(base,{recursive:true})
@@ -76,7 +76,9 @@ for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0']){
   const unpack=spawnSync('tar',['-xzf','-','--strip-components=2','package/skills/prism-ui'],{cwd:base,input:readFileSync(archive),encoding:'utf8'})
   assert.equal(unpack.status,0,unpack.stderr)
   const md=join(skill,'SKILL.md'),original=readFileSync(md)
-  assert.match(run('codex','--upgrade','--dry-run').stdout,new RegExp(version))
+  const preview=run('codex','--upgrade','--dry-run')
+  assert.equal(preview.status,0,preview.stderr)
+  assert.match(preview.stdout,new RegExp(version))
   assert.deepEqual(readFileSync(md),original)
   writeFileSync(md,'user changes')
   assert.equal(run('codex','--upgrade').status,1)

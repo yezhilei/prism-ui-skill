@@ -18,6 +18,10 @@
   --p-leading: 1.55;
   --p-fast: 150ms;
   --p-shift: 280ms;
+  --p-layout: 420ms;
+  --p-story: 720ms;
+  --p-stiffness: 245;
+  --p-damping: 24;
   --p-ease: cubic-bezier(.2,.7,.2,1);
 }
 [data-prism][data-theme="dark"] {
@@ -31,5 +35,5 @@
 }
 [data-prism] :focus-visible { outline: 3px solid var(--p-ring); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
-  [data-prism] { --p-fast: 0ms; --p-shift: 0ms; }
+  [data-prism] { --p-fast: 0ms; --p-shift: 0ms; --p-layout: 0ms; --p-story: 0ms; }
 }

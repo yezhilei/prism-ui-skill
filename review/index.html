@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prism UI · Premium Motion 1.7</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1220px;padding:0 clamp(16px,5vw,64px) 64px;background:#101216;color:#eee;font:16px/1.6 system-ui,sans-serif}a{color:inherit;text-decoration:none}button,a,summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+nav,.row,section,header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #ffffff25}nav b{margin-right:auto;font-size:20px;letter-spacing:-.045em}small,.num{font:600 12px ui-monospace,monospace;color:#8cf7d6;letter-spacing:.08em}
+header{align-items:baseline;padding:42px 0 18px}h1,h2,p{margin:0}h1{font-size:clamp(38px,7vw,82px);letter-spacing:-.065em;line-height:1.18;font-weight:550}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.3;letter-spacing:-.04em;margin:12px 0}p{max-width:35em;color:#bbc4cd}
+section{align-items:flex-start;display:grid;grid-template-columns:minmax(245px,1fr) 1.85fr;gap:5vw;padding:44px 0;border-bottom:1px solid #ffffff25}
+section p{min-height:4em;margin:0 0 20px}img{display:block;width:100%;height:auto;border-radius:12px}
+figure{margin:0;min-width:0}figure a{display:block;width:100%}
+.row a{font-size:14px;padding:0 14px;border:1px solid #ffffff37;border-radius:24px}.row .main{color:#082820;background:#95f5d8;font-weight:600}
+#tabs{margin:30px 0 0;gap:4px}#tabs a{border:0;color:#cdd6da}#tabs a:hover,a:hover{color:#80fbe2}#tabs a{padding:0 9px}
+:focus-visible{outline:3px solid #8cf7d6;outline-offset:4px}
+summary{color:#a5b4c1;font-size:14px;display:list-item;padding-top:10px}details{margin-top:16px}details a{font-size:13px;color:#8cf7d6;padding-right:16px}
+@media(max-width:680px){section{display:flex;gap:24px;padding:28px 0}figure{width:100%}header{padding-top:24px}nav b{font-size:17px}section p{min-height:auto}#tabs{margin-top:16px}}
+</style></head><body>
+<nav><b>Prism UI</b><small>V1.7.0　 /　 PRISM UI</small></nav><header><h1>Premium Motion</h1><small>43—47</small></header>
+<p>从一片玻璃到一条曲线。选择「试用」直接操作，或展开每组的手机截图，检查动效与恢复状态。</p>
+<div id="tabs" class="row"></div><main></main>
+<script>
+const rows=[
+['液态玻璃导航','LIQUID GLASS','拖动左侧手柄，观察山脊从玻璃边缘穿过。换成黑白条纹后，再切换到不透明材质。','fallback','不透明降级'],
+['金额与数字滚动','NUMBER FLOW','将 999.99 改为 1000，看个位进位。切换德语地区和欧元，再输入负数。','invalid','无效输入'],
+['跨列拖拽看板','REORDER BOARD','勾选模拟失败，长按左侧手柄跨列移动。顺序回滚后，用左右方向键重试。','error','保存失败'],
+['标题入场','KINETIC TYPE','试试逐行播放，中途点开正文。暂停背景，或直接切换到静态版本。'],
+['动效曲线实验室','EASING STUDIO','拖动两个点，再降低弹簧阻尼。对照两条轨道的停止方式，分别复制 CSS 和弹簧参数。','invalid','非法坐标']]
+rows.forEach(([title,en,guide,extra,label],i)=>{
+ const n=i+43,src='../skills/prism-ui/assets/premium.html?demo='+n+'&lang='
+ document.querySelector('#tabs').insertAdjacentHTML('beforeend',`<a href="#d${n}">${n}　${title}</a>`)
+ document.querySelector('main').insertAdjacentHTML('beforeend',`<section id="d${n}"><div><div class="num">${n}　 /　 ${en}</div><h2>${title}</h2><p>${guide}</p><div class="row"><a class="main" href="${src}zh">试用　↗</a><a href="${src}en">English</a></div><details><summary>查看手机截图</summary><a href="${n}-390.png">初始</a><a href="${n}-mid.png">交互中</a><a href="${n}-end.png">结束</a>${extra?'<a href="'+n+'-'+extra+'.png">'+label+'</a>':''}</details></div><figure><a href="${n}-1280.png"><img src="${n}-1280.png" alt="${title} 桌面实测图"></a></figure></section>`)
+})
+</script></body></html>

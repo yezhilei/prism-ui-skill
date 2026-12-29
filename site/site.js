@@ -18,9 +18,9 @@ window.paintIcon=b=>{
   if(b.dataset.icon){b.querySelector('svg')?.remove();b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon))}
   if(b.dataset.label)b.title=b.ariaLabel=t(...b.dataset.label.split('|'))
 };
-const groups=[['Essentials','基础交互',1,12,'#8dffe3'],['Buttons & gestures','按钮与手势',13,20,'#be9bff'],['Physics & transitions','物理与转场',21,28,'#ffc58b'],['Scroll & 3D','滚动与 3D',29,36,'#84c4ff'],['Tactile studies','触感实验',37,42,'#ffa5c1']];
+const groups=[['Essentials','基础交互',1,12,'#8dffe3'],['Buttons & gestures','按钮与手势',13,20,'#be9bff'],['Physics & transitions','物理与转场',21,28,'#ffc58b'],['Scroll & 3D','滚动与 3D',29,36,'#84c4ff'],['Tactile studies','触感实验',37,42,'#ffa5c1'],['Premium motion','精细动效',43,47,'#abe7cd']];
 const pad=i=>String(i).padStart(2,'0');
-// 用五组参数曲线区分导航类别。
+// 用六组参数曲线区分导航类别。
 function art(i){
  let nodes='';
  for(let j=0;j<18;j++){
@@ -31,6 +31,7 @@ function art(i){
     `<ellipse rx="17" ry="31" transform="rotate(-32) translate(${f*55-25} ${Math.sin(j*.36)*10}) rotate(${j*5})"/>`,
     `<path d="M-43 ${j*2-23} Q-13 ${j*4-72} 0 ${j*2-16} T43 ${j*2-10}" transform="rotate(-25)"/>`,
     `<ellipse rx="${12+f*31}" ry="${6+f*20}" transform="translate(0 ${15-30*f}) rotate(-18)"/>`
+   ,`<path d="M-46 32C${j*3-38} -54 30 ${j*4-40} 46 -29"/>`
    ][i]
  }
  return `<svg viewBox="-54 -54 108 108" class="art" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">${nodes}</svg>`
@@ -76,7 +77,12 @@ Scratch to reveal|刮开显影|Rub off the foil to uncover a print, or reveal it
 Vinyl scrubber|黑胶唱盘|Drag the record to scrub, or use the arrow keys. Silent demo.|转动唱片或用方向键定位进度。无音频。
 Precision loupe|精密放大镜|Move the lens across the engraving. Toggle magnification to inspect fine lines.|移动镜片检查雕纹，点击切换放大倍率。
 Split-flap timer|机械翻牌|Start a short countdown. Pause, resume or reset it.|启动短倒计时，试试暂停、继续和重置。
-Folding atlas|立体翻书|Drag either page across the spine, or use the page buttons.|向书脊方向拖动左右书页，也可以按按钮翻页。`.split('\n').map(line=>line.split('|'));
+Folding atlas|立体翻书|Drag either page across the spine, or use the page buttons.|向书脊方向拖动左右书页，也可以按按钮翻页。
+Liquid glass navigation|液态玻璃导航|Drag the grip and compare surfaces.|拖动手柄，切换背景和玻璃材质。
+Number flow metrics|金额与数字滚动|Try a negative value or a currency change.|输入负数，试试进位和切换货币。
+Reorder board|跨列拖拽看板|Hold a grip or use arrows. Test a failed save.|长按手柄或按方向键排序，试试保存失败。
+Kinetic typography|标题入场与氛围背景|Edit the heading, group by line and replay.|编辑标题，逐行入场，暂停或重播。
+Motion & easing studio|动效曲线实验室|Drag both points and compare the spring.|拖动两个控制点，对比真实弹簧与时间曲线。`.split('\n').map(line=>line.split('|'));
 const repo='https://github.com/yezhilei/prism-ui-skill',assets='skills/prism-ui/assets/';
 let group=-1,current=1,filtered=[],toastTimer;
 const search=$('#search'),list=$('#list');
@@ -123,7 +129,7 @@ function renderSetup(){
  $('#toolTitle').textContent=name;
  $('#scope').textContent=dest;
  $('#officialTool').href=docs;
- const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.6.0.tgz prism-ui '+tool;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.7.0.tgz prism-ui '+tool;
  const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
  const [help,content,label]={
   cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],
@@ -163,7 +169,7 @@ function localize(){
 }
 function remember(){try{localStorage.lang=t('en','zh');localStorage.theme=light?'light':'dark'}catch{/* 浏览器禁用存储时不写入。 */}}
 $('#lang').onclick=()=>{cn=!cn;localize();filter();describe();remember();syncDemo()};
-$('#theme').onclick=()=>{light=!light;document.documentElement.classList.toggle('light',light);$('#theme').dataset.icon=light?'moon':'sun';paintIcon($('#theme'));remember()};
+$('#theme').onclick=()=>{light=!light;document.documentElement.classList.toggle('light',light);$('#theme').dataset.icon=light?'moon':'sun';paintIcon($('#theme'));remember();syncDemo()};
 async function copy(value){
  try{await navigator.clipboard.writeText(value);$('#toast').textContent=t('Copied','已复制');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',1550)}
  catch{const area=$('textarea');area.value=value;$('dialog').showModal();area.select()}
@@ -180,7 +186,7 @@ function syncDemo(){
  const lang=t('en','zh'),frame=$('#screen iframe');
  if(!frame)return;
  const link=new URL($('#open').href);link.searchParams.set('lang',lang);$('#open').href=link.href;
- frame.contentDocument?.defaultView?.setPrismLanguage?.(lang)
+ frame.contentDocument?.defaultView?.setPrismLanguage?.(lang);frame.contentDocument?.defaultView?.setPrismTheme?.(light?'light':'dark')
 }
 function describe(){
  const codeBar=$('#prism-code');
@@ -221,8 +227,8 @@ function filter(){
 }
 function show(n){
  select(n);if(location.hash.startsWith('#demo-')||location.hash==='#play')history.replaceState(null,'','#demo-'+n);
- const file=n===1?'dock':n<=12?'lab':n<=20?'studio':n<=28?'motion':n<=36?'immersive':'tactile';
- $('#source').href=repo+'/blob/main/'+assets+({studio:'interactions.js',motion:'playground.js',immersive:'showcase.js',tactile:'tactile.js'}[file]||file+'.html');
+ const file=n===1?'dock':n<=12?'lab':n<=20?'studio':n<=28?'motion':n<=36?'immersive':n<=42?'tactile':'premium';
+ $('#source').href=(['localhost','127.0.0.1'].includes(location.hostname)?'':repo+'/blob/main/')+assets+({studio:'interactions.js',motion:'playground.js',immersive:'showcase.js',premium:'premium.js',tactile:'tactile.js'}[file]||file+'.html');
  $('#open').href=assets+file+'.html?lang='+t('en','zh')+'&demo='+n;
  const frame=document.createElement('iframe');frame.title=$('#name').textContent;
  frame.onload=()=>{
@@ -244,6 +250,16 @@ function show(n){
   frame.dataset.ready='1';
   $('#prism-code').dispatchEvent(new CustomEvent('prism-ready',{detail:frame}))
  };
+ if(n>=43){
+  const handle=frame.onload;frame.onload=()=>{
+   handle()
+   const main=frame.contentDocument?.querySelector('main')
+   if(!main)return
+   const ro=new ResizeObserver(()=>{if(frame.isConnected)frame.style.height=Math.ceil(main.getBoundingClientRect().height)+'px'})
+   ro.observe(main);frame.contentWindow.addEventListener('pagehide',()=>ro.disconnect(),{once:true})
+  }
+ }
+ $('#screen').classList.toggle('premium',n>=43)
  frame.src=$('#open').href;$('#screen').classList.toggle('tall',n>=29&&n<=36);$('#screen').replaceChildren(frame)
 }
 let started=false;

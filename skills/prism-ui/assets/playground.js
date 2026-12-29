@@ -154,6 +154,7 @@ for(const b of document.querySelectorAll('#modes button'))b.onclick=()=>{
 function route(){
  const next=/^#work-[123]$/.test(location.hash)?Number(location.hash.slice(-1))-1:-1;
  if(next===index)return;
+ nav.stop();
  const old=index,first=old===-2,back=next===-1;
  const from=first?null:old===-1?stage.querySelectorAll('.poster')[next]:stage.querySelector('.poster');
  index=next;
@@ -169,7 +170,7 @@ function route(){
  }
  function backdrop(){
   const layer=stage.cloneNode(true);
-  layer.removeAttribute('id');layer.className='previous';layer.style.height=stage.offsetHeight+'px';
+  layer.inert=true;layer.setAttribute('aria-hidden','true');layer.removeAttribute('id');layer.className='previous';layer.style.height=stage.offsetHeight+'px';
   // 使用单独的渐变 ID，避免与当前作品的 SVG 冲突。
   for(const grad of layer.querySelectorAll('linearGradient'))grad.id='old-'+grad.id;
   for(const node of layer.querySelectorAll('[fill],[stroke]')){
