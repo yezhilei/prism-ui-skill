@@ -72,7 +72,8 @@ for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0']){
   const {root,run}=setup(t),base=join(root,'.agents','skills'),skill=join(base,'prism-ui')
   mkdirSync(base,{recursive:true})
   const archive=join(dirname(script),'../downloads/prism-ui-skill-'+version+'.tgz')
-  const unpack=spawnSync('tar',['-xzf',archive,'-C',base,'--strip-components=2','package/skills/prism-ui'],{encoding:'utf8'})
+  // Windows 的 tar 可能用系统代码页解析参数，工作目录与文件内容交由 Node 传入。
+  const unpack=spawnSync('tar',['-xzf','-','--strip-components=2','package/skills/prism-ui'],{cwd:base,input:readFileSync(archive),encoding:'utf8'})
   assert.equal(unpack.status,0,unpack.stderr)
   const md=join(skill,'SKILL.md'),original=readFileSync(md)
   assert.match(run('codex','--upgrade','--dry-run').stdout,new RegExp(version))
