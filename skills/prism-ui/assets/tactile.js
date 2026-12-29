@@ -7,7 +7,28 @@ const W=860,H=500, tau=2*Math.PI,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const demos=[["水波海报","划过字面，或按「滴水」让光线折射。"],["刮开显影","擦掉银箔揭开版画，也可以一键揭晓。"],["黑胶唱盘","转动唱片或用方向键定位进度。无音频。"],["精密放大镜","移动镜片检查雕纹，点击切换放大倍率。"],["机械翻牌","启动短倒计时，试试暂停、继续和重置。"],["立体翻书","向书脊方向拖动左右书页，也可以按按钮翻页。"]];
 const requested=Number(new URL(location.href).searchParams.get('demo'));
 const id=Number.isInteger(requested)&&requested>=37&&requested<=42?requested:37;
-if(self===top)document.body.className='standalone';
+if(self===top){
+ document.body.className='standalone';
+ // 滑动画布后浏览器可能省略下一次合成 click。仅在同一链接上短按且没有滚动时直接激活。
+ const nav=$('nav');
+ let tap=null;
+ nav.addEventListener('touchstart',e=>{
+   const a=e.target.closest('a'),t=e.touches[0];
+   tap=a&&e.touches.length===1?{a,x:t.clientX,y:t.clientY,at:e.timeStamp}:null;
+ },{passive:true});
+ nav.addEventListener('touchmove',e=>{
+   const t=e.touches[0];
+   if(tap&&(e.touches.length!==1||Math.hypot(t.clientX-tap.x,t.clientY-tap.y)>9))tap=null
+ },{passive:true});
+ nav.addEventListener('touchcancel',()=>{tap=null});
+ nav.addEventListener('touchend',e=>{
+   const origin=tap,t=e.changedTouches[0];tap=null;
+   if(!origin||e.touches.length||!e.cancelable||e.timeStamp-origin.at>500)return;
+   if(Math.hypot(t.clientX-origin.x,t.clientY-origin.y)>9||document.elementFromPoint(t.clientX,t.clientY)?.closest('a')!==origin.a)return;
+   e.preventDefault();
+   if(!origin.a.hasAttribute('aria-current'))origin.a.click();
+ },{passive:false});
+}
 demos.forEach(([name],i)=>{
  const a=document.createElement('a');a.href='?demo='+(37+i);a.textContent=name;
  if(id===37+i)a.setAttribute('aria-current','page');

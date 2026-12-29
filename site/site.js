@@ -115,7 +115,7 @@ function renderSetup(){
  $('#toolTitle').textContent=name;
  $('#scope').textContent=dest;
  $('#officialTool').href=docs;
- const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.3.0.tgz prism-ui '+tool;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.4.0.tgz prism-ui '+tool;
  const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
  const [help,content,label]={
   cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],
@@ -164,6 +164,11 @@ function syncDemo(){
  frame.contentDocument?.defaultView?.setPrismLanguage?.(lang)
 }
 function describe(){
+ const codeBar=$('#prism-code');
+ if(codeBar.dataset.demo!==String(current)){
+   codeBar.dataset.demo=current;
+   codeBar.dispatchEvent(new CustomEvent('prism-select',{detail:current}))
+ }
  const [en,zh,a,b]=demos[current-1];$('#name').textContent=t(en,zh);$('#hint').textContent=t(a,b);
  $('#count').textContent=pad(current)+' / '+demos.length;if($('#screen iframe'))$('#screen iframe').title=t(en,zh)
 }
@@ -194,7 +199,7 @@ function show(n){
  select(n);if(location.hash.startsWith('#demo-')||location.hash==='#play')history.replaceState(null,'','#demo-'+n);
  const file=n===1?'dock':n<=12?'lab':n<=20?'studio':n<=28?'motion':n<=36?'immersive':'tactile';
  $('#source').href=repo+'/blob/main/'+assets+({studio:'interactions.js',motion:'playground.js',immersive:'showcase.js',tactile:'tactile.js'}[file]||file+'.html');
- $('#open').href=assets+file+'.html?lang='+t('en','zh')+(file==='tactile'?'&demo='+n:'');
+ $('#open').href=assets+file+'.html?lang='+t('en','zh')+'&demo='+n;
  const frame=document.createElement('iframe');frame.title=$('#name').textContent;
  frame.onload=()=>{
   const d=frame.contentDocument;if(!d||!d.body){$('#hint').textContent=t('Offline preview shows the original file. Use the website to isolate this demo.','离线预览显示整份原版示例。请通过官网单独查看所选交互。');return}

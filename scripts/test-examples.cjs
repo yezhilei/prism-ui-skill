@@ -1,0 +1,125 @@
+const fs=require('fs'),path=require('path'),{pathToFileURL}=require('node:url');
+const {chromium}=require('playwright-core'),esbuild=require('esbuild'),{parse,compileScript}=require('@vue/compiler-sfc');
+// 在临时目录中编译本地生成的代码，绝不执行远程站点返回的脚本。
+const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'prism-examples-'));
+const base=path.resolve(__dirname,'../skills/prism-ui/assets');
+async function collect(browser,lang){
+ const p=await browser.newPage();
+ await p.setContent('<html lang="'+lang+'"><body><div id="prism-code" data-demo="1"></div></body></html>');
+ for(const file of ['recipes.js','code.js'])await p.addScriptTag({path:path.join(base,file)});
+ await p.locator('#prism-code #preview').click();
+ for(const n of list){
+  const files=await p.evaluate(n=>{
+   const host=document.getElementById('prism-code');
+   host.dispatchEvent(new CustomEvent('prism-select',{detail:n}));
+   const root=host.shadowRoot;
+   return ['react','vue','js'].map(k=>{
+    root.querySelector('dialog [data-format='+k+']').click();
+    return root.querySelector('textarea').value;
+   })
+  },n);
+  files.forEach((text,i)=>{
+   if(!text.includes('function mountPrism'+n+'('))throw Error('示例编号不一致 '+n);
+   fs.writeFileSync(path.join(dir,'Prism'+n+'.'+['jsx','vue','html'][i]),text)
+  })
+ }
+ await p.close();
+}
+const list=Array.from({length:42},(_,i)=>i+1);
+async function compile(){
+ const entry=`import React from 'react'; import { createRoot } from 'react-dom/client';import {createApp} from 'vue';
+ const components={};
+ ${list.map(n=>`import A${n} from './Prism${n}.jsx';import B${n} from './Prism${n}.vue';components["jsx${n}"]=A${n};components["vue${n}"]=B${n};`).join('\n')}
+ window.start=(type,n)=>{
+ const element=document.querySelector('#app'),com=components[type+n];
+ if(type==='jsx'){const client=createRoot(element);client.render(React.createElement(React.StrictMode,null,React.createElement(com)));window.clean=()=>client.unmount()}
+ else {const client=createApp(com);client.mount(element);window.clean=()=>client.unmount()}
+ };`;
+ await esbuild.build({stdin:{contents:entry,resolveDir:dir},bundle:true,nodePaths:require.resolve.paths('react'),outfile:path.join(dir,'all.js'),format:'iife',plugins:[{name:'sfc',setup(build){build.onLoad({filter:/\.vue$/},({path:file})=>{
+ const {descriptor,errors}=parse(fs.readFileSync(file,'utf8'),{filename:file});
+ if(errors.length)throw errors[0];
+ return {contents:compileScript(descriptor,{id:path.basename(file),inlineTemplate:true}).content,loader:'js'} })}}]});
+ fs.writeFileSync(path.join(dir,'mount.html'),'<meta charset="utf-8"><div id="app"></div><script src="all.js"></script>');
+}
+function exercise(n){
+ const host=document.querySelector('#app>div')||document.getElementById('prism-'+n);
+ const root=host?.shadowRoot;if(!root)throw Error('未挂载');
+ const $=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+ const click=s=>{const el=$(s);if(!el)throw Error('找不到 '+s);el.click();return el};
+ const check=(v,label)=>{if(!v)throw new Error('验证失败 '+label)};
+ const range=s=>{const r=$(s);r.value=+r.value+1;r.dispatchEvent(new Event('input',{bubbles:true}))};
+ check(host.offsetHeight>0,'height');
+ switch(n){
+ case 1:click('.dock button:nth-child(2)');check($('.dock button:nth-child(2)').ariaPressed==='true','dock');break;
+ case 2:check(click('#stage button').ariaExpanded==='true','player');break;
+ case 3:click('.tools button:nth-child(2)');range('input');break;
+ case 4:check($('button').disabled||click('button'),'wave');break;
+ case 5:check(click('#toggle').ariaPressed==='true','list');break;
+ case 6:check(click('.grid button:nth-child(2)').ariaPressed==='true','grid');break;
+ case 7:range('input');check($('output').textContent.includes('51'),'compare');break;
+ case 8:click('.line button:last-child');break;
+ case 9:click('details:nth-child(2) summary');break;
+ case 10:click('#step');check($('progress').value===25,'progress');break;
+ case 11:click('#open');check($('dialog').open,'dialog');click('[data-to]');check($('.grid'),'grid in dialog');break;
+ case 12:click('#item button');check(!$('#undo').hidden,'undo');click('#undo');break;
+ case 13:click('.next');break;
+ case 14:click('.run');click('.stop');break;
+ case 15:check(click('button').ariaPressed==='true','favorite');break;
+ case 16:click('.add');$('input').value='Example';click('.ok');check($('.tags').textContent.includes('Example'),'tag');break;
+ case 17:click('.save');break;
+ case 18:click('.launcher');click('.choices button');break;
+ case 19:range('input');break;
+ case 20:click('.hold');click('.hold');break;
+ case 21:check(click('#spring').ariaChecked==='true','spring');break;
+ case 22:click('#arena button');break;
+ case 23:$('#reel').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));break;
+ case 24:click('#pull');break;
+ case 25:check(click('#mag').ariaPressed==='true','magnetic');break;
+ case 26:case 27:case 28:click('.cover');click('.next');click('.back');check($('.cover'),'transition');break;
+ case 29:case 30:case 31:case 32:case 33:case 34:case 35:case 36:
+ check($('[data-prism-example="'+n+'"]'),'chapter');click('#next');range('#zoom');click('.swatches button:nth-child(2)');click('#reset');break;
+ case 37:click('.controls button');break;
+ case 38:click('.controls button');check($('output').textContent==='100%','reveal');break;
+ case 39:click('.controls button');range('input');break;
+ case 40:click('.controls button');check($('output').textContent==='5×','lens');break;
+ case 41:click('.controls button');break;
+ case 42:click('.controls button:last-child');check($('output').textContent==='2 / 4','page');break;
+ }
+ return [host.offsetWidth,host.offsetHeight];
+}
+(async()=>{
+
+ const browser=await chromium.launch({channel:process.env.PRISM_BROWSER||'msedge',headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ try{
+ for(const lang of ['en','zh-CN']){
+ await collect(browser,lang);await compile();
+ console.log('Compiled',lang,'42 JSX + 42 Vue SFC');const errors=[],results=[];
+ for(const type of ['html','jsx','vue']){
+ const p=await browser.newPage({viewport:{width:type==='jsx'?1024:390,height:800},reducedMotion:'reduce'});
+ p.setDefaultTimeout(2500);let id;
+ p.on('pageerror',e=>errors.push([id,e.message,e.stack?.split('\n')[1]]));
+ p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push([id,r.url()])});
+ const open=f=>p.goto(pathToFileURL(path.join(dir,f)).href,{timeout:12000});
+ if(type!=='html')await open('mount.html');
+ for(const n of list){
+ id=type+n;
+ try{
+ if(type==='html')await open('Prism'+n+'.html');else await p.evaluate(([t,n])=>window.start(t,n),[type,n]);
+ await p.waitForFunction(n=>(document.querySelector('#app>div')||document.getElementById('prism-'+n))?.shadowRoot?.childElementCount>0,n,{timeout:1400});
+ await p.evaluate(exercise,n);
+ await p.waitForTimeout(45);
+ if(type!=='html')await p.evaluate(()=>window.clean());
+ results.push(id)
+ }catch(e){errors.push([id,e.message.slice(0,138)]);if(type!=='html')await open('mount.html')}
+ }
+ console.log(type,results.length,errors.length);await p.close()
+ }
+
+ if(errors.length){console.error(errors.slice(0,8));process.exitCode=1}
+ }
+ }finally{
+  await browser.close();
+  for(const f of fs.readdirSync(dir))if(/^(?:Prism\d+\.(?:html|jsx|vue)|mount\.html|all\.js)$/.test(f))fs.unlinkSync(path.join(dir,f));
+  fs.rmdirSync(dir)
+ }
+})().catch(e=>{console.error(e);process.exitCode=1});

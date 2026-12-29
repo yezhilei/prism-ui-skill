@@ -19,12 +19,12 @@
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.3.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.4.0.tgz prism-ui codex
 ```
 
 ### 手动安装（任选其一）
 
-[下载 v1.3.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.3.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.4.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.4.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 
@@ -59,6 +59,18 @@ $prism-ui 给现有产品页的镜头做滚动拆解。向上滚动时按原路�
 2. [物理交互与页面转场 21–28](skills/prism-ui/assets/motion.html) → 打开 `motion.html`，选择共享元素、双向推入或圆形揭幕，再点作品。用 Esc 或浏览器后退返回。往下滑可以甩动小球、拖动开关和调节数字。
 3. [按钮与手势 13–20](skills/prism-ui/assets/studio.html) → 打开 `studio.html`，试试可取消的生成按钮、保存失败重试和浮动工具菜单。
 4. [基础交互 01–12](skills/prism-ui/assets/lab.html) → 打开 `lab.html`，或单独体验 [流光导航](skills/prism-ui/assets/dock.html)。
+
+## 一键复制代码
+
+打开[水波海报](https://yezhilei.github.io/prism-ui-skill/#demo-37)或其他任意示例，选择 **React**、**Vue** 或 **原生 JS**，点击「复制代码」。点「查看代码」也可以直接下载文件。离线示例页右下方的「代码」按钮可选择编号、格式和下载文件。
+
+| 格式 | 以第 37 组为例 |
+| --- | --- |
+| React | 保存为 `Prism37.jsx`，在已有 React 项目中默认导入并使用 `<Prism37 />`。 |
+| Vue 3 | 保存为 `Prism37.vue`，在项目的 `<script setup>` 中导入，在模板中使用 `<Prism37 />`。 |
+| 原生 JS | 完整粘贴到 `Prism37.html`，用浏览器打开即可。 |
+
+组件包含样式、交互逻辑和 MIT 声明，无需嵌入官网。React 和 Vue 通过各自的生命周期管理同一套原生交互，样式通过 Shadow DOM 隔离。剪贴板受限时可以手动复制或下载。[构建与测试](COMPATIBILITY.md#code-exports)
 
 ### 沉浸式滚动与三维展示
 

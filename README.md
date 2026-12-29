@@ -19,12 +19,12 @@
 Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.3.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.4.0.tgz prism-ui codex
 ```
 
 ### Manual alternative
 
-[Download v1.3.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.3.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.4.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.4.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 
@@ -50,6 +50,18 @@ If this helped you ship something, star the repo to find it again. [Suggest inte
 [![VELA](cases/vela.jpg)](https://yezhilei.github.io/prism-ui-skill/#compare-vela)
 
 Sequential redesigns include extra development time. These fictional, Chinese-language prototypes simulate all transactions. [Briefs, baseline commit and test notes](cases/README.md)
+
+## Copy runnable code
+
+Pick any of the [42 interactions](https://yezhilei.github.io/prism-ui-skill/#demo-37), choose **React**, **Vue** or **Vanilla JS**, then press **Copy code**. Preview code also offers a file download. In a standalone demo, open the **Code** button and check the selected number.
+
+| Format | Where to paste the ripple poster |
+| --- | --- |
+| React | Save as `Prism37.jsx`. Import the default export and render `<Prism37 />`. |
+| Vue 3 | Save as `Prism37.vue`. Import it in a component using `<script setup>` and render `<Prism37 />`. |
+| Vanilla JS | Save the complete HTML as `Prism37.html`. Open the file in your browser. |
+
+The React and Vue components mount the same DOM implementation in a shadow root and release resources when unmounted. The HTML version runs offline. Each export includes its styles, behavior and MIT notice. No iframe or remote script is needed. [Build and test notes](COMPATIBILITY.md#code-exports)
 
 ## Try it in your browser
 

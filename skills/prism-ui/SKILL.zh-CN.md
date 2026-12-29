@@ -25,3 +25,7 @@
 | 水波文字、刮开显影、黑胶定位、放大镜、翻牌倒计时、翻书 | [触感实验 37–42](references/zh-CN/tactile.md) · [操作示例](assets/tactile.html) · [源码](assets/tactile.js) |
 
 路由转场要保留历史、滚动锚点和焦点。沉浸式页面保留原生滚动、章节直达、减少动态效果和无 WebGL 的替代路径。优先复用项目现有三维渲染器。避免把特效套在普通表单、长文或高频操作上。
+
+## 导出示例代码
+
+保留与示例同目录的 [code.js](assets/code.js) 和 [recipes.js](assets/recipes.js)，在「代码」面板中选择编号、语言和目标格式。React JSX 和 Vue 3 单文件组件通过生命周期挂载 Shadow DOM 中的原生交互。原生 JS 导出为完整 HTML。正式项目应接入现有状态、事件与样式，并保留 MIT 声明。读取技能时优先看单独的源文件，无需加载整个生成目录。

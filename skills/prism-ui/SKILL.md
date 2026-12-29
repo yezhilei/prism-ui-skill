@@ -26,3 +26,7 @@ Read the existing design notes, styles and relevant components first. Identify t
 | Ripples, foil reveals, turntables, magnifiers, flip timers and page turns | [37–42 Tactile studies](references/tactile.md) | [Studio](assets/tactile.html) · [Implementation](assets/tactile.js) |
 
 Keep neighboring scripts with each HTML demo. Read only the relevant guide and implementation. When porting a route transition, preserve deep links and restoration of scroll position and focus.
+
+## Export a demo
+
+For a runnable single-file example, use the gallery's Code panel. Keep [code.js](assets/code.js) and [recipes.js](assets/recipes.js) with the standalone pages. Select the correct example, language and target. React JSX and Vue 3 SFC exports use a shared imperative implementation inside Shadow DOM. The vanilla export is a standalone HTML document. For production integration, adapt state, events and styles to the project and preserve the MIT notice. Prefer the individual source files when reading the skill. The generated catalog is for the copy panel only.

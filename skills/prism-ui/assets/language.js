@@ -307,7 +307,7 @@
      return;
    }
    if (node.nodeType===1) {
-     if (node.matches('script,style,.prism-language')) return;
+     if (node.matches('script,style,.prism-language,#prism-code')) return;
      for (const key of attributes) if(node.hasAttribute(key)) translate(node,key);
      if (node.matches('a[href$=".html"],a[href^="?demo="],a[data-prism-file]')) {
        node.dataset.prismFile ||= node.getAttribute('href');
