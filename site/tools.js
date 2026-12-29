@@ -6,6 +6,7 @@ globalThis.prismTools = Object.freeze({
   copilot: ['GitHub Copilot', '.github', 'https://docs.github.com/en/copilot/concepts/customizations/agent-skills'],
   gemini: ['Gemini CLI', '.gemini', 'https://geminicli.com/docs/cli/skills/'],
   windsurf: ['Windsurf', '.windsurf', 'https://docs.windsurf.com/windsurf/cascade/skills'],
-  trae: ['TRAE', '.trae', 'https://docs.trae.cn/ide_skills'],
+  deepseek: ['DeepSeek Harness', '.agents', 'https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md'],
+  trae: ['TRAE CN', '.trae', 'https://docs.trae.cn/ide_skills'],
   antigravity: ['Antigravity', '.agents', 'https://antigravity.google/docs/skills/']
 })

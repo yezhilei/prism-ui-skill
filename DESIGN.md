@@ -17,3 +17,7 @@
 
 - 在示例和提示词之间放置格式选择、预览和复制。当前选择跨示例保留，剪贴板受限时提供文本选择和文件下载。离线版使用同一代码目录。
 - 触感实验只处理同一链接内完成的单指短按。超过移动阈值、触摸取消、长按或多指手势保留浏览器原有行为。
+
+## v1.6 · Chinese setup
+
+The primary action follows the host. Use a project path for Harness and TRAE, an archive for Doubao Work, and editable text for ordinary chat. The guide pairs paper surfaces with pine and orange accents. Native links keep downloads available without JavaScript. Sandbox live samples, show measured states alongside them, and let the narrow layout stack the two results.

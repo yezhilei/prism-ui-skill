@@ -33,3 +33,7 @@
 ## 接入真实项目
 
 官网支持场景搜索与实时调参。接到带参数的提示词时，将颜色、半径、点按反馈和适用的弹簧参数映射到现有设计变量。React 和 Vue 支持 theme、busy、disabled 和 onAction 或 @action。21 号开关和 25 号收藏可用 compact 单独显示，React 用 checked 与 onCheckedChange，Vue 用 v-model:checked。把异步保存接入 commit(next, signal)，失败时拒绝 Promise 并呈现可访问错误，卸载时取消未完成的请求。测试键盘、连续操作、失败与恢复。登录按钮可参考 17 号的失败重试，不要把示例进度作为认证结果。
+
+## 中文客户端
+
+涉及 DeepSeek Harness、豆包工作、TRAE 国内版或纯提示词交付时，阅读[宿主与离线约定](references/zh-CN/clients.md)。

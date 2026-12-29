@@ -58,7 +58,7 @@ const server=require('node:http').createServer((req,res)=>{
   await p.locator('#lang').tap();
   assert.equal(await p.locator('#tuneTitle').textContent(),'Live controls');
   await p.locator('[data-method="upgrade"]').tap();
-  assert.match(await p.locator('#instructions').textContent(),/1\.5\.0.tgz prism-ui \w+ --upgrade$/);
+  assert((await p.locator('#instructions').textContent()).endsWith('prism-ui-skill-'+require('../package.json').version+'.tgz prism-ui codex --upgrade'));
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
   assert.deepEqual(errors,[]);
   console.log('Studio OK',width);

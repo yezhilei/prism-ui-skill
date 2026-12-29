@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>雾湖木屋</title><style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#e8e2d3;color:#2f3a2f;padding:16px}
+.c{background:#faf7ee;border-radius:14px;padding:18px;max-width:320px;margin:0 auto}
+.s{height:120px;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 85% 110%,#4a6a50 49%,#0000 50%),linear-gradient(to top,#7fa08c 42px,#0000 42px),#cfe0d6}
+h1{font-size:18px;margin:12px 0 4px}
+.r{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+button{width:40px;height:40px;border-radius:10px;border:1px solid #c9c1a9;background:#f1ecdd;color:#2f3a2f;font-size:20px;transition:background .15s}
+button:hover:not(:disabled){background:#e7e0c8}
+button:focus-visible{outline:3px solid #5f7d63}
+button:disabled{opacity:.4}
+.n{margin:0 10px}
+.t{margin-top:14px;padding-top:12px;display:flex}
+b{color:#9a5b3a;font-size:20px;margin-left:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style>
+<div class=c>
+<div class=s aria-hidden=true></div>
+<h1>雾湖木屋</h1><p>每晚 ¥1280</p>
+<div class=r><span>入住晚数</span><span><button id=d aria-label=减少 disabled>−</button><span class=n id=num>1</span><button id=i aria-label=增加>+</button></span></div>
+<div class=t><span>总价</span><b id=v aria-live=polite>¥1280</b></div>
+</div>
+<script>
+let n=1,P=1280;function r(){num.textContent=n;v.textContent='¥'+n*P;d.disabled=n<2;i.disabled=n>4}
+d.onclick=()=>{if(n>1)n--,r()};i.onclick=()=>{if(n<5)n++,r()}
+</script>

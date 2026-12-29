@@ -1,5 +1,7 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
+[Chinese setup & alternate downloads](https://yezhilei.github.io/prism-ui-skill/cn/) · [DeepSeek Harness, Doubao Work & TRAE CN](cn/README.md) · [Try the same-prompt builds](https://yezhilei.github.io/prism-ui-skill/cn/#results)
+
 **English** · [简体中文](README.zh-CN.md)　/　[Website](https://yezhilei.github.io/prism-ui-skill/) · [Playground](https://yezhilei.github.io/prism-ui-skill/#play) · [Install](https://yezhilei.github.io/prism-ui-skill/#install)
 
 **Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 42 hands-on web interactions in English and Chinese and six design systems. Search by intent, tune a live demo and copy React, Vue 3 or vanilla JS code. You can also send a prompt with your settings to your coding agent.
@@ -18,17 +20,17 @@
 
 [Interactive setup](https://yezhilei.github.io/prism-ui-skill/#install) · [English skill guide](skills/prism-ui/SKILL.md) · [Windows, Linux and macOS checks](https://github.com/yezhilei/prism-ui-skill/actions/workflows/skill-checks.yml)
 
-Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
+Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `deepseek`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.5.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.6.0.tgz prism-ui codex
 ```
 
 Already installed in this project? Append --upgrade to the command above. The installer backs up unmodified official versions in the project root and refuses to overwrite edits. Add --dry-run to preview the changes.
 
 ### Manual alternative
 
-[Download v1.5.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.5.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.6.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.6.0.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 
@@ -81,7 +83,7 @@ The website includes English and Chinese instructions and prompts. [English skil
 
 ## Editor support
 
-[Installation and test evidence](COMPATIBILITY.md) covers eight project targets. Codex, Claude Code, Gemini CLI and GitHub Copilot CLI recognized the skill. [MIT license and scope](#license)
+[Installation and test evidence](COMPATIBILITY.md) covers nine project targets. Codex, Claude Code, Gemini CLI and GitHub Copilot CLI recognized the skill. [MIT license and scope](#license)
 
 ## Install in Codex
 

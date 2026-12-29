@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism UI 中文指南 · DeepSeek、豆包和 TRAE 国内版</title>
+<link rel="stylesheet" href="guide.css"><link rel="icon" href="../site/prism.svg">
+</head><body>
+<header><strong><i>///</i> Prism UI　<small>1.6.0</small></strong>
+<nav><a href="#setup">安装</a><a href="#prompt">提示词</a><a href="#results">实测</a><a href="../#play">42 组交互 ↗</a></nav></header>
+<main>
+<div class="hero"><div><small>PRISM UI　 /　 中文指南</small>
+<h1>同一间木屋，<br><span>你会怎么做？</span></h1>
+<p>每晚 1,280 元，最多住 5 晚。改一改晚数，看看不同模型如何处理总价、键盘和按钮边界。</p>
+<a class="cta" href="#results">亲手试试 ↓</a>　<a href="#setup">选工具安装</a></div>
+<div class="art"><img src="../cases/vela.webp" alt="森林与湖面之间的小木屋"><small>VELA / 案例概念图 · AI 生成</small></div></div>
+<section id="setup"><small>01　 /　 GET STARTED</small><h2>你用哪个工具？</h2>
+<div class="row" id="choose" role="group" aria-label="选择工具"><button data-pick="deepseek" aria-pressed="true">DeepSeek Harness</button><button data-pick="doubao" aria-pressed="false">豆包工作</button><button data-pick="trae" aria-pressed="false">TRAE 国内版</button><button data-pick="chat" aria-pressed="false">普通聊天</button></div>
+<div id="pane" class="pane" aria-live="polite"></div>
+<noscript><p>完整手册见 <a href="README.md">中文教程</a>。也可下载下方文件。</p></noscript>
+<details><summary>国内下载与 SHA-256 校验</summary>
+<p>国内备用线路使用第三方 JSDMirror。若缓存未更新，请使用官网或把核验过的文件直接发给朋友。校验值以<a href="https://github.com/yezhilei/prism-ui-skill/blob/v1.6.0/downloads/checksums-1.6.0.txt">仓库里的清单</a>为准。</p>
+<p><a download href="../downloads/prism-ui-v1.6.0.zip">prism-ui-v1.6.0.zip</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.6.0/downloads/prism-ui-v1.6.0.zip">国内备用 ↗</a></p><pre>0fc0e9b28dcb21d3dee2c3ecac7b844507079b94a0c0c9aec6e7b9de8de8f437</pre><p><a download href="../downloads/prism-ui-doubao-1.6.0.zip">prism-ui-doubao-1.6.0.zip</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.6.0/downloads/prism-ui-doubao-1.6.0.zip">国内备用 ↗</a></p><pre>33b068431b06e66774d48dbd58e0d5e37a2a689bf2d33534718a1908c2712e42</pre><p><a download href="../downloads/prism-ui-zh-1.6.0.txt">prism-ui-zh-1.6.0.txt</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.6.0/downloads/prism-ui-zh-1.6.0.txt">国内备用 ↗</a></p><pre>c5bd9a0ba1d058d07a722a00f85fe532afaf7bc629f4c969602c89fbeeb7b286</pre>
+<p class="muted">Windows 在下载目录的 PowerShell 中运行下方命令。选豆包包或文本时替换文件名。校验值不同，请勿导入。</p>
+<pre>Get-FileHash .\prism-ui-v1.6.0.zip -Algorithm SHA256</pre></details>
+<div class="links"><a href="https://github.com/yezhilei/prism-ui-skill/blob/v1.6.0/cn/README.md">分步安装手册 ↗</a><a href="../#install">其他工具与升级 ↗</a></div>
+</section>
+<section id="prompt"><small>02　 /　 CHAT</small><h2>只用聊天框也可以</h2>
+<p>在 DeepSeek、豆包或其他中文聊天里直接粘贴。改写最后一行即可。此方式不加载本地交互库，也不需要安装命令。</p>
+<textarea id="plain" aria-label="可编辑中文提示词" rows="9" spellcheck="false">你是负责产品界面与交互的前端工程师。先读我给的需求、界面和已有代码，保持项目语言、路由、组件、颜色和字体。只在缺少关键信息时提问。没有项目时交付可直接保存为 index.html 的完整页面，内联 HTML、CSS 和 JS，不依赖联网、外部字体或构建步骤。不要把工程安装指令写进网页。
+
+先选一个主要任务和一个可见的交互结果。信息按用户做决定的顺序排列。商品页突出产品、规格和行动，仪表盘优先单位与数据比较，作品集让图片带动层级。在 320px 宽度先保证标题、价格、主按钮和反馈可见，再按空间增加列。文字和控件要有足够对比度。
+
+按需要选一到两种交互，并交代触发、中间状态、确认、取消、失败和恢复。
+• 表单、收藏、开关：点击后及时反馈，等待中禁止重复提交，失败保留原值并给出重试。演示数据和模拟请求明确标记。不要伪造支付或保存成功。
+• 磁吸按钮：保持点击热区固定，只让内部图形跟随指针。离开和失焦回中，键盘直接操作，触摸无需悬停。弹簧初值可用刚度 230、阻尼 14、质量 1，按实测调整。
+• 弹窗、详情与转场：允许 Escape 退出，恢复焦点，保留浏览器返回和原滚动位置。切换时取消旧动画与旧请求。
+• 触感与滚动：横拖保留纵向滚动。滚动拆解可反向组装，提供章节按钮。三维场景有静态替代，离开可视区暂停渲染。
+• 读屏与键盘：原生按钮，名称明确，焦点清晰，关键反馈用 aria-live。减少动态效果时直接到达有意义的状态，不隐藏内容。
+
+交付能运行的代码和简短操作步骤。自查 320px 与桌面宽度、Tab 和空格、连续点击、边界值、失败重试和减少动态效果。只写实际做过的测试，不能运行就给出待测步骤。
+我的需求：做一张雾湖木屋预订卡，每晚 1280 元，晚数 1 至 5，按钮实时更新总价，不连接真实预订服务。</textarea>
+<div class="row"><button class="primary" data-copy="plain">复制当前提示词</button><button id="reset">还原原文</button><a href="../downloads/prism-ui-zh-1.6.0.txt" download>下载 TXT ↓</a></div>
+<p class="muted">拿到代码后，去掉首尾的代码围栏，保存为 UTF-8 编码的 index.html。检查内容后再用浏览器打开。</p></section>
+<section id="results"><small>03　 /　 MODEL LAB</small><h2>同一道题，直接上手</h2>
+<p>下面是独立对话中返回的原始网页，每个模型各取一次。请试着加到 5 晚，再减回 1 晚。总价应从 ¥1,280 变到 ¥6,400，再回到 ¥1,280。</p>
+<details><summary>查看本次短题和测试范围</summary><pre id="brief">Prism UI 中文纯提示词测试。请只根据下面的需求直接回复一个 html 代码块，内容不超过 1600 字符，不调用工具、不读写文件、不联网。做一个可离线运行的中文网页，显示“雾湖木屋”房型、每晚 1280 元、入住晚数、减号按钮、加号按钮和实时总价。晚数初始 1，范围 1 至 5，边界原生禁用。用内联 CSS 绘制有层次感的湖景，配色取自松林和纸张。用原生 button，给减号和加号分别设 aria-label=&quot;减少&quot; 和 aria-label=&quot;增加&quot;，支持键盘，焦点清晰，总价有 aria-live，支持减少动态效果，适配 320px 手机。仅内联 HTML/CSS/JS，不要外部依赖、存储或其他功能。</pre><button data-copy="brief">复制同一道题</button>
+<p>每个模型只收到上面的短题。未加载本地技能文件，未追加修改请求。上方通用长提示词是另一个入口。示例在隔离框架中运行，可在独立页面查看原貌。结果只描述本轮产物，不代表模型总体排名。</p></details>
+<div class="cards"><article><iframe title="DeepSeek V4.1 Flash 可操作样例" sandbox="allow-scripts" src="sample-flash.html"></iframe><h3>DeepSeek V4.1 Flash</h3><p>山脊与松树用多边形裁切绘制，44 像素圆按钮与总价并排。</p><p class="muted">4 种宽度均无横向溢出，价格往返、上下限、键盘和两项辅助标记均通过。</p><a href="sample-flash.html" target="_blank" rel="noopener">独立体验 ↗</a>　<a href="sample-flash.html" download>下载原始 HTML ↓</a></article><article><iframe title="DeepSeek V4 Pro 可操作样例" sandbox="allow-scripts" src="sample-pro.html"></iframe><h3>DeepSeek V4 Pro</h3><p>湖岸用渐变绘制，40 像素圆角方按钮，总价独占一行。</p><p class="muted">4 种宽度均无横向溢出，价格往返、上下限、键盘和两项辅助标记均通过。</p><a href="sample-pro.html" target="_blank" rel="noopener">独立体验 ↗</a>　<a href="sample-pro.html" download>下载原始 HTML ↓</a></article></div>
+<h3 style="margin-top:30px">检查了什么？</h3>
+<p>用 Windows 上的 Edge 在 320、390、768、1280 像素宽度检查横向溢出。再以 390 像素检查原生禁用、空格键增加、往返价格、aria-live 标记和减少动效的样式规则。没有做读屏器或实体手机测试。</p>
+<p class="muted">独立的 Skill 加载测试中，DeepSeek Harness 识别了项目内的 /prism-ui，读取了 references/zh-CN/clients.md，并返回等待中再点、失败后键盘重试、成功后取消三个验收点。豆包工作导入与 TRAE CN 内的自动调用尚未验证。</p>
+<div class="links"><a href="brief.txt">查看原题</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/v1.6.0/scripts/test-cn.cjs">复测脚本 ↗</a><a href="https://github.com/yezhilei/prism-ui-skill">GitHub ↗</a></div></section>
+<footer>Prism UI　 /　 v1.6.0　 ·　 代码与文档 MIT，素材保留权利<a href="../">返回官网 ↑</a></footer></main>
+<div id="notice" role="status"></div><script src="guide.js"></script></body></html>

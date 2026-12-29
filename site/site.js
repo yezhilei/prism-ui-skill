@@ -81,7 +81,8 @@ const repo='https://github.com/yezhilei/prism-ui-skill',assets='skills/prism-ui/
 let group=-1,current=1,filtered=[],toastTimer;
 const search=$('#search'),list=$('#list');
 // 工具只影响安装与提示词。未知的链接参数不能进入命令。
-const choices=globalThis.prismTools;
+// 豆包工作由宿主导入 ZIP，不作为终端安装器的目标目录。
+const choices={...globalThis.prismTools,doubao:['豆包工作','', 'https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh']};
 let tool=new URLSearchParams(location.search).get('tool');
 if(!Object.hasOwn(choices,tool)){
  try{tool=localStorage.getItem('prism-tool')}catch{tool=null}
@@ -105,6 +106,13 @@ for(const [key,[name]] of Object.entries(choices)){
 for(const b of all('[data-method]'))b.onclick=()=>{method=b.dataset.method;renderSetup()};
 function renderSetup(){
  const [name,dir,docs]=choices[tool];
+ const upload=tool==='doubao';
+ $('#setupTitle').textContent=upload?t('Import a ZIP','导入技能包'):t('Install in your project','在项目内安装');
+ $('#install .method').hidden=upload;
+ $('#install .method').style.display=upload?'none':'';
+ $('#clientZip').hidden=!upload;
+ $('#clientZip').textContent=t('Download Doubao Work ZIP ↓','下载豆包工作专用 ZIP ↓');
+ $('#clientZip').style.display=upload?'inline-block':'none';
  if(tool!=='codex'&&method==='agent')method='cli';
  for(const b of picker.children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));
  for(const b of all('[data-method]')){
@@ -115,7 +123,7 @@ function renderSetup(){
  $('#toolTitle').textContent=name;
  $('#scope').textContent=dest;
  $('#officialTool').href=docs;
- const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.5.0.tgz prism-ui '+tool;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.6.0.tgz prism-ui '+tool;
  const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
  const [help,content,label]={
   cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],
@@ -128,8 +136,18 @@ function renderSetup(){
  $('#copyLabel').textContent=label;
  $('#promptHelp').textContent=t('Open a new session in '+name+' and select prism-ui. Playground prompts also follow this selection.','在 '+name+' 新会话中选择 prism-ui。交互实验室复制的提示词也会随工具切换。');
  $('#example').textContent=prefix()+' '+t('Build a headphone product page with a scroll-driven exploded view. Keep mobile scrolling and offer chapter buttons for reduced motion.','做一个耳机产品页，滚动拆解零件，保留手机纵向滚动。减少动画时用章节按钮切换。');
+ if(upload){
+  $('#scope').textContent='SKILL.md  /  ZIP';
+  $('#installHelp').textContent=t('In Doubao Work, import this ZIP without extracting it.','打开豆包工作电脑版，直接上传专用压缩包。');
+  $('#instructions').textContent=t('Plugins & Skills → Add → Upload skill','插件 · 技能 → 添加 → 上传技能');
+  $('#copyLabel').textContent=t('Copy steps','复制步骤');
+  $('#promptHelp').textContent=t('Open a new work task. For ordinary chat, use the standalone prompt.','新建工作任务，选择 prism-ui。普通聊天请使用上方中文纯提示词。');
+  $('#statusTool').textContent=t('ZIP structure checked. Client import not verified.','已验证 ZIP 结构，未验证客户端导入。');
+  return
+ }
+ if(tool==='deepseek')$('#promptHelp').textContent=t('Open this project in Harness and start a fresh session.','用 Harness 打开当前项目并新建会话。普通聊天请使用中文纯提示词。');
  const listed=['gemini','copilot','codex','claude'].includes(tool);
- $('#statusTool').textContent=name+'　·　'+(tool==='codex'?t('Project detected and example built','项目识别与示例开发已验证'):listed?t('CLI discovery verified. Generation untested.','CLI 已识别，未测试生成。'):t('Install path tested. Client unverified.','已验证安装目录，客户端待实测。'))
+ $('#statusTool').textContent=name+'　·　'+(tool==='deepseek'?t('Project skill discovered in Harness desktop','Harness 桌面端已识别项目技能'):tool==='codex'?t('Project detected and example built','项目识别与示例开发已验证'):listed?t('CLI discovery verified. Generation untested.','CLI 已识别，未测试生成。'):t('Install path tested. Client unverified.','已验证安装目录，客户端待实测。'))
 }
 function localize(){
  renderSetup();

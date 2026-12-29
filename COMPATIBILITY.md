@@ -1,6 +1,12 @@
-# Prism UI 1.5 · Install and verify / 安装与验证
+# Prism UI 1.6 · Install and verify / 安装与验证
 
-[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.5.0.zip) · [Checksums](downloads/checksums-1.5.0.txt) · [License scope](NOTICE.md)
+[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.6.0.zip) · [Checksums](downloads/checksums-1.6.0.txt) · [License scope](NOTICE.md)
+
+## 中文入口 / Chinese clients
+
+[中文安装与测试](cn/README.md) · [交互式指南](https://yezhilei.github.io/prism-ui-skill/cn/) · [同题实测](https://yezhilei.github.io/prism-ui-skill/cn/#results)
+
+Doubao Work takes a [flat ZIP](downloads/prism-ui-doubao-1.6.0.zip), not a CLI target. The personal upload package contains a Chinese entry file and local resources. The official store has separate submission requirements. For regular chat, paste the [Chinese prompt](downloads/prism-ui-zh-1.6.0.txt). Prompt-only runs do not verify skill discovery.
 
 ## One command / 一行命令
 
@@ -9,7 +15,7 @@ From the project root with Node.js 22+ and npm, run the command below. Replace t
 在项目根目录运行，把最后一项改为表中对应的工具代号。命令使用官网托管的版本包，不写入项目依赖。Windows PowerShell 如果禁用 ps1 脚本，使用 `npx.cmd` 代替 `npx`。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.5.0.tgz prism-ui gemini
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.6.0.tgz prism-ui gemini
 ```
 
 | Official guide / 官方文档 | Tool key / 代号 | Project path / 项目目录 | Client check / 客户端实测 |
@@ -20,12 +26,13 @@ npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-sk
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | [`copilot`](https://yezhilei.github.io/prism-ui-skill/?tool=copilot#install) | `.github/skills/prism-ui/` | Copilot CLI · project skill |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | [`gemini`](https://yezhilei.github.io/prism-ui-skill/?tool=gemini#install) | `.gemini/skills/prism-ui/` | Gemini CLI · enabled |
 | [Windsurf](https://docs.windsurf.com/windsurf/cascade/skills) | [`windsurf`](https://yezhilei.github.io/prism-ui-skill/?tool=windsurf#install) | `.windsurf/skills/prism-ui/` | Path tested only / 仅验证目录 |
-| [TRAE](https://docs.trae.cn/ide_skills) | [`trae`](https://yezhilei.github.io/prism-ui-skill/?tool=trae#install) | `.trae/skills/prism-ui/` | Path tested only / 仅验证目录 |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) | [`deepseek`](https://yezhilei.github.io/prism-ui-skill/?tool=deepseek#install) | `.agents/skills/prism-ui/` | Harness desktop · /prism-ui found / 桌面端已识别项目技能 |
+| [TRAE CN](https://docs.trae.cn/ide_skills) | [`trae`](https://yezhilei.github.io/prism-ui-skill/?tool=trae#install) | `.trae/skills/prism-ui/` | Path tested only / 仅验证目录 |
 | [Antigravity](https://antigravity.google/docs/skills/) | [`antigravity`](https://yezhilei.github.io/prism-ui-skill/?tool=antigravity#install) | `.agents/skills/prism-ui/` | Path tested only / 仅验证目录 |
 
-Use one row per project unless you need separate editor folders. Codex and Antigravity share a path. Other clients may scan several directories and show duplicate entries. The Windsurf key targets the legacy path documented by Devin Desktop. The TRAE path is based on the Chinese IDE guide. Client and organization settings control discovery.
+Use one row per project unless you need separate editor folders. DeepSeek Harness, Codex and Antigravity share a path. Other clients may scan several directories and show duplicate entries. The Windsurf key targets the legacy path documented by Devin Desktop. The TRAE path is based on the Chinese IDE guide. Client and organization settings control discovery.
 
-一个项目通常选一行即可。Codex 与 Antigravity 共用目录，多个客户端也可能同时搜索几个目录。重复安装可能出现同名项。Windsurf 采用官方仍支持的兼容路径，TRAE 按国内 IDE 文档适配。客户端版本、信任状态和组织策略可能影响识别。
+一个项目通常选一行即可。DeepSeek Harness、Codex 与 Antigravity 共用目录，多个客户端也可能同时搜索几个目录。重复安装可能出现同名项。Windsurf 采用官方仍支持的兼容路径，TRAE 按国内 IDE 文档适配。客户端版本、信任状态和组织策略可能影响识别。
 
 ## Inspect, install or verify / 预览、安装和校验
 
@@ -54,6 +61,7 @@ The CI matrix runs the installer suite and a packaged npx install on Windows, Ub
 
 | Windows client | Observed evidence / 观察结果 |
 | --- | --- |
+| DeepSeek Harness | /prism-ui matched the project description. V4 Pro read references/zh-CN/clients.md and returned the three requested acceptance checks. |
 | Codex CLI 0.180.0-alpha.5.1 | `skills/list` returned an enabled repo entry. An existing user copy was listed separately. |
 | Claude Code 2.1.358 | Local SDK initialization reported `prism-ui` with project scope in its command list. |
 | GitHub Copilot CLI 1.0.129 | `copilot skill list --json` reported the project path under `.github/skills`. |
@@ -81,7 +89,7 @@ If it is missing, check for a nested `prism-ui/prism-ui` folder, duplicate copie
 
 With Edge and `playwright-core` installed, run `node scripts/check-demos.cjs` for the live site or append a local HTTP root URL with a trailing slash. It switches languages in 42 previews at widths of 390 and 1280 CSS pixels, scans the document and open shadow roots for untranslated Chinese in English mode, and exercises selected state changes. This is a smoke test. It cannot judge translation quality or replace device and screen reader testing.
 
-在 Edge 中检查 42 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.5 的双语示例单独测试。
+在 Edge 中检查 42 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.6 的双语示例单独测试。
 
 ## Code exports
 
@@ -98,6 +106,6 @@ Run `npm install` for development in the repository root. After changing demo as
 
 ## Studio checks
 
-See [React and Vue integration](COMPONENTS.md). Run npm run test:studio for a loopback-only test server, mobile and desktop search, customized exports, clipboard and downloads. Run npm run test:touch for the tactile gallery. The installer tests extract official 1.1 through 1.4 packages using tar and check backup, repeat upgrade and local edits. For rollback, move the installed copy out of the skill path and put the intact backup back at that path. Close running editors before moving folders.
+See [React and Vue integration](COMPONENTS.md). Run npm run test:studio for a loopback-only test server, mobile and desktop search, customized exports, clipboard and downloads. Run npm run test:touch for the tactile gallery. The installer tests extract official 1.1 through 1.5 packages using tar and check backup, repeat upgrade and local edits. For rollback, move the installed copy out of the skill path and put the intact backup back at that path. Close running editors before moving folders.
 
 官网“升级”会复制当前工具的项目级命令。页面无法直接改动电脑文件，需要在对应项目里执行一次。回退时先关闭编辑器，移出新版目录，再将备份目录改名为 prism-ui 放回原路径。全局安装需单独管理。

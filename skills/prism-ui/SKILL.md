@@ -1,11 +1,13 @@
 ---
 name: prism-ui
-description: Design, build or refine responsive websites, dashboards, product pages, portfolios and interactive web components. Use for frontend layout, gestures, microinteractions, spring physics, page transitions, scroll storytelling and 3D product views. Exclude backend-only work, copywriting and refactors with no visible changes.
+description: Design, build or refine responsive websites, dashboards, product pages, portfolios and interactive web components. Use for frontend layout, gestures, microinteractions, spring physics, page transitions, scroll storytelling and 3D product views. 适用于中文网页设计、移动端布局、交互动效与前端组件开发。Exclude backend-only work, copywriting and refactors with no visible changes.
 ---
 
 # Prism UI
 
 Read the existing design notes, styles and relevant components first. Identify the main task, target devices and constraints. Match the project's language, framework and accessibility conventions. Answer in the user's language. For Chinese guidance, see the [Chinese edition](SKILL.zh-CN.md). All 42 examples support English and Simplified Chinese. Keep [language.js](assets/language.js) beside the examples. Use the header switch or append `?lang=en` or `?lang=zh` to a demo URL. Check both languages after interaction, including errors, accessible names and narrow layouts.
+
+For Chinese clients, chat-only handoff or offline delivery, follow the [host guide](references/zh-CN/clients.md). Resolve references relative to this file.
 
 ## Build from the task
 

@@ -17,7 +17,7 @@ function setup(t) {
   const run = (...args) => spawnSync(process.execPath, [script, ...args], {cwd: root, encoding:'utf8'})
   return {root, run}
 }
-for (const [tool, dir] of Object.entries({claude:'.claude',cursor:'.cursor',codex:'.agents',copilot:'.github',gemini:'.gemini',windsurf:'.windsurf',trae:'.trae',antigravity:'.agents'})) {
+for (const [tool, dir] of Object.entries({claude:'.claude',cursor:'.cursor',codex:'.agents',copilot:'.github',gemini:'.gemini',windsurf:'.windsurf',deepseek:'.agents',trae:'.trae',antigravity:'.agents'})) {
   test(tool + ' · install, verify, repeat, protect edits', t => {
     const {root, run} = setup(t)
     const skill = join(root, dir, 'skills', 'prism-ui')
@@ -67,7 +67,7 @@ test('A shared project path is verified, never duplicated', t => {
   assert.equal(run('auto','--check').status,0)
   assert.equal(run('auto','--check','--dry-run').status,1)
 })
-for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0']){
+for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0']){
  test('升级并保留旧版备份 '+version,t=>{
   const {root,run}=setup(t),base=join(root,'.agents','skills'),skill=join(base,'prism-ui')
   mkdirSync(base,{recursive:true})

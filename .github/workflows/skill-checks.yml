@@ -34,7 +34,8 @@ jobs:
         shell: bash
         run: |
           mkdir demo
-          npx --offline --yes --package=./downloads/prism-ui-skill-1.5.0.tgz prism-ui gemini demo
+          version=$(node -p "require('./package.json').version")
+          npx --offline --yes --package="./downloads/prism-ui-skill-${version}.tgz" prism-ui gemini demo
           node scripts/install.mjs gemini demo --check
 
   browser:

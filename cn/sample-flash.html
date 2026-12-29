@@ -1,0 +1,10 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>
+body{margin:5vh auto;max-width:32em;background:linen;color:#243;font:1em sans-serif}
+.s{position:relative;height:180px;background:linear-gradient(#dfe,linen 44%,#eee 50%,#7a9 56%,#243)}.s>*{position:absolute}
+.s i{inset:28% 0 34%;background:#576;clip-path:polygon(0 65%,22% 20%,42% 62%,62% 10%,82% 60%,100% 30%,100% 100%,0 100%)}
+.s u{bottom:0;left:5%;width:55px;height:130px;background:#143;clip-path:polygon(50% 0,70% 40%,60% 40%,85% 100%,15% 100%,40% 40%,30% 40%)}
+.in{padding:1em}.v{font:700 26px serif}.row{display:flex;justify-content:space-between;align-items:end;border-top:1px solid #dcc;padding-top:1em}
+.g{display:flex;align-items:center;gap:8px}button{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#243;color:linen;font:24px Arial;transition:.2s}
+button:active{scale:.9}:disabled{opacity:.3}:focus-visible{outline:3px solid #b73}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<div class=s><i></i><u></u></div><div class=in><h1>雾湖木屋</h1><p><b class=v>¥1280</b>/晚</p><div class=row><div><div><small>入住晚数 1–5 晚</small></div><div class=g><button id=m aria-label="减少" disabled onclick=u(-1)>−</button><b id=n>1</b>晚<button id=p aria-label="增加" onclick=u(1)>+</button></div></div><div style=text-align:right><small>实时总价</small><br><b id=t class=v aria-live=polite>¥1280</b></div></div></div>
+<script>let v=1,u=d=>{v+=d;n.textContent=v;t.textContent='¥'+v*1280;m.disabled=v<2;p.disabled=v>4}</script>
