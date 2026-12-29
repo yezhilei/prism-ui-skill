@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-import { mkdirSync, lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash, randomUUID } from 'node:crypto'
+import { renameSync, mkdtempSync, mkdirSync, lstatSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import '../site/tools.js'
 const targets = new Map(Object.entries(globalThis.prismTools).map(([id, [,dir]]) => [id, dir]))
-const usage = 'prism-ui [auto|' + [...targets.keys()].join('|') + '] [project-folder] [--check|--dry-run]'
+const usage = 'prism-ui [auto|' + [...targets.keys()].join('|') + '] [project-folder] [--check|--dry-run|--upgrade [--dry-run]]'
 const source = fileURLToPath(new URL('../skills/prism-ui/', import.meta.url))
 const stat = path => lstatSync(path, { throwIfNoEntry: false })
 
@@ -20,14 +21,16 @@ function snapshot(root, prefix = '', files = new Map()) {
   return files
 }
 function matches(dest, expected) {
-  const actual = snapshot(dest)
+  return same(snapshot(dest), expected)
+}
+function same(actual, expected) {
   return actual.size === expected.size && [...expected].every(([key, value]) => actual.get(key)?.equals(value))
 }
 function install(args) {
   if (args.length === 1 && args[0] === '--help') return usage
   const flags = args.filter(s => s.startsWith('-'))
   const [tool = 'auto', project = '.', ...rest] = args.filter(s => !s.startsWith('-'))
-  if (rest.length || !project || flags.length > 1 || flags.some(s => !['--check','--dry-run'].includes(s))) throw new Error(usage)
+  if (rest.length || !project || new Set(flags).size !== flags.length || (flags.includes('--check') && flags.length > 1) || flags.some(s => !['--check','--dry-run','--upgrade'].includes(s))) throw new Error(usage)
   const base = resolve(project)
   if (!stat(base)?.isDirectory()) throw new Error('Choose an existing project folder: ' + base)
   let target = targets.get(tool)
@@ -54,22 +57,66 @@ function install(args) {
     const info = stat(dest)
     if (info && !info.isDirectory()) throw new Error('File or link in destination path: ' + dest)
   }
+  const upgrade = flags.includes('--upgrade')
+  const dry = flags.includes('--dry-run')
   if (stat(dest)) {
-    if (!matches(dest, files)) throw new Error('Local files differ. Left untouched: ' + dest)
-    return 'Verified ' + dest
+    const actual = snapshot(dest)
+    if (same(actual, files)) return 'Verified 1.5.0 ' + dest
+    const version = official.get(fingerprint(actual))
+    if (!version) throw new Error('Local files differ. Unrecognized or modified install. Left untouched: ' + dest)
+    const plan = version + ' -> 1.5.0\n' + changes(actual, files)
+    if (dry) return 'Would upgrade ' + plan
+    if (!upgrade) throw new Error('Official ' + version + ' detected. Re-run with --upgrade. ' + dest)
+    // 先在技能目录之外写入并核验，再更名切换。旧版保留在独立目录，不覆盖已有备份。
+    const staging = mkdtempSync(join(base, '.prism-stage-'))
+    writeFiles(staging, files)
+    const backup = join(base, '.prism-backup-' + version + '-' + randomUUID())
+    if (!matches(dest, actual)) throw new Error('Files changed during upgrade. Stopped before replacement.')
+    renameSync(dest, backup)
+    try {
+      if (!matches(backup, actual)) throw new Error('Backup verification failed')
+      renameSync(staging, dest)
+      if (!matches(dest, files)) throw new Error('Upgrade verification failed')
+    } catch (error) {
+      if (stat(dest) && !stat(staging)) renameSync(dest, staging)
+      if (!stat(dest)) renameSync(backup, dest)
+      throw new Error(error.message + ' Check destination and backup: ' + backup)
+    }
+    return 'Upgraded ' + plan + '\nBackup: ' + backup
   }
-  if (flags.includes('--check')) throw new Error('Not installed: ' + dest)
-  if (flags.includes('--dry-run')) return 'Would install ' + dest
-  // 只在新建的目录中写入，保留现有项目的所有改动。
+  if (flags.includes('--check') || upgrade) throw new Error('Not installed: ' + dest)
+  if (dry) return 'Would install ' + dest
   mkdirSync(join(dest, '..'), { recursive: true })
   mkdirSync(dest)
+  writeFiles(dest, files)
+  return 'Installed and verified ' + dest
+}
+const official = new Map(Object.entries({
+  "eaa77d1aed16044a87f87b51bcbca8666531c9e31a7f28f0e20ddb280cd38a10": "1.0.0",
+  "7fa2b28a40c8a82304fd5201da6289c813678d2c827c4bb26a71c082e379af2e": "1.1.0",
+  "ba770333ff36d6cd7fb9927d1cf71b8595e768517b40911b4c72fabd7d519ab3": "1.2.0",
+  "bfa25f4032180f8798830d74e31fcb3101df7f5e4b548a4f882d26f50e424c39": "1.3.0",
+  "c080ead29dc29c5eeb1164103cc6beb51b3784adc1dff548981f7f115f3e4566": "1.4.0"
+}))
+function fingerprint(files) {
+  const hash = createHash('sha256')
+  for (const key of [...files.keys()].sort()) {
+    hash.update(key + '\0' + createHash('sha256').update(files.get(key)).digest('hex') + '\n')
+  }
+  return hash.digest('hex')
+}
+function changes(old, next) {
+  return [...new Set([...old.keys(), ...next.keys()])].sort().map(key =>
+    !old.has(key) ? '+ ' + key : !next.has(key) ? '- ' + key :
+    old.get(key).equals(next.get(key)) ? '' : '~ ' + key).filter(Boolean).join('\n')
+}
+function writeFiles(dest, files) {
   for (const [name, bytes] of files) {
     const out = join(dest, name)
     mkdirSync(join(out, '..'), { recursive: true })
     writeFileSync(out, bytes, { flag: 'wx' })
   }
   if (!matches(dest, files)) throw new Error('Installation incomplete: ' + dest)
-  return 'Installed and verified ' + dest
 }
 try {
   console.log(install(process.argv.slice(2)))

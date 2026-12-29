@@ -1,13 +1,38 @@
 // 官网站点和下载包共用同一份源代码。剪贴板 API 必须在用户点击时调用。
 (() => {
  'use strict';
- const data=window.PrismRecipes;
- if(!data)return;
+
  const isSite=!!document.getElementById('prism-code');
  if(!isSite&&self!==top)return;
  const standalone=!isSite;
  const host=document.getElementById('prism-code')||document.createElement('div');
  if(standalone){host.id='prism-code';document.body.append(host)}
+ if(window.PrismRecipes)boot(window.PrismRecipes);
+ else if(isSite){
+  let loading=false;
+  function load(){
+   if(loading)return;
+   loading=true;
+   host.textContent=document.documentElement.lang.startsWith('zh')?'正在加载调参和代码…':'Loading controls and code…';
+   const script=document.createElement('script');
+   script.src='skills/prism-ui/assets/recipes.js?v=1.5.0';
+   script.onload=()=>{host.replaceChildren();boot(window.PrismRecipes)};
+   script.onerror=()=>{
+    loading=false;script.remove();
+    const retry=document.createElement('button');
+    retry.textContent=document.documentElement.lang.startsWith('zh')?'重新加载代码':'Retry code download';
+    retry.onclick=load;host.replaceChildren(retry)
+   };
+   document.head.append(script)
+  }
+  if(location.hash.startsWith('#demo-')||location.hash==='#play')load();
+  const observer=new IntersectionObserver(entries=>{
+   if(entries[0].isIntersecting){observer.disconnect();load()}
+  },{rootMargin:'460px'});
+  observer.observe(document.querySelector('#play'));
+  host.addEventListener('prism-ready',load,{once:true})
+ }
+ function boot(data){
  const root=host.attachShadow({mode:'open'});
  const $=s=>root.querySelector(s);
  const kinds=['react','vue','js'];
@@ -22,20 +47,116 @@
  const [lo,hi]=standalone?limits[page]||[1,42]:[1,42];
  const requested=Number(new URL(location.href).searchParams.get('demo'));
  let number=Number.isInteger(requested)&&requested>=lo&&requested<=hi?requested:lo;
+// 同一函数用于官网即时预览和独立导出，所有数值都有边界，颜色只接受六位十六进制。
+function prismBridge(root,n,defaults){
+ const doc=root.ownerDocument||root;
+ const win=doc.defaultView;
+ 
+ const surface=root.querySelector('.prism-surface')||doc.body;
+ const control=root.querySelector(n===21?'#spring':n===24?'#pull':'#mag');
+ const signal=new win.AbortController();
+ const sheets=[];
+ const animations=new Set();
+ let settings={}, props={}, pending=false;
+ function sheet(container){
+  const el=doc.createElement('style');
+  (container.head||container).append(el);
+  sheets.push(el)
+ }
+ sheet(root);
+ for(const node of root.querySelectorAll('*'))if(node.shadowRoot)sheet(node.shadowRoot);
+ const clamp=(v,lo,hi,f)=>typeof v==='number'&&Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):f;
+ const colors=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v:null;
+ function update(next={}){
+  props=next;
+  const v={...defaults,...next.theme};
+  const color=colors(v.accent)||colors(defaults.accent);
+  const radius=clamp(v.radius,0,52,null);
+  settings={strength:clamp(v.strength,0,180,100),damping:clamp(v.damping,6,42,null),stiffness:clamp(v.stiffness,80,480,null),duration:clamp(v.duration,0,650,180)};
+  if(control)control.prismMotion=settings;
+  const hue=clamp(v.hue,-180,180,0);
+  const sat=clamp(v.saturation,0,160,100);
+  surface.style.filter=hue||sat!==100?'hue-rotate('+hue+'deg) saturate('+sat+'%)':'';
+  const compact=props.compact&&(n===21||n===25);
+  const css=(compact?'.prism-surface,article,.demo{background:transparent!important;min-height:0!important;padding:0!important;display:block!important;overflow:visible!important}.between,article p,#mag:before{display:none!important}#mag{min-height:56px}#mag span{width:48px;height:48px;font-size:24px}#spring{width:120px}':'')+(color?'button:focus-visible, a:focus-visible, input:focus-visible{outline:3px solid '+color+'!important}button[aria-pressed=true],.primary,#mag span,#spring span{background:'+color+'!important;color:'+(parseInt(color.slice(1,3),16)*.299+parseInt(color.slice(3,5),16)*.587+parseInt(color.slice(5),16)*.114>152?'#10131b':'white')+'!important}input{accent-color:'+color+'!important}button:not(#mag),canvas{box-shadow:inset 0 0 0 2px '+color+'!important}':'')+
+   (radius===null?'':'button,#mag span,article,canvas,.card,.panel,input:not([type=range]){border-radius:'+radius+'px!important}');
+  for(const s of sheets)s.textContent=css;
+  if(root.host){
+   surface.inert=!!(props.disabled||props.busy||pending);
+   surface.setAttribute('aria-busy',String(!!props.busy||pending));
+   if(control){
+    control.disabled=surface.inert;
+    if(!control.prismLabel)control.prismLabel=control.getAttribute('aria-label');
+    control.setAttribute('aria-label',props.label||control.prismLabel);
+    control.prismControl=typeof props.checked==='boolean'||!!props.commit;
+    if(typeof props.checked==='boolean')control.prismSet?.(props.checked)
+   }
+  }
+ }
+ function action(event){
+  const el=event.composedPath().find(node=>node.matches?.('button,input,select,a,[role=button],[role=switch],[role=slider]'));
+  if(!el||props.disabled||props.busy)return;
+  if(event.type==='click'&&settings.duration&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches&&el.animate){
+   const flash=el.animate([{opacity:.62},{opacity:1}],{duration:settings.duration,easing:'ease-out'});
+   animations.add(flash);
+   flash.oncancel=flash.onfinish=()=>animations.delete(flash)
+  }
+  props.onAction?.({demo:n,type:event.type,control:el.id||el.getAttribute('aria-label')||el.textContent.trim(),value:el.value,pressed:el.getAttribute('aria-pressed')})
+ }
+ for(const type of ['click','input','change'])surface.addEventListener(type,action,{signal:signal.signal});
+ if(control)control.prismRequest=async value=>{
+  if(props.disabled||props.busy||pending)return;
+  if(props.commit){
+   pending=true;update(props);
+   try{await props.commit(value,signal.signal)}
+   catch(error){
+    if(!signal.signal.aborted){
+     if(props.onError)props.onError(error);
+     else console.error(error)
+    }
+    return
+   }finally{
+    pending=false;
+    if(!signal.signal.aborted)update(props)
+   }
+   if(signal.signal.aborted)return;
+   if(typeof props.checked!=='boolean')control.prismSet?.(value)
+  }
+  props.onCheckedChange?.(value)
+ };
+ update();
+ return {update,destroy(){
+  signal.abort();
+  for(const a of animations)a.cancel();
+  for(const s of sheets)s.remove();
+  if(control){delete control.prismRequest;delete control.prismMotion}
+ }}
+}
+
  function pack(n,type,cn){
   const title=data.names[n-1][cn?1:0], symbol='Prism'+n;
   const content=data.items[n-1][cn?1:0].map(i=>data.lines[i]).join('\n');
   const license='/*\n'+data.license+'\n*/';
   const notice='// Prism UI · '+pad(n)+' · '+title+'\n';
-  const core=notice+content+'\n'+license+'\n';
-  if(type==='react')return {file:symbol+'.jsx',code:`'use client';
+  const core=notice+'const defaults = '+JSON.stringify(tuned(n))+';\n'+prismBridge.toString()+'\n'+content+'\n'+license+'\n';
+if(type==='react')return {file:symbol+'.jsx',code:`'use client';
 
 import * as React from 'react';
 
-export default function ${symbol}() {
+export default function ${symbol}({theme, disabled, busy, label, compact, commit, onError, checked, onCheckedChange, onAction, className, style}) {
   const host = React.useRef(null);
-  React.useEffect(() => mount${symbol}(host.current), []);
-  return <div ref={host} lang="${cn?'zh-CN':'en'}" />;
+  const api = React.useRef(null);
+  React.useEffect(() => {
+    const el = host.current;
+    const dispose = mount${symbol}(el);
+    const bridge = prismBridge(el.shadowRoot, ${n}, defaults);
+    api.current = bridge;
+    return () => { api.current = null; bridge.destroy(); dispose(); };
+  }, []);
+  React.useEffect(() => {
+    api.current.update({theme, disabled, busy, label, compact, commit, onError, checked, onCheckedChange, onAction});
+  });
+  return <div className={className} style={style} ref={host} lang="${cn?'zh-CN':'en'}" />;
 }
 
 ${core}`};
@@ -44,15 +165,30 @@ ${core}`};
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeUnmount, watchEffect } from 'vue';
 
+const props = defineProps({
+  theme: Object, compact: Boolean, commit: Function, disabled: Boolean, busy: Boolean, label: String,
+  checked: { type: Boolean, default: undefined }
+});
+const emit = defineEmits(['action','update:checked','error']);
 const host = ref(null);
-let dispose;
-onMounted(() => { dispose = mount${symbol}(host.value); });
-onBeforeUnmount(() => dispose?.());
+let dispose, bridge, stop;
+onMounted(() => {
+  dispose = mount${symbol}(host.value);
+  bridge = prismBridge(host.value.shadowRoot, ${n}, defaults);
+  stop = watchEffect(() => bridge.update({
+    ...props,
+    onCheckedChange: value => emit('update:checked', value),
+    onAction: event => emit('action', event),
+    onError: error => emit('error', error)
+  }));
+});
+onBeforeUnmount(() => { stop?.(); bridge?.destroy(); dispose?.(); });
 
 ${core}</script>
 `};
+
   return {file:symbol+'.html',code:`<!doctype html>
 <html lang="${cn?'zh-CN':'en'}">
 <head>
@@ -64,12 +200,14 @@ ${core}</script>
 <body>
   <div id="prism-${n}"></div>
   <script type="module">
-const dispose = mount${symbol}(document.getElementById('prism-${n}'));
+${core}
+const host = document.getElementById('prism-${n}');
+const dispose = mount${symbol}(host);
+const api = prismBridge(host.shadowRoot, ${n}, defaults);
 window.addEventListener('pagehide', event => {
-  if (!event.persisted) dispose();
+  if (!event.persisted) { api.destroy(); dispose(); }
 });
-
-${core}  </script>
+  </script>
 </body>
 </html>
 `}
@@ -125,7 +263,91 @@ ${core}  </script>
  if(page==='immersive')$('#open-code').style.bottom='max(193px,24vh)';
  picker.hidden=!standalone||lo===hi;
  let blobURL,timer,revision=0;
+// 调参不会重建当前示例。分别保存每个示例的会话值。
+ const edits=new Map();
+ let bridge,activeFrame;
+ const initial=n=>({accent:null,radius:null,hue:0,saturation:100,duration:180,...([21,24,25].includes(n)?{damping:n===21?22:n===24?14:20,stiffness:n===21?290:n===24?240:230}:{}),...(n===25?{strength:100}:{})});
+ const tuned=n=>({...initial(n),...edits.get(n)});
+ const fields=[
+  ['strength','Magnet force','磁吸强度',0,180,5,'%'],
+  ['stiffness','Spring','弹簧刚度',80,480,10,''],
+  ['damping','Damping','阻尼',6,42,1,''],
+  ['hue','Hue shift','色相偏移',-180,180,1,'°'],
+  ['saturation','Saturation','饱和度',0,160,5,'%'],
+  ['radius','Corners','控件圆角',0,52,1,'px'],
+  ['duration','Tap feedback','点按反馈',0,650,10,'ms']
+ ];
+ function bind(frame){
+  if(!frame?.contentDocument?.body||frame!==document.querySelector('#screen iframe'))return;
+  if(activeFrame!==frame){
+   bridge?.destroy();
+   activeFrame=frame;bridge=prismBridge(frame.contentDocument,number,{})
+  }
+  bridge.update({theme:tuned(number)})
+ }
+ function paint(){
+  const values=tuned(number);
+  const custom=edits.has(number);
+  $('#reset').disabled=!custom;
+  $('#custom').textContent=custom?t('Edited','已自定义'):t('Original','原版');
+  for(const el of root.querySelectorAll('[data-knob]')){
+   const key=el.dataset.knob;
+   const value=values[key];
+   el.closest('label').hidden=value===undefined;
+   el.value=value??(key==='accent'?'#8cf7d6':0);
+   const label=value==null?t('Auto','自动'):String(value)+(el.dataset.unit||'');
+   el.closest('label').querySelector('output').textContent=label;
+   if(el.type==='range')el.setAttribute('aria-valuetext',label)
+  }
+  root.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===values.accent));
+  if(bridge&&activeFrame===document.querySelector('#screen iframe'))bridge.update({theme:values});
+  host.dataset.custom=custom?JSON.stringify(edits.get(number)):''
+ }
+ function adjust(key,value){
+  edits.set(number,{...edits.get(number),[key]:value});
+  revision++;
+  $('#floating').textContent='';
+  paint()
+ }
+ if(isSite){
+  const style=document.createElement('style');
+  style.textContent=[
+   '.tune{border:1px solid var(--line);border-radius:16px;margin:4px 0 14px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 5%,transparent),transparent);padding:0 16px}',
+   '.top,.swatches,.knobs label{display:flex;align-items:center;gap:10px}.top{min-height:54px}.top svg{color:var(--accent)}.top small{color:var(--dim)}',
+   '#reset{margin-left:auto;font-size:13px;padding:0 6px;border:0;min-height:40px}#reset:disabled{opacity:.45;cursor:default}',
+   '.knobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:10px 0 16px}.knobs label{flex-wrap:wrap;gap:1px 6px;font-size:13px}',
+   'output{margin-left:auto;color:var(--accent);font:12px ui-monospace,monospace}.knobs input{width:100%;height:30px;margin:0;accent-color:var(--accent);cursor:pointer}',
+   '.swatches{flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);padding:10px 0}.swatches label{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:13px}.swatches input{width:38px;height:32px;cursor:pointer;border:0;background:transparent}',
+   '.swatches button{border:0;padding:0;width:36px;height:38px;min-height:38px}.swatches button::after{content:"";border-radius:50%;width:20px;height:20px;background:var(--tone);box-shadow:0 0 0 1px var(--line)}.swatches button[aria-pressed=true]::after{outline:2px solid var(--ink);outline-offset:3px}',
+   '@container(max-width:430px){.tune{padding:0 10px}.swatches label{width:100%}.knobs{gap:8px 14px}.top{gap:6px}.knobs label{font-size:12px}.top small{font-size:10px}.swatches button{width:40px}}'
+  ].join('');
+  root.append(style);
+  const panel=document.createElement('section');
+  panel.className='tune';
+  panel.innerHTML='<div class="top"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 5h4m4 0h8M1 13h8m4 0h4"/><circle cx="7" cy="5" r="2"/><circle cx="11" cy="13" r="2"/></svg><strong id="tuneTitle"></strong><small id="custom"></small><button type="button" id="reset"></button></div><div class="swatches"><label><span id="accentLabel"></span><input type="color" data-knob="accent"><output></output></label>'+['#8cf7d6','#84c4ff','#c5a6ff','#ff91a5','#ffbc73'].map(c=>'<button type="button" style="--tone:'+c+'" data-color="'+c+'"></button>').join('')+'</div><div class="knobs">'+fields.map(([key,en,cn,min,max,step,u])=>'<label><span></span><output></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" data-knob="'+key+'" data-unit="'+u+'"></label>').join('')+'</div>';
+  $('#inline').prepend(panel);
+  for(const el of root.querySelectorAll('[data-knob]'))el.oninput=()=>adjust(el.dataset.knob,el.type==='color'?el.value:+el.value);
+  for(const b of root.querySelectorAll('[data-color]'))b.onclick=()=>adjust('accent',b.dataset.color);
+  $('#reset').onclick=()=>{edits.delete(number);revision++;paint()};
+  host.addEventListener('prism-ready',e=>bind(e.detail));
+  const frame=document.querySelector('#screen iframe');
+  if(frame?.dataset.ready)queueMicrotask(()=>bind(frame))
+ }
+ function tuneLabels(){
+  if(!isSite)return;
+  $('#tuneTitle').textContent=t('Live controls','实时调参');
+  $('#reset').textContent=t('↺ Reset','↺ 重置');
+  $('#accentLabel').textContent=t('Accent','主题色');
+  for(const [key,en,cn] of fields){
+   const el=$('[data-knob="'+key+'"]');
+   el.ariaLabel=t(en,cn);el.closest('label').querySelector('span').textContent=t(en,cn)
+  }
+  for(const b of root.querySelectorAll('[data-color]'))b.ariaLabel=t('Use ','使用 ')+b.dataset.color;
+  paint()
+ }
+
  function render(){
+  tuneLabels();
   revision++;$('#status').textContent='';$('#floating').textContent='';
   $('#open-code').textContent=t('‹/› Code','‹/› 代码');
   $('#heading').textContent=picker.hidden?pad(number)+' · '+data.names[number-1][zh()?1:0]:t('Code','代码');
@@ -153,6 +375,10 @@ ${core}  </script>
   blobURL=URL.createObjectURL(new Blob([code],{type:'text/plain;charset=utf-8'}));
   $('#download').href=blobURL;$('#download').download=file;
   $('#tip').textContent=kind==='js'?t('Save as '+file+' and open in your browser. Works offline.','保存为 '+file+'，用浏览器打开即可离线运行。'):t('Save as '+file+' in your '+(kind==='react'?'React':'Vue 3')+' project, import Prism'+number+' and render <Prism'+number+' />.', '在 '+(kind==='react'?'React':'Vue 3')+' 项目中保存为 '+file+'，导入后使用 <Prism'+number+' />。')
+  if(kind!=='js'){
+   $('#tip').textContent+=t(' Use theme, disabled, busy and '+(kind==='react'?'onAction':'@action')+'.',' 支持 theme、disabled、busy 和 '+(kind==='react'?'onAction':'@action')+'。');
+   if(number===21||number===25)$('#tip').textContent+=t(' Use compact for the control alone. Bind '+(kind==='react'?'checked + onCheckedChange':'v-model:checked')+' and pass commit to save asynchronously.',' 传 compact 仅显示控件，用 '+(kind==='react'?'checked + onCheckedChange':'v-model:checked')+' 绑定状态，传 commit 异步保存。')
+  }
  }
  function choose(n){if(Number.isInteger(n)&&n>=lo&&n<=hi){number=n;render()}}
  function show(){
@@ -214,4 +440,5 @@ ${core}  </script>
  }
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  render()
+ }
 })();

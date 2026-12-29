@@ -67,3 +67,26 @@ test('A shared project path is verified, never duplicated', t => {
   assert.equal(run('auto','--check').status,0)
   assert.equal(run('auto','--check','--dry-run').status,1)
 })
+for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0']){
+ test('升级并保留旧版备份 '+version,t=>{
+  const {root,run}=setup(t),base=join(root,'.agents','skills'),skill=join(base,'prism-ui')
+  mkdirSync(base,{recursive:true})
+  const archive=join(dirname(script),'../downloads/prism-ui-skill-'+version+'.tgz')
+  const unpack=spawnSync('tar',['-xzf',archive,'-C',base,'--strip-components=2','package/skills/prism-ui'],{encoding:'utf8'})
+  assert.equal(unpack.status,0,unpack.stderr)
+  const md=join(skill,'SKILL.md'),original=readFileSync(md)
+  assert.match(run('codex','--upgrade','--dry-run').stdout,new RegExp(version))
+  assert.deepEqual(readFileSync(md),original)
+  writeFileSync(md,'user changes')
+  assert.equal(run('codex','--upgrade').status,1)
+  assert.equal(readFileSync(md,'utf8'),'user changes')
+  writeFileSync(md,original)
+  const upgraded=run('codex','--upgrade')
+  assert.equal(upgraded.status,0,upgraded.stderr)
+  const backup=upgraded.stdout.split('Backup: ').pop().trim()
+  assert.deepEqual(readFileSync(join(backup,'SKILL.md')),original)
+  assert.equal(run('codex','--check').status,0)
+  assert.match(run('codex','--upgrade').stdout,/Verified/)
+ })
+}
+

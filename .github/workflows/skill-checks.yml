@@ -6,7 +6,8 @@ on:
     paths:
       - 'skills/prism-ui/**'
       - 'scripts/**'
-      - 'site/tools.js'
+      - 'site/**'
+      - 'index.html'
       - 'downloads/*'
       - 'package.json'
       - '.github/workflows/skill-checks.yml'
@@ -33,5 +34,24 @@ jobs:
         shell: bash
         run: |
           mkdir demo
-          npx --offline --yes --package=./downloads/prism-ui-skill-1.4.0.tgz prism-ui gemini demo
+          npx --offline --yes --package=./downloads/prism-ui-skill-1.5.0.tgz prism-ui gemini demo
           node scripts/install.mjs gemini demo --check
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PRISM_BROWSER: chrome
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund
+      - run: npm run check:examples
+      - run: npm run test:examples
+      - run: npm run test:studio
+      - run: npm run test:touch

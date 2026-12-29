@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prism UI — Interactive design skill for Codex</title>
-<meta name="description" content="Explore 42 live interactions, from magnetic buttons to 3D product stories. Copy a prompt and install Prism UI in Codex, Claude Code, Cursor and five other tools.">
+<title>Prism UI — 42 interactive components for React, Vue and vanilla JS</title>
+<meta name="description" content="Explore 42 live interactions, from magnetic buttons to 3D product stories. Tune and copy React, Vue or JavaScript code. Install Prism UI in Codex, Claude Code, Cursor and five other tools.">
 <meta property="og:title" content="Prism UI — Motion for the web"><meta property="og:type" content="website">
 <meta property="og:image" content="https://yezhilei.github.io/prism-ui-skill/launch/cover-en.jpg">
-<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="site/prism.svg"><link rel="stylesheet" href="site/site.css">
-<script defer src="site/tools.js"></script><script defer src="site/site.js"></script><script defer src="site/knot.js"></script><script defer src="cases/gallery.js"></script><link rel="stylesheet" href="cases/gallery.css">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="site/prism.svg"><link rel="stylesheet" href="site/site.css?v=1.5.0">
+<script defer src="site/tools.js"></script><script defer src="site/discover.js"></script><script defer src="site/site.js?v=1.5.0"></script><script defer src="site/knot.js"></script><script defer src="cases/gallery.js"></script><link rel="stylesheet" href="cases/gallery.css">
 <link rel="stylesheet" href="launch/reel.css"><script defer src="launch/reel.js"></script>
 <link rel="canonical" href="https://yezhilei.github.io/prism-ui-skill/">
 <meta property="og:url" content="https://yezhilei.github.io/prism-ui-skill/">
-<meta property="og:description" content="Watch the 32-second tour, play with 42 demos and compare four Prism UI redesigns.">
-<meta property="og:image:alt" content="Prism UI · 42 interactive web demos for Codex">
-<meta name="twitter:title" content="Prism UI · Interactive web design for Codex">
+<meta property="og:description" content="Customize 42 live demos and export React, Vue 3 or vanilla JS. Includes six design systems and setup for eight AI tools.">
+<meta property="og:image:alt" content="Prism UI · 42 interactive web demos">
+<meta name="twitter:title" content="Prism UI · Tune and copy 42 React, Vue and JS demos">
 <meta name="twitter:image" content="https://yezhilei.github.io/prism-ui-skill/launch/cover-en.jpg">
 <link rel="stylesheet" href="models/lab.css"><script defer src="models/lab.js"></script>
-<script defer src="skills/prism-ui/assets/recipes.js"></script><script defer src="skills/prism-ui/assets/code.js"></script>
+<script defer src="skills/prism-ui/assets/code.js?v=1.5.0"></script>
 </head><body id="top">
 <header><div class="wrap bar">
 <a class="logo" href="#top"><img src="site/prism.svg" width="33" height="31" alt="">Prism UI</a>
@@ -26,9 +26,9 @@
 <main>
 <div class="wrap">
 <section class="hero">
-<div class="intro"><div class="tag"><i></i> AGENT SKILL　 /　 V1.4</div>
+<div class="intro"><div class="tag"><i></i> AGENT SKILL　 /　 V1.5</div>
 <h1>Prism <em>UI</em></h1>
-<p data-cn="试玩 42 组双语交互，直接复制 React、Vue 或原生 JS 代码。内含 6 套设计规范，支持 8 种工具安装。">Try 42 bilingual interactions and copy the code for React, Vue or vanilla JS. Explore six design systems and setup guides for eight tools.</p>
+<p data-cn="试玩 42 组双语交互，在线调参，复制 React、Vue 或原生 JS 代码。内含 6 套设计规范，支持 8 种工具安装。">Tune 42 bilingual interactions and copy the code for React, Vue or vanilla JS. Explore six design systems and setup guides for eight tools.</p>
 <div class="ctas"><a class="btn primary" href="#play"><span data-cn="探索交互">Explore demos</span><i data-icon="down"></i></a><a class="btn" href="#install" data-icon="terminal"><span data-cn="安装技能">Install skill</span></a></div>
 <a href="#film" class="watch"><b data-icon="play"></b><span data-cn="看演示短片">Watch the film</span><time>00:32</time></a> <a class="model-shortcut" href="#models" data-cn="三款 AI 实测 ↓">3 AI builds ↓</a>
 </div>
@@ -64,7 +64,7 @@
 <a href="#demo-37" data-cn="37　划水波">37　Make waves</a>
 <a href="#demo-22" data-cn="22　甩小球">22　Throw a ball</a>
 </div>
-<div id="filters"></div>
+<div id="filters"></div><div id="matches" role="status"></div>
 <div class="lab">
 <aside id="list" aria-label="Demos"></aside>
 <div id="viewer">
@@ -149,6 +149,7 @@
 <h3 data-cn="在项目内安装">Install in your project</h3>
 <div class="method" role="group" aria-label="Install method / 安装方式">
 <button data-method="cli" aria-pressed="true" data-cn="一行命令">Terminal</button>
+<button data-method="upgrade" aria-pressed="false" data-cn="一键升级">Upgrade</button>
 <button data-method="zip" aria-pressed="false" data-cn="手动解压">Manual</button>
 <button data-method="agent" aria-pressed="false">Codex Chat</button>
 </div>
@@ -161,7 +162,7 @@
 <button class="btn" data-copy="example" data-icon="copy"><span data-cn="复制提示词">Copy prompt</span></button></article></div>
 <div class="setup-note"><span id="statusTool" role="status"></span><a id="officialTool" target="_blank" rel="noopener" data-cn="官方文档 ↗">Tool docs ↗</a></div>
 </div>
-<div class="other-tools"><a href="downloads/prism-ui-v1.4.0.zip" download data-cn="下载 Skill · v1.4.0 · ZIP ↓">Skill · v1.4.0 · ZIP ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/COMPATIBILITY.md" data-cn="兼容性与实测记录 ↗">Compatibility &amp; tests ↗</a></div>
+<div class="other-tools"><a href="downloads/prism-ui-v1.5.0.zip" download data-cn="下载 Skill · v1.5.0 · ZIP ↓">Skill · v1.5.0 · ZIP ↓</a><a href="https://github.com/yezhilei/prism-ui-skill/blob/main/COMPATIBILITY.md" data-cn="兼容性与实测记录 ↗">Compatibility &amp; tests ↗</a></div>
 <div id="license" class="license">
 <div><h3 data-cn="代码与文档采用 MIT 许可">MIT for code and docs</h3>
 <p data-cn="含 Skill 与示例代码。分发副本时请保留版权和许可声明。品牌、图片、宣传图文、视频、配乐和音效另行保留。">Includes the Skill and examples. Keep the copyright and permission notices with copies. Branding, images, promotional copy, films, music and sound effects are reserved.</p></div>

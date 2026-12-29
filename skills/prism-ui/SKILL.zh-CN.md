@@ -29,3 +29,7 @@
 ## 导出示例代码
 
 保留与示例同目录的 [code.js](assets/code.js) 和 [recipes.js](assets/recipes.js)，在「代码」面板中选择编号、语言和目标格式。React JSX 和 Vue 3 单文件组件通过生命周期挂载 Shadow DOM 中的原生交互。原生 JS 导出为完整 HTML。正式项目应接入现有状态、事件与样式，并保留 MIT 声明。读取技能时优先看单独的源文件，无需加载整个生成目录。
+
+## 接入真实项目
+
+官网支持场景搜索与实时调参。接到带参数的提示词时，将颜色、半径、点按反馈和适用的弹簧参数映射到现有设计变量。React 和 Vue 支持 theme、busy、disabled 和 onAction 或 @action。21 号开关和 25 号收藏可用 compact 单独显示，React 用 checked 与 onCheckedChange，Vue 用 v-model:checked。把异步保存接入 commit(next, signal)，失败时拒绝 Promise 并呈现可访问错误，卸载时取消未完成的请求。测试键盘、连续操作、失败与恢复。登录按钮可参考 17 号的失败重试，不要把示例进度作为认证结果。

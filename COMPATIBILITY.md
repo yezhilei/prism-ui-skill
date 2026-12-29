@@ -1,6 +1,6 @@
-# Prism UI 1.4 · Install and verify / 安装与验证
+# Prism UI 1.5 · Install and verify / 安装与验证
 
-[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.4.0.zip) · [Checksums](downloads/checksums-1.4.0.txt) · [License scope](NOTICE.md)
+[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.5.0.zip) · [Checksums](downloads/checksums-1.5.0.txt) · [License scope](NOTICE.md)
 
 ## One command / 一行命令
 
@@ -9,7 +9,7 @@ From the project root with Node.js 22+ and npm, run the command below. Replace t
 在项目根目录运行，把最后一项改为表中对应的工具代号。命令使用官网托管的版本包，不写入项目依赖。Windows PowerShell 如果禁用 ps1 脚本，使用 `npx.cmd` 代替 `npx`。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.4.0.tgz prism-ui gemini
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.5.0.tgz prism-ui gemini
 ```
 
 | Official guide / 官方文档 | Tool key / 代号 | Project path / 项目目录 | Client check / 客户端实测 |
@@ -32,9 +32,9 @@ Use one row per project unless you need separate editor folders. Codex and Antig
 - `auto` chooses a single existing tool directory. It ignores a bare `.github` and stops on zero or multiple candidates. It does not inspect installed applications.
 - `--dry-run` prints the planned destination without writing. `--check` compares all files without installing. Repeat installs verify identical files and reject local differences. The installer accepts an optional existing project folder after the tool name.
 - Without Node.js, extract the ZIP and put the entire `prism-ui` folder at the listed path. Confirm `SKILL.md` is directly inside it. Keep assets, both language guides and the license.
-- To upgrade, back up the existing folder outside all scanned skill directories. Compare your edits, then move the old copy out before installing. To uninstall, remove just the copy you added.
+- Run the same command with --upgrade for an unmodified official project install. Add --dry-run to inspect changes first. A backup is kept outside the skills directory in the project root. Check the backup before committing files. For edited installs, compare and merge manually. To uninstall, remove just the copy you added.
 
-`auto` 只识别当前项目里唯一明确的工具目录，不扫描电脑上的应用。只有 `.github` 时不会猜测为 Copilot。没有候选或出现多个候选时，请指定代号。末尾加 `--dry-run` 预览，`--check` 逐文件只读核验。更新时先将旧副本备份至技能搜索范围外，核对改动后再安装。卸载只需移除自己添加的文件夹。
+`auto` 只识别当前项目里唯一明确的工具目录，不扫描电脑上的应用。只有 `.github` 时不会猜测为 Copilot。没有候选或出现多个候选时，请指定代号。末尾加 `--dry-run` 预览，`--check` 逐文件只读核验。在原命令末尾加 --upgrade 可升级已识别的官方副本，--upgrade --dry-run 可预览变动。备份位于项目根目录 .prism-backup-*，提交时请排除。若有本地改动，安装器会停止，请保留原目录并手动合并。卸载只需移除自己添加的文件夹。
 
 From a full source checkout / 已有完整源码时，可离线运行以下命令：
 
@@ -81,7 +81,7 @@ If it is missing, check for a nested `prism-ui/prism-ui` folder, duplicate copie
 
 With Edge and `playwright-core` installed, run `node scripts/check-demos.cjs` for the live site or append a local HTTP root URL with a trailing slash. It switches languages in 42 previews at widths of 390 and 1280 CSS pixels, scans the document and open shadow roots for untranslated Chinese in English mode, and exercises selected state changes. This is a smoke test. It cannot judge translation quality or replace device and screen reader testing.
 
-在 Edge 中检查 42 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.4 的双语示例单独测试。
+在 Edge 中检查 42 组示例的双语切换与横向溢出，另测进度保留、用户标签、错误重试和转场详情。模型对比使用同一版 Prism UI 1.1，当前 1.5 的双语示例单独测试。
 
 ## Code exports
 
@@ -94,3 +94,10 @@ Run `npm install` for development in the repository root. After changing demo as
 - `npm run test:touch` simulates quick swipes and single taps between tactile examples in a mobile viewport. Physical device testing remains useful.
 
 在仓库根目录运行 `npm install` 安装开发依赖。修改示例后执行 `npm run build:examples` 和 `npm run check:examples`。运行 `npm run test:examples` 验证中英文三种格式，`npm run test:touch` 验证连续滑动后一次点按即可换页。测试采用浏览器模拟触摸，未覆盖所有真机。第 26–28 组将转场限制在组件内部，避免改写宿主路由。第 29–36 组共用镜头场景，按示例定位到对应章节和控件。
+
+
+## Studio checks
+
+See [React and Vue integration](COMPONENTS.md). Run npm run test:studio for a loopback-only test server, mobile and desktop search, customized exports, clipboard and downloads. Run npm run test:touch for the tactile gallery. The installer tests extract official 1.1 through 1.4 packages using tar and check backup, repeat upgrade and local edits. For rollback, move the installed copy out of the skill path and put the intact backup back at that path. Close running editors before moving folders.
+
+官网“升级”会复制当前工具的项目级命令。页面无法直接改动电脑文件，需要在对应项目里执行一次。回退时先关闭编辑器，移出新版目录，再将备份目录改名为 prism-ui 放回原路径。全局安装需单独管理。

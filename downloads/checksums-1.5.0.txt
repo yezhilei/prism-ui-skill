@@ -1,0 +1,2 @@
+c290e6da479da724863a5187d01f9a661a526238754efd75fe0e02fd6be0d839  prism-ui-skill-1.5.0.tgz
+6ec42e001ef86f2509a9c5bf5ed1e7ca89f0e95c1ccae1fb3a1e71a24828df5a  prism-ui-v1.5.0.zip

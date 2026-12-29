@@ -1,8 +1,10 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-[English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#安装到-codex)
+[English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#选择你的开发工具)
 
-**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 42 个中英双语交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。点开示例就能玩，复制提示词后可以让编程助手在你的项目里实现。
+**滚动拆开一枚镜头，再往回滚，把它装回去。** Prism UI 把 42 个中英双语交互示例和 6 套设计规范整理成一个可跨工具使用的 Skill。按场景搜索，实时调节主题色、圆角和反馈，复制 React、Vue 3 或原生 JS 代码，或把定制参数连同提示词交给 AI。
+
+[调节磁吸按钮](https://yezhilei.github.io/prism-ui-skill/#demo-25) · [组件接入与保存失败处理](COMPONENTS.md) · [一键升级](https://yezhilei.github.io/prism-ui-skill/#install)
 
 [试玩镜头拆解](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [甩动小球](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [对比旅宿页](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [看 32 秒短片](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-zh)
 
@@ -19,12 +21,14 @@
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.4.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.5.0.tgz prism-ui codex
 ```
+
+已有项目版时，在上面命令末尾加 `--upgrade`。官方旧版会自动备份至项目根目录，已修改的文件保留原样。追加 `--dry-run` 可预览差异。
 
 ### 手动安装（任选其一）
 
-[下载 v1.4.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.4.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.5.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.5.0.zip) · [八种工具的安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 

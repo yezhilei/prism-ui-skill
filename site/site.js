@@ -115,10 +115,11 @@ function renderSetup(){
  $('#toolTitle').textContent=name;
  $('#scope').textContent=dest;
  $('#officialTool').href=docs;
- const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.4.0.tgz prism-ui '+tool;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.5.0.tgz prism-ui '+tool;
  const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
  const [help,content,label]={
   cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],
+  upgrade:[t('Run in the project root for an unmodified official install. A backup stays in the project root. Append --dry-run to preview changes.','在已有官方版的项目根目录执行。旧版自动备份至项目根目录，手动改过的版本保留原样。可追加 --dry-run 预览差异。'),command+' --upgrade',t('Copy upgrade command','复制升级命令')],
   zip:[t('Download the ZIP below. Place the extracted prism-ui folder at this path in your project. Keep SKILL.md directly inside.','下载下方 ZIP。把解压出的 prism-ui 文件夹放在项目内以下位置，确保里面直接就是 SKILL.md。'),dest,t('Copy path','复制路径')],
   agent:[t('Send this to Codex for an account-wide installation. Skip this if you already installed a project copy.','发送给 Codex，在用户目录安装。已有项目副本时无需重复安装。'),ask,t('Copy instructions','复制安装指令')]
  }[method];
@@ -138,7 +139,7 @@ function localize(){
  $('#theme').dataset.icon=light?'moon':'sun';
  all('[data-icon],[data-label]').forEach(paintIcon);
  $('#lang').textContent=t('中','EN');$('#lang').ariaLabel=t('切换为中文','Switch to English');
- search.placeholder=search.ariaLabel=t('Search demos','搜索交互');list.ariaLabel=t('Demos','交互列表');
+ search.placeholder=search.ariaLabel=t('Try login or 3D','搜索场景，如登录按钮');list.ariaLabel=t('Demos','交互列表');
  $('#families').innerHTML=groups.map(([en,zh,a,b,c],i)=>`<a class="family" href="#demo-${a}" style="--tone:${c}"><small>${pad(a)} — ${b}</small>${art(i)}<strong>${t(en,zh)}</strong>${icon('arrow')}</a>`).join('');
  $('#filters').innerHTML=[t('All','全部'),...groups.map(g=>t(...g))].map((s,i)=>`<button data-group="${i-1}">${s}</button>`).join('');
 }
@@ -156,7 +157,7 @@ $('#share-friend').onclick=()=>copy(t(
  '给你看个能玩的网页，手指划过字面就会泛起水波 👉 https://yezhilei.github.io/prism-ui-skill/#demo-37\n喜欢的话，帮忙在 GitHub 点个 Star ⭐ 吧！'+repo
 ));
 $('#link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'#demo-'+current);
-$('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];copy(t(`${prefix()} Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`${prefix()} 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`))};
+$('#copy').onclick=()=>{const [en,zh,a,b]=demos[current-1];const custom=$('#prism-code').dataset.custom;copy(t(`${prefix()} Add the ${en} interaction (example ${pad(current)}) to my project. Behavior: ${a} Keep existing styles and support touch, keyboard and reduced motion.`,`${prefix()} 请在当前项目中加入「${zh}」（示例 ${pad(current)}）。操作方式为「${b}」保留原有视觉风格，支持触屏、键盘与减少动态效果，并用浏览器验证。`)+(custom?' '+t('Settings ','调参值 ')+custom:''))};
 function syncDemo(){
  const lang=t('en','zh'),frame=$('#screen iframe');
  if(!frame)return;
@@ -187,13 +188,18 @@ function select(n){
 }
 function filter(){
  all('#filters button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.group===group));
- filtered=[];const q=search.value.trim().toLowerCase();
- list.innerHTML=demos.map(([en,zh],i)=>{
-   const n=i+1;if(group>=0&&(n<groups[group][2]||n>groups[group][3])||!(pad(n)+' '+en+' '+zh).toLowerCase().includes(q))return '';
-   filtered.push(n);return `<button data-id="${n}"><b>${pad(n)}</b>${t(en,zh)}</button>`
- }).join('')||`<button id="clear">${t('No matches · Clear','无匹配 · 清空')}</button>`;
+ const q=search.value.trim();
+ const ranked=window.prismRank(q,demos,groups);
+ const inGroup=ranked.filter(x=>group<0||x.g===group);
+ const fallback=q&&!inGroup.length&&ranked.length;
+ filtered=(fallback?ranked:inGroup).map(x=>x.n);
+ const matches=$('#matches');
+ matches.textContent=q?(fallback?t('Showing all categories · ','当前分类无匹配，已跨分类搜索 · '):'')+filtered.length+t(' results',' 个结果'):'';
+ list.innerHTML=filtered.map(n=>{
+   const [en,zh]=demos[n-1];return '<button data-id="'+n+'"><b>'+pad(n)+'</b>'+t(en,zh)+'</button>'
+ }).join('')||'<button id="clear">'+t('No matches · Clear','无匹配 · 清空')+'</button>';
  if($('#clear'))$('#clear').onclick=()=>{search.value='';filter();search.focus()};
- if(filtered.length&&!filtered.includes(current))show(filtered[0]);else select(current)
+ if(filtered.length&&(!filtered.includes(current)||(q&&document.activeElement===search&&current!==filtered[0])))show(filtered[0]);else select(current)
 }
 function show(n){
  select(n);if(location.hash.startsWith('#demo-')||location.hash==='#play')history.replaceState(null,'','#demo-'+n);
@@ -216,7 +222,9 @@ function show(n){
   }else if(file==='immersive'){
     d.querySelectorAll('nav button')[[0,1,1,2,0,1,3,3][n-29]].click()
   }
-  const style=d.createElement('style');style.textContent=css;d.head.append(style)
+  const style=d.createElement('style');style.textContent=css;d.head.append(style);
+  frame.dataset.ready='1';
+  $('#prism-code').dispatchEvent(new CustomEvent('prism-ready',{detail:frame}))
  };
  frame.src=$('#open').href;$('#screen').classList.toggle('tall',n>=29&&n<=36);$('#screen').replaceChildren(frame)
 }
@@ -224,13 +232,19 @@ let started=false;
 function start(){if(!started){started=true;show(current)}}
 function route(){
  const n=Number(location.hash.match(/^#demo-(\d+)$/)?.[1]);if(!demos[n-1])return;
- group=groups.findIndex(g=>n<=g[3]);search.value='';current=n;filter();started=true;show(n);$(matchMedia('(max-width: 900px)').matches?'#viewer':'#play').scrollIntoView()
+ group=-1;search.value='';current=n;filter();started=true;show(n);$(matchMedia('(max-width: 900px)').matches?'#viewer':'#play').scrollIntoView()
 }
 window.addEventListener('hashchange',route);
 $('.quick-tour').onclick=$('#families').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash)route()};
-$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;group=+b.dataset.group;search.value='';filter();start()};
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;group=+b.dataset.group;filter();start()};
 list.onclick=e=>{const n=+e.target.closest('button')?.dataset.id;if(n)show(n)};
-search.oninput=filter;
+search.oninput=e=>{if(!e.isComposing)filter()};
+search.oncompositionend=filter;
+search.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Enter'&&filtered.length){e.preventDefault();show(filtered[0]);search.blur();$('#viewer').scrollIntoView({block:'start'})}
+ if(e.key==='Escape'){search.value='';filter()}
+};
 function step(d){if(filtered.length)show(filtered[(filtered.indexOf(current)+d+filtered.length)%filtered.length])}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 localize();filter();route();

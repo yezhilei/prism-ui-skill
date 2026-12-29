@@ -29,10 +29,11 @@
     function destroy(){stop();media.removeEventListener('change',sync);document.removeEventListener('visibilitychange',sync)}
     return {start,stop,settle,destroy}
   }
-  function spring(render,{initial=0,stiffness=230,damping=20}={}){
+  function spring(render,{initial=0,stiffness=230,damping=20,control}={}){
     let x=initial,v=0,target=x;
     const runner=loop(dt=>{
-      v+=((target-x)*stiffness-damping*v)*dt;
+      const options=control?.prismMotion;
+      v+=((target-x)*(options?.stiffness??stiffness)-(options?.damping??damping)*v)*dt;
       x+=v*dt;
       return Math.abs(target-x)>.015 || Math.abs(v)>.07
     },()=>render(x),()=>{x=target;v=0});

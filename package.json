@@ -1,6 +1,6 @@
 {
   "name": "prism-ui-skill",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "license": "MIT",
   "description": "Project installer for the Prism UI agent skill",
@@ -21,7 +21,8 @@
     "build:examples": "node scripts/build-examples.cjs",
     "check:examples": "node scripts/build-examples.cjs --check",
     "test:examples": "node scripts/test-examples.cjs",
-    "test:touch": "node scripts/test-touch.cjs"
+    "test:touch": "node scripts/test-touch.cjs",
+    "test:studio": "node scripts/test-studio.cjs"
   },
   "devDependencies": {
     "prettier": "3.10.3",

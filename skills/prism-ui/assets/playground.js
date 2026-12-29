@@ -9,15 +9,20 @@ function listen(el,type,fn){el.addEventListener(type,fn);cleanup.push(()=>el.rem
 // 21. 触摸不接管纵向滚动，状态与弹簧的位置分开。
 {
  const el=$('#spring'),knob=el.firstElementChild;
- const axis=track(M.spring(x=>knob.style.transform='translateX('+x+'px)',{stiffness:290,damping:22}));
+ const axis=track(M.spring(x=>knob.style.transform='translateX('+x+'px)',{control:el,stiffness:290,damping:22}));
  let on=false,base=0,moved=false;
  const max=()=>el.clientWidth-78;
  function set(next,speed=0){on=next;knob.textContent=on?'ON':'OFF';el.setAttribute('aria-checked',on);axis.to(on?max():0,speed)}
- el.onclick=e=>{if(e.detail&&moved){moved=false;return}set(!on)};
+ el.prismSet=value=>{if(on!==value)set(value)};
+ function request(next,speed){
+  if(next!==on&&!el.disabled)el.prismRequest?.(next);
+  set(el.prismControl||el.disabled?on:next,speed)
+ }
+ el.onclick=e=>{if(e.detail&&moved){moved=false;return}request(!on)};
  track(M.drag(el,{start(){base=axis.value;moved=false},move(p){
   if(Math.abs(p.dx)>4)moved=true;
   if(moved)axis.jump(M.clamp(base+p.dx,0,max()))
- },end(p,cancel){if(moved)set(cancel?on:axis.value+p.vx*.08>max()/2,M.clamp(p.vx,-450,450))}}));
+ },end(p,cancel){if(moved)request(cancel?on:axis.value+p.vx*.08>max()/2,M.clamp(p.vx,-450,450))}}));
  observe(el,()=>axis.jump(on?max():0))
 }
 // 22. 固定尺寸圆盘，边界碰撞、相互碰撞与拖动投掷。
@@ -95,7 +100,7 @@ function listen(el,type,fn){el.addEventListener(type,fn);cleanup.push(()=>el.rem
 // 24. 越界位移有上限，按键也能触发同一回弹。
 {
  const el=$('#pull'),card=el.firstElementChild;
- const axis=track(M.spring(x=>card.style.transform=`translateX(${x}px) rotate(${x/13}deg)`,{stiffness:240,damping:14}));
+ const axis=track(M.spring(x=>card.style.transform=`translateX(${x}px) rotate(${x/13}deg)`,{control:el,stiffness:240,damping:14}));
  let moved=false,side=-1;
  track(M.drag(el,{start(){moved=false;axis.jump(0)},move(p){if(Math.abs(p.dx)>4)moved=true;axis.jump(M.rubber(p.dx,el.clientWidth*.24))},end(){axis.to(0)}}));
  el.onclick=e=>{if(e.detail&&moved)return;side*=-1;card.textContent=side>0?'→':'←';if(!M.reduced){axis.jump(side*el.clientWidth*.16);axis.to(0)}}
@@ -105,12 +110,18 @@ function listen(el,type,fn){el.addEventListener(type,fn);cleanup.push(()=>el.rem
  const el=$('#mag'),face=el.firstElementChild;
  let x=0,y=0;
  const draw=()=>face.style.transform=`translate(${x}px,${y}px)`;
- const sx=track(M.spring(v=>{x=v;draw()})),sy=track(M.spring(v=>{y=v;draw()}));
+ const sx=track(M.spring(v=>{x=v;draw()},{control:el})),sy=track(M.spring(v=>{y=v;draw()},{control:el}));
  function rest(){sx.to(0);sy.to(0)}
- function follow(e){if(M.reduced)return;const r=el.getBoundingClientRect();sx.to(M.rubber(e.clientX-r.left-r.width/2,45));sy.to(M.rubber(e.clientY-r.top-r.height/2,32))}
+ function follow(e){if(M.reduced)return;const r=el.getBoundingClientRect();const force=(el.prismMotion?.strength??100)/100;sx.to(force*M.rubber(e.clientX-r.left-r.width/2,45));sy.to(force*M.rubber(e.clientY-r.top-r.height/2,32))}
  el.onpointermove=el.onpointerdown=follow;el.onpointerleave=el.onpointercancel=el.onblur=rest;
  el.onpointerup=e=>{if(e.pointerType!=='mouse')rest()};
- el.onclick=()=>{const active=el.getAttribute('aria-pressed')==='true';el.setAttribute('aria-pressed',!active);face.textContent=active?'♡':'♥'};
+ el.prismSet=value=>{el.setAttribute('aria-pressed',value);face.textContent=value?'♥':'♡'};
+ el.onclick=()=>{
+  if(el.disabled)return;
+  const next=el.getAttribute('aria-pressed')!=='true';
+  el.prismRequest?.(next);
+  if(!el.prismControl)el.prismSet(next)
+ };
  listen(window,'blur',rest);listen(matchMedia('(prefers-reduced-motion: reduce)'),'change',rest)
 }
 // 26–28. 对同一份数据切换过渡手法，复用封面保持视觉连续性。

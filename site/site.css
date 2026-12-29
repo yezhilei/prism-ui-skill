@@ -76,3 +76,10 @@ html[data-finish="2"] em{background-image:linear-gradient(115deg,#ffe795,#ff904d
 #viewer{min-width:0}
 #viewer .bottom .btn{min-height:42px;background:transparent;color:var(--ink);border:1px solid var(--stroke)}
 #viewer .bottom .btn:hover{background:var(--stroke)}
+
+#matches:not(:empty){font-size:13px;color:var(--focus);padding:0 0 14px}
+#viewer{scroll-margin-top:12px}
+#prism-code{min-height:60px}
+#play .heading label{max-width:100%}
+#install .method{flex-wrap:wrap}
+@media(max-width:560px){#play .heading{align-items:stretch;flex-direction:column;gap:14px}#play .heading label,#search{width:100%}}

@@ -30,3 +30,7 @@ Keep neighboring scripts with each HTML demo. Read only the relevant guide and i
 ## Export a demo
 
 For a runnable single-file example, use the gallery's Code panel. Keep [code.js](assets/code.js) and [recipes.js](assets/recipes.js) with the standalone pages. Select the correct example, language and target. React JSX and Vue 3 SFC exports use a shared imperative implementation inside Shadow DOM. The vanilla export is a standalone HTML document. For production integration, adapt state, events and styles to the project and preserve the MIT notice. Prefer the individual source files when reading the skill. The generated catalog is for the copy panel only.
+
+## Production integration
+
+Use the website for intent search and live tuning. Map supplied colors, radii, tap feedback and applicable spring settings to project tokens. React and Vue expose theme, busy, disabled and onAction or @action. For switch 21 and favorite 25, set compact and bind checked with onCheckedChange in React or v-model:checked in Vue. Connect commit(next, signal) to the real save operation. Reject failed writes, surface accessible errors and cancel requests on unmount. Test keyboard, repeated use, failure and recovery. For login feedback, adapt example 17 and keep authentication in the host application.

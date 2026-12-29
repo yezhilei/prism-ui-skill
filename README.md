@@ -1,8 +1,10 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-**English** · [简体中文](README.zh-CN.md)　/　[Website](https://yezhilei.github.io/prism-ui-skill/) · [Playground](https://yezhilei.github.io/prism-ui-skill/#play) · [Install](#install-in-codex)
+**English** · [简体中文](README.zh-CN.md)　/　[Website](https://yezhilei.github.io/prism-ui-skill/) · [Playground](https://yezhilei.github.io/prism-ui-skill/#play) · [Install](https://yezhilei.github.io/prism-ui-skill/#install)
 
-**Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 42 hands-on web interactions in English and Chinese and six design systems. Try a demo in your browser, copy its prompt, then adapt it to your project.
+**Scroll a camera lens apart. Scroll back to put it together.** Prism UI is an agent skill with 42 hands-on web interactions in English and Chinese and six design systems. Search by intent, tune a live demo and copy React, Vue 3 or vanilla JS code. You can also send a prompt with your settings to your coding agent.
+
+[Tune the magnetic button](https://yezhilei.github.io/prism-ui-skill/#demo-25) · [Component API and async saves](COMPONENTS.md) · [Upgrade](https://yezhilei.github.io/prism-ui-skill/#install)
 
 [Try the lens](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-32) · [Throw a ball](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#demo-22) · [Compare two cabin sites](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#compare-vela) · [Watch the 32s film](https://yezhilei.github.io/prism-ui-skill/?utm_source=github&utm_medium=readme&utm_campaign=v1#film-en)
 
@@ -19,12 +21,14 @@
 Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.4.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.5.0.tgz prism-ui codex
 ```
+
+Already installed in this project? Append --upgrade to the command above. The installer backs up unmodified official versions in the project root and refuses to overwrite edits. Add --dry-run to preview the changes.
 
 ### Manual alternative
 
-[Download v1.4.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.4.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.5.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.5.0.zip) · [Eight tool setups](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 

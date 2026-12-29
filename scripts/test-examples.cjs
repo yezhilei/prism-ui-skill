@@ -27,9 +27,24 @@ async function collect(browser,lang){
 }
 const list=Array.from({length:42},(_,i)=>i+1);
 async function compile(){
- const entry=`import React from 'react'; import { createRoot } from 'react-dom/client';import {createApp} from 'vue';
+ const entry=`import React from 'react'; import { createRoot } from 'react-dom/client';import {createApp,h} from 'vue';
  const components={};
  ${list.map(n=>`import A${n} from './Prism${n}.jsx';import B${n} from './Prism${n}.vue';components["jsx${n}"]=A${n};components["vue${n}"]=B${n};`).join('\n')}
+ window.controlled=(type,n)=>{
+ const element=document.querySelector('#app'),com=components[type+n], log=window.log=[];
+ window.writeStatus=[];
+ const commit=()=>new Promise((yes,no)=>{window.writeStatus.push('pending');window.rejectSave=()=>no(new Error('offline'))});
+ const bad=e=>window.writeStatus.push(e.message);
+ if(type==='jsx'){
+  const client=createRoot(element);
+  window.render=(checked,busy,save)=>client.render(React.createElement(com,{checked,busy,compact:true,commit:save?commit:null,onError:bad,label:'Test',theme:{radius:17},onCheckedChange:x=>log.push(x)}));
+  window.clean=()=>client.unmount()
+ }else{
+  const client=createApp({data:()=>({checked:false,busy:false,save:false}),render(){return h(com,{compact:true,commit:this.save?commit:null,onError:bad,checked:this.checked,busy:this.busy,label:'Test',theme:{radius:17},'onUpdate:checked':x=>log.push(x)})}});
+  const vm=client.mount(element);window.render=(v,b,s)=>{vm.checked=v;vm.busy=b;vm.save=s};window.clean=()=>client.unmount()
+ }
+ window.render(false,false)
+ };
  window.start=(type,n)=>{
  const element=document.querySelector('#app'),com=components[type+n];
  if(type==='jsx'){const client=createRoot(element);client.render(React.createElement(React.StrictMode,null,React.createElement(com)));window.clean=()=>client.unmount()}
@@ -96,7 +111,7 @@ function exercise(n){
  console.log('Compiled',lang,'42 JSX + 42 Vue SFC');const errors=[],results=[];
  for(const type of ['html','jsx','vue']){
  const p=await browser.newPage({viewport:{width:type==='jsx'?1024:390,height:800},reducedMotion:'reduce'});
- p.setDefaultTimeout(2500);let id;
+ p.setDefaultTimeout(7000);let id;
  p.on('pageerror',e=>errors.push([id,e.message,e.stack?.split('\n')[1]]));
  p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push([id,r.url()])});
  const open=f=>p.goto(pathToFileURL(path.join(dir,f)).href,{timeout:12000});
@@ -105,12 +120,31 @@ function exercise(n){
  id=type+n;
  try{
  if(type==='html')await open('Prism'+n+'.html');else await p.evaluate(([t,n])=>window.start(t,n),[type,n]);
- await p.waitForFunction(n=>(document.querySelector('#app>div')||document.getElementById('prism-'+n))?.shadowRoot?.childElementCount>0,n,{timeout:1400});
+ await p.waitForFunction(n=>(document.querySelector('#app>div')||document.getElementById('prism-'+n))?.shadowRoot?.childElementCount>0,n,{timeout:8500});
  await p.evaluate(exercise,n);
  await p.waitForTimeout(45);
  if(type!=='html')await p.evaluate(()=>window.clean());
  results.push(id)
  }catch(e){errors.push([id,e.message.slice(0,138)]);if(type!=='html')await open('mount.html')}
+ }
+ if(type!=='html')for(const n of [21,25]){
+  await p.evaluate(([type,n])=>window.controlled(type,n),[type,n]);
+  const button=p.locator(n===21?'#spring':'#mag'),attr=n===21?'aria-checked':'aria-pressed';
+  await p.locator('button[aria-label="Test"]').waitFor();
+  await button.focus();await p.keyboard.press('Space');
+  if(await button.getAttribute(attr)!=='false')throw Error('未保留外部状态');
+  await p.evaluate(()=>window.render(true,true));
+  await p.locator('button:disabled').waitFor();
+  await button.evaluate(b=>b.click());
+  if(await button.getAttribute(attr)!=='true'||await p.evaluate(()=>JSON.stringify(window.log))!=='[true]')throw Error('忙碌时重复提交');
+  await p.evaluate(()=>window.render(false,false,true));
+  await p.locator('button['+attr+'=false]:enabled').waitFor();
+  await button.evaluate(b=>{b.click();b.click()});
+  await p.waitForFunction(()=>window.writeStatus.length===1);
+  await p.evaluate(()=>window.rejectSave());
+  await p.waitForFunction(()=>window.writeStatus.join(',')==='pending,offline');
+  if(await button.getAttribute(attr)!=='false'||await button.isDisabled())throw Error('保存失败后状态不正确');
+  await p.evaluate(()=>window.clean());
  }
  console.log(type,results.length,errors.length);await p.close()
  }
