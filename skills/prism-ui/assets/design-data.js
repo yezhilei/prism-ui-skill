@@ -269,7 +269,7 @@ globalThis.PrismData = { scenes: [], styles: [], fonts: [], palettes: [] }
       ch = cn[(j + k) % 5],
       body = bodies[k],
       zh = cn[[1, 4, 0, 1, 4][k]],
-      nums = ['Consolas', 'Consolas', 'Arial', 'Cambria', 'Verdana'][k]
+      nums = ['Consolas', 'Consolas', 'Consolas', 'Cambria', 'Verdana'][k]
     return {
       id: 'F' + i,
       name: [ch + ' × ' + h + ' / ' + body, h + ' × ' + ch + ' / ' + body],

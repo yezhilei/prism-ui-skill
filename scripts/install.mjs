@@ -92,6 +92,7 @@ function install(args) {
   return 'Installed and verified ' + dest
 }
 const official = new Map(Object.entries({
+  "2795c3c69f9ff318796e690e879adf6625d5ad7f8b9d55a97d8c022650b2ded3": "1.9.0-843d380",
   "571343c362b48349a6058a6118be387ad3a713f409d19e443239fa84f6643ec0": "1.8.1",
   "4fa4cdf6a489c912be909e4d386a373b3c60e730a8b7181056c43ddc2093c4dc": "1.8.0",
   "8d690202c316a25ceee8499d1556731b75b63ec253aaeadace1c20f55cace75d": "1.7.1",

@@ -113,3 +113,11 @@ assert.equal(D.palettes.find((p) => p.id === c.ink).family, 3)
 assert.equal(c.success, 1)
 assert.throws(() => DI.validate({ ...c, tokens: { ...c.tokens, text: '</style>' } }))
 console.log('Constraints PASS')
+
+for (let n = 20; n < 30; n++) {
+  const project = DI.generate('民宿', { font: 'F' + n }).options[0]
+  assert.equal(project.tokens.number, '"Consolas",monospace')
+  const old = { ...project, tokens: { ...project.tokens, number: '"Arial",monospace' } }
+  assert.deepEqual(DI.validate(old).tokens, project.tokens)
+  assert.throws(() => DI.validate({ ...old, tokens: { ...old.tokens, number: 'injected' } }))
+}

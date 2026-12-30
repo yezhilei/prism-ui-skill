@@ -163,7 +163,10 @@ async function check(page, scene) {
           el.remove()
           return w
         }
-        return a.scrollWidth > a.clientWidth + 1 || Math.abs(measure('1111') - measure('8888')) > 1 ? [i] : []
+        const ones = measure('1111'), eights = measure('8888')
+        return a.scrollWidth > a.clientWidth + 1 || Math.abs(ones - eights) > 1
+          ? [{index: i, width: a.clientWidth, content: a.scrollWidth, ones, eights, font: getComputedStyle(n).fontFamily}]
+          : []
       }),
     )
     assert.deepEqual(typography, [])

@@ -376,6 +376,10 @@
         !c.avoid.includes(['3D', 'dock', 'favorite', 'gallery', 'swipe'][c.component]),
     )
     valid(resolveRoles(copy.tokens, palette, c.avoid, c.success))
+    // 兼容初版 F20–F29 的数字栈，只迁移明确已知的旧值。其余导入值仍逐一核对。
+    if (/^F2[0-9]$/.test(copy.font) && c.tokens?.number === '"Arial",monospace') {
+      c = { ...c, tokens: { ...c.tokens, number: copy.tokens.number } }
+    }
     valid(
       c.tokens &&
         Object.keys(c.tokens).length === Object.keys(copy.tokens).length &&
