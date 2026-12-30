@@ -99,6 +99,17 @@ const local = pathToFileURL(path.resolve(__dirname, '../skills/prism-ui/assets/p
       await $('.tab').last().tap()
       assert.equal(await $('.tab').last().getAttribute('aria-pressed'), 'true')
     }
+    const switchLang = () => p.locator('.prism-language').click()
+    const glassPosition = () => $('.glass').evaluate((bar) => {
+      const box = bar.closest('.vista')
+      return (bar.offsetTop - 8) / (box.clientHeight - bar.offsetHeight - 16)
+    })
+    const movedTop = await glassPosition()
+    for (let i = 0; i < 2; i++) {
+      await switchLang()
+      assert.equal(await $('.tab').last().getAttribute('aria-pressed'), 'true')
+      assert(Math.abs((await glassPosition()) - movedTop) <= 0.01)
+    }
     await shot('43-end')
     await cd.send('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
@@ -144,7 +155,17 @@ const local = pathToFileURL(path.resolve(__dirname, '../skills/prism-ui/assets/p
     assert.equal(await first(), 'P-32')
     await $('.ticket button').first().press('ArrowRight')
     assert.equal(await $('.lane').last().locator('.ticket').count(), 3)
+    const order = () => $('.lane').evaluateAll((cols) =>
+      cols.map((col) => [...col.querySelectorAll('.ticket')].map((el) => el.dataset.id)),
+    )
+    const beforeSwitch = await order()
+    for (const title of ['Check contrast', '检查对比度']) {
+      await switchLang()
+      assert.deepEqual(await order(), beforeSwitch)
+      assert.equal(await $('[data-id="P-32"] strong').innerText(), title)
+    }
     await $('#reset').click()
+    assert.equal(await first(), 'P-31')
     await drag('.ticket button', 158, 48, 'touch', 330, '45-mid')
     assert.equal(await $('.lane').last().locator('.ticket').count(), 3, 'touch cross')
     await p.waitForTimeout(850)

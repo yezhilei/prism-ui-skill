@@ -1,3 +1,15 @@
+# v1.7.1 · Stability / 稳定性更新
+
+[Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.7.1) · [Test scope / 测试范围](QA.md)
+
+- **43** Switching languages preserves the selected tab and relative position of the floating navigation. 切换语言时保留选中项与导航相对位置。
+- **45** The built-in board preserves committed order and lanes while translating titles. External saves still abort on unmount. 内置看板保留已提交的排序和分列，外部保存仍在卸载时中止。
+- **46** The open article and pause state survive translation. 切换语言后保留正文展开和暂停状态。
+- Run offline Chromium, Firefox and WebKit checks on desktop and touch layouts. 新增窄屏、横竖屏、触摸和减少动态效果的自动化回归。
+- Check four downloads and refresh the three displayed SHA-256 values during packaging. 中文安装页的校验值改为自动生成，并纳入 CI。
+
+To upgrade, append `--upgrade --dry-run` to your install command, review the paths and rerun with `--upgrade`. The installer preserves a backup and stops on local edits. To roll back, move the new skill aside and restore the backup to the original path. 升级前先预览，回退时移开新目录，将安装器打印的备份恢复到原路径。
+
 # v1.7.0 · Premium Motion
 
 [GitHub Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.7.0) · [在线试用](https://yezhilei.github.io/prism-ui-skill/review/)

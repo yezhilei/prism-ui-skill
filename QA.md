@@ -1,3 +1,23 @@
+# v1.7.1 · 浏览器与安装验收
+
+Windows 本地测试，Playwright Core 1.66.1。以下浏览器均为无头模式。以本次的 [GitHub Actions](https://github.com/yezhilei/prism-ui-skill/actions/workflows/skill-checks.yml) 记录为准核对云端结果。
+
+| 引擎 | 桌面 | 触摸 |
+| --- | --- | --- |
+| Edge / Chromium 159.0.4402.78 | 1280 × 900 | Pixel 7 参数 |
+| Firefox 162.0.1 | 1280 × 900 | 390 × 844 触摸视口 |
+| WebKit 27.2 | 1280 × 900 | iPhone 13 参数 |
+
+- 各引擎分别运行 43–47 的桌面与触摸场景，共 30 项。离线打开页面，检查中英文往返、切换后的位置和数据、失败回滚、重置、数字、文章与曲线。触摸场景开启减少动态效果，额外切换 844 × 390、320 × 640、390 × 844 并检测横向溢出。
+- 触摸模拟不等于真机。未验证 iOS Safari、Android 实机、读屏器实听及低端 GPU。Firefox 使用触摸视口，不模拟特定手机系统。其他 42 组继续使用 Chromium 的现有回归。
+- 在安装项目开发依赖后，执行 `node node_modules/playwright-core/cli.js install firefox webkit`。设置环境变量 `PRISM_ENGINE` 为 `firefox` 或 `webkit` 后运行 `npm run test:engines`。默认 Chromium 使用 Edge，Chrome 可设 `PRISM_BROWSER=chrome`。
+- `npm test` 新增从 1.7.0 迁移、用户修改保护及备份核验。执行 `python scripts/package.py` 后运行 `node scripts/check-downloads.cjs`，核验四个文件与中文下载页校验值。
+- 真机复核建议：在 Safari、Android Chrome 上试长按跨列和页面滚动，切换语言后旋转屏幕，核对导航位置和卡片顺序，再用系统读屏器确认金额反馈。
+
+---
+
+以下是 1.7.0 历史验收记录。
+
 # v1.7.0 · 本地验收与验证范围
 
 [交互预览](review/index.html) · [官网面板实际截图](review/gallery.png) · [功能差距](MATRIX.md) · [组件接入](COMPONENTS.md) · [回退](CHANGELOG.md)

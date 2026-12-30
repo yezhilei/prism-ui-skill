@@ -21,6 +21,7 @@ window.setPrismTheme=theme
 window.setPrismLanguage=l=>{
  if(l===lang)return
  const saved={...host.prismOptions}; if(["The shape of silence.","听见风的形状。"].includes(saved.headline))delete saved.headline
+ const resume=host.prismSnapshot?.()
  clear?.();lang=l;const zh=lang==='zh'
  document.documentElement.lang=zh?'zh-CN':'en';host.lang=document.documentElement.lang;theme(tone)
  document.querySelector('.prism-language').textContent=zh?'English':self===top?'中文':'ZH'
@@ -28,7 +29,7 @@ window.setPrismLanguage=l=>{
  ;(zh?['玻璃浮动导航','数字滚动','跨列拖拽看板','标题入场','动效曲线实验室']:['Liquid glass navigation','Number flow metrics','Reorder board','Kinetic typography','Motion & easing studio']).forEach((s,i)=>sel.add(new Option((43+i)+'   '+s,43+i)))
  sel.value=id
  document.title='Prism UI · '+sel.selectedOptions[0].text
- clear=premium(host.shadowRoot||host.attachShadow({mode:'open'}),id,zh,saved,window['scene'+id])
+ clear=premium(host.shadowRoot||host.attachShadow({mode:'open'}),id,zh,saved,window['scene'+id],resume)
 }
 sel.onchange=()=>{params.set('demo',sel.value);params.set('lang',lang);params.set('theme',tone);location.search=params}
 document.querySelector('.prism-language').onclick=()=>setPrismLanguage(lang==='zh'?'en':'zh')

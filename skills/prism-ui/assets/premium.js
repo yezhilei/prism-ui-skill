@@ -1,5 +1,5 @@
 // 调参和导出共用一个实现。构建时只提取所选场景。
-function premium(root, n, zh, initial, scene) {
+function premium(root, n, zh, initial, scene, resume) {
   const host = root.host,
     life = new AbortController(),
     { signal } = life
@@ -187,7 +187,8 @@ function premium(root, n, zh, initial, scene) {
       return active
     },
   }
-  const api = scene(ctx)
+  const api = scene(ctx, resume)
+  if (api.snapshot) host.prismSnapshot = api.snapshot
   ;({ update, cleanup, pause = () => {}, reset = () => {} } = api)
   on($('#params'), 'click', () => copy(JSON.stringify(v, null, 2)))
   on($('#reset'), 'click', () => {
@@ -225,11 +226,12 @@ function premium(root, n, zh, initial, scene) {
     all('*').forEach((e) => e.getAnimations().forEach((a) => a.cancel()))
     delete host.prismSet
     delete host.prismUpdate
+    delete host.prismSnapshot
     delete host.prismOptions
     root.replaceChildren()
   }
 }
-function scene43(ctx) {
+function scene43(ctx, resume) {
   const { $, all, on, t, setup, v, signal, change, line, clamp, tell } = ctx
   const names = [t('Explore', '探索'), t('Library', '图库'), t('Saved', '收藏')]
   const icons = [
@@ -307,10 +309,10 @@ function scene43(ctx) {
     sample = $('.lens .sky'),
     pref = matchMedia('(prefers-reduced-transparency: reduce)'),
     contrast = matchMedia('(forced-colors: active)')
-  let x = 0.5,
-    y = 0.68,
+  let x = resume?.x ?? 0.5,
+    y = resume?.y ?? 0.68,
     drag,
-    tab = 0
+    tab = resume?.tab ?? 0
   function place() {
     const w = box.clientWidth,
       h = box.clientHeight,
@@ -427,6 +429,7 @@ function scene43(ctx) {
       y = 0.68
       tab = 0
     },
+    snapshot: () => ({ tab, x: drag?.x ?? x, y: drag?.y ?? y }),
     cleanup: () => ro.disconnect(),
     receive(p) {
       if (Number.isInteger(p.value) && names[p.value]) select(p.value)
@@ -612,7 +615,7 @@ function scene44(ctx) {
     },
   }
 }
-function scene45(ctx) {
+function scene45(ctx, resume) {
   const { $, all, on, t, setup, v, tell, spring, tween, signal, clamp, line } = ctx
   setup(
     `
@@ -666,6 +669,14 @@ function scene45(ctx) {
     job,
     scroll = 0,
     failNext = false
+  // 使用新语言的标题，只还原已提交的顺序和分列。
+  if (resume) {
+    const localized = new Map(rows.map((row) => [row.id, row]))
+    if (resume.order.length === localized.size && resume.order.every(({ id }) => localized.has(id)))
+      rows = resume.order.map(({ id, lane }) => ({ ...localized.get(id), lane }))
+    failNext = resume.failNext
+    fail.ariaPressed = String(failNext)
+  }
   const lane = (r) => (v.layout === 'list' ? 0 : r.lane)
   const message = () =>
     tell(
@@ -949,6 +960,10 @@ function scene45(ctx) {
       draw()
       message()
     },
+    snapshot: () =>
+      ctx.props.value === undefined && !ctx.props.commit
+        ? { order: rows.map(({ id, lane }) => ({ id, lane })), failNext }
+        : undefined,
     receive(p, prev) {
       fail.hidden = !!p.commit
       if (p.value !== prev.value && p.value !== undefined) {
@@ -985,7 +1000,7 @@ function scene45(ctx) {
     },
   }
 }
-function scene46(ctx) {
+function scene46(ctx, resume) {
   const { $, all, on, t, v, setup, tell, change, tween, time, signal } = ctx
   let lines = ''
   for (let i = 0; i < 52; i++)
@@ -1045,7 +1060,11 @@ function scene46(ctx) {
       ],
     },
   )
-  let stopped = false,
+  if (resume?.open) {
+    $('.story').hidden = false
+    $('#read').ariaExpanded = 'true'
+  }
+  let stopped = resume?.stopped ?? false,
     animations = [],
     ambient,
     timer,
@@ -1155,6 +1174,7 @@ function scene46(ctx) {
   })
   ro.observe(title)
   return {
+    snapshot: () => ({ open: !$('.story').hidden, stopped }),
     update: play,
     pause: visible,
     receive(p, prev) {

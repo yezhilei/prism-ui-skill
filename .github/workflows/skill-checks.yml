@@ -12,7 +12,7 @@ on:
       - 'skills/prism-ui/**'
       - 'scripts/**'
       - 'site/**'
-      - 'cn/sample-*.html'
+      - 'cn/**'
       - 'index.html'
       - 'downloads/*'
       - 'package.json'
@@ -62,7 +62,9 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: npm install --no-audit --no-fund
+      - run: node scripts/check-downloads.cjs
       - run: npm run check:examples
+      - run: npm run test:engines
       - run: npm run test:examples
       - run: npm run test:studio
       - run: npm run test:touch
@@ -70,3 +72,24 @@ jobs:
       - run: npm run test:cn
       - run: npm run test:gallery
       - run: npm run test:lifecycle
+
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    env:
+      PRISM_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund
+      - run: node node_modules/playwright-core/cli.js install --with-deps "$PRISM_ENGINE"
+      - run: npm run test:engines

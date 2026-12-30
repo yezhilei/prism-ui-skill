@@ -67,7 +67,7 @@ test('A shared project path is verified, never duplicated', t => {
   assert.equal(run('auto','--check').status,0)
   assert.equal(run('auto','--check','--dry-run').status,1)
 })
-for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0','1.6.0']){
+for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0','1.6.0','1.7.0']){
  test('升级并保留旧版备份 '+version,t=>{
   const {root,run}=setup(t),base=join(root,'.agents','skills'),skill=join(base,'prism-ui')
   mkdirSync(base,{recursive:true})

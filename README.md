@@ -1,6 +1,8 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-**v1.7.0 · Premium Motion** · [Interactive studio](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [Changes and rollback](CHANGELOG.md) · [Integration](COMPONENTS.md) · [Coverage](MATRIX.md) · [Screenshots](https://yezhilei.github.io/prism-ui-skill/review/)
+**v1.7.1 · Premium Motion** · [Interactive studio](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [Changes and rollback](CHANGELOG.md) · [Integration](COMPONENTS.md) · [Coverage](MATRIX.md) · [Screenshots](https://yezhilei.github.io/prism-ui-skill/review/)
+
+Switch languages without losing your navigation position, board order or open article. [Browser and mobile coverage](QA.md)
 
 [43 Glass navigation](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [44 Number flow](https://yezhilei.github.io/prism-ui-skill/#demo-44) · [45 Reorder board](https://yezhilei.github.io/prism-ui-skill/#demo-45) · [46 Kinetic type](https://yezhilei.github.io/prism-ui-skill/#demo-46) · [47 Easing studio](https://yezhilei.github.io/prism-ui-skill/#demo-47)
 
@@ -28,14 +30,14 @@
 Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `deepseek`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.7.0.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.7.1.tgz prism-ui codex
 ```
 
 Already installed in this project? Append --upgrade to the command above. The installer backs up unmodified official versions in the project root and refuses to overwrite edits. Add --dry-run to preview the changes.
 
 ### Manual alternative
 
-[Download v1.7.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.7.0.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.7.1](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.7.1.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 
