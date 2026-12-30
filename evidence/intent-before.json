@@ -1,0 +1,9853 @@
+{
+  "report": {
+    "samples": 400,
+    "violations": 210,
+    "first": 396,
+    "top3": 396,
+    "samePairs": 170,
+    "conflicts": 0,
+    "expectedConflicts": 40
+  },
+  "rows": [
+    {
+      "brief": "移动端民宿预订, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "mobile hotel booking, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        200,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "移动端民宿预订, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        700,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "mobile hotel booking, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "移动端民宿预订, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        2,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "mobile hotel booking, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        480,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "移动端民宿预订, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        300,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        300,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        480,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        480,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        0,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        0,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        480,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        180,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        180,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        100,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        100,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        500,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        500,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "移动端民宿预订, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        480,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "mobile hotel booking, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Travel",
+      "choice": "Travel",
+      "top": [
+        "Travel"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        480,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "retail shop, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        200,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "电商商城, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        700,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "retail shop, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "电商商城, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        3,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "retail shop, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        360,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "电商商城, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        3,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        300,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        300,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        360,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        360,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        0,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        0,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        360,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        360,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        180,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        3,
+        null,
+        180,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        3,
+        null,
+        100,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        3,
+        null,
+        100,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        3,
+        null,
+        500,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        3,
+        null,
+        500,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "电商商城, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "retail shop, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Retail",
+      "choice": "Retail",
+      "top": [
+        "Retail"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "finance dashboard, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "金融仪表盘, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        700,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "finance dashboard, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "金融仪表盘, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        1,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "finance dashboard, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "金融仪表盘, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        300,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        300,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        0,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        0,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        180,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        180,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        1,
+        null,
+        100,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        1,
+        null,
+        100,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        500,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        500,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "金融仪表盘, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "finance dashboard, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Finance",
+      "choice": "Finance",
+      "top": [
+        "Finance"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "learning course, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        200,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "在线课程, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        700,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "learning course, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "在线课程, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        2,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "learning course, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        420,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "在线课程, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        300,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        300,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        420,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        420,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        0,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        0,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        420,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        180,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        180,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        100,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        100,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        500,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        500,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "在线课程, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        420,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "learning course, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Learning",
+      "choice": "Learning",
+      "top": [
+        "Learning"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        420,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        0,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "law firm, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "律师事务所, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "law firm, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "律师事务所, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        700,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "law firm, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "律师事务所, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        5,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "law firm, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Professional services",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": false,
+      "covered": false,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "律师事务所, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        300,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        300,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        0,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        0,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        180,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        180,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        5,
+        null,
+        100,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        5,
+        null,
+        100,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        5,
+        null,
+        500,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        5,
+        null,
+        500,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "律师事务所, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "law firm, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Professional services",
+      "choice": "Professional services",
+      "top": [
+        "Professional services"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        240,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "restaurant, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        200,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "餐厅点餐, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        700,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "restaurant, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "餐厅点餐, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        2,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "restaurant, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Dining",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": false,
+      "covered": false,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "餐厅点餐, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        300,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        300,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        260,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        260,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        0,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        0,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        260,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        260,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        180,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        2,
+        null,
+        180,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        100,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        2,
+        null,
+        100,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        500,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        2,
+        null,
+        500,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "餐厅点餐, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "restaurant, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Dining",
+      "choice": "Dining",
+      "top": [
+        "Dining"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        260,
+        2,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        700,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "knowledge base, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "企业知识库, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        4,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "knowledge base, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Knowledge base",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": false,
+      "covered": false,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "企业知识库, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        300,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        300,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        0,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        0,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        200,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        200,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        180,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        180,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        4,
+        null,
+        100,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        4,
+        null,
+        100,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        500,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        500,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "企业知识库, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "knowledge base, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Knowledge base",
+      "choice": "Knowledge base",
+      "top": [
+        "Knowledge base"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        200,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "team collaboration, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        200,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "团队协作, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        700,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "team collaboration, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "团队协作, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        1,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "team collaboration, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Workspace",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": false,
+      "covered": false,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "团队协作, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        300,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        300,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        320,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        320,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        0,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        0,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        320,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        180,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        180,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        1,
+        null,
+        100,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        1,
+        null,
+        100,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        500,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        1,
+        null,
+        500,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "团队协作, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        320,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "team collaboration, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Workspace",
+      "choice": "Workspace",
+      "top": [
+        "Workspace"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        320,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "event ticket, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        200,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "活动门票, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        700,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "event ticket, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "活动门票, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        0,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "event ticket, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "活动门票, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        300,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        300,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        840,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        0,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        0,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "component"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "component"
+      ],
+      "values": [
+        0,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        180,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        0,
+        null,
+        180,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        0,
+        null,
+        100,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        0,
+        null,
+        100,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        0,
+        null,
+        500,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        0,
+        null,
+        500,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "活动门票, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "event ticket, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Events",
+      "choice": "Events",
+      "top": [
+        "Events"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        840,
+        0,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 先用绿色，改成粉色",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, first green, switch to pink",
+      "expected": {
+        "palette": 3
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 先用粉色，改成绿色",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, start pink then change to green",
+      "expected": {
+        "palette": 1
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 粉色为主，绿色只用于成功提示",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, primary pink, green only for success",
+      "expected": {
+        "palette": 3,
+        "successPalette": 1
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 绿色为主，成功提示用粉色",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, green primary, pink success message",
+      "expected": {
+        "palette": 1,
+        "successPalette": 3
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "successPalette"
+      ],
+      "values": [
+        1,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 禁止蓝色",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, no blue",
+      "expected": {
+        "blocked": [
+          0,
+          5
+        ]
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "blocked"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 不要超过 200ms 的动效",
+      "expected": {
+        "max": 200
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "news magazine, animation at most 200ms",
+      "expected": {
+        "max": 200
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        200,
+        3,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "新闻杂志, 动画至少 0.7 秒",
+      "expected": {
+        "min": 700
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        700,
+        3,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "news magazine, motion at least 0.7 seconds",
+      "expected": {
+        "min": 700
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "min"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "新闻杂志, 距离开售还有 30 秒，点击展示票根",
+      "expected": {
+        "business": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "business"
+      ],
+      "values": [
+        4,
+        null,
+        4000,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "news magazine, sale starts in 30 seconds, show a ticket on tap",
+      "expected": {
+        "business": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        360,
+        0,
+        null,
+        false
+      ],
+      "same": false
+    },
+    {
+      "brief": "新闻杂志, 不要轮播，改用日历选日期",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, no carousel, use a date picker",
+      "expected": {
+        "control": "date",
+        "no": 4
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "control"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 必须使用纯黑背景，禁止任何黑色背景",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, must use black background, no black background",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 深蓝色，不要紫色",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, navy, no purple",
+      "expected": {
+        "palette": 5
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 动画时长 300 毫秒，倒计时 10 秒",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        300,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, 300ms animation, 10s countdown",
+      "expected": {
+        "duration": 300
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        300,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 不要 3D 动画，保留导航",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        360,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, no 3D animation, keep navigation",
+      "expected": {
+        "no": 0,
+        "still": false
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        360,
+        1,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 不要任何动画",
+      "expected": {
+        "still": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        0,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, no animations",
+      "expected": {
+        "still": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        0,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 不要绿色，成功提示用橙色，主色粉色",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, no green, orange for success, primary pink",
+      "expected": {
+        "palette": 3,
+        "successPalette": 2
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "palette",
+        "successPalette"
+      ],
+      "values": [
+        2,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 使用轮播，不要日历",
+      "expected": {
+        "component": 4
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        360,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, use carousel, no calendar",
+      "expected": {
+        "component": 4
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        360,
+        4,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 三秒后刷新，动效 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        180,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, refresh after 3 seconds, motion 180ms",
+      "expected": {
+        "duration": 180
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        4,
+        null,
+        180,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 不超过 90ms 的动效",
+      "expected": {
+        "max": 90
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        4,
+        null,
+        100,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, animation at most 90ms",
+      "expected": {
+        "max": 90
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "max"
+      ],
+      "values": [
+        4,
+        null,
+        100,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 动效至少 500ms，不超过 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        500,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, motion at least 500ms, at most 150ms",
+      "expected": {
+        "conflict": true
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [
+        "conflict"
+      ],
+      "values": [
+        4,
+        null,
+        500,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "新闻杂志, 使用深蓝色，仅禁用轮播",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    },
+    {
+      "brief": "news magazine, use navy, only disable carousel",
+      "expected": {
+        "palette": 5,
+        "no": 4
+      },
+      "task": "Editorial",
+      "choice": "Editorial",
+      "top": [
+        "Editorial"
+      ],
+      "first": true,
+      "covered": true,
+      "fails": [],
+      "values": [
+        5,
+        null,
+        360,
+        3,
+        null,
+        false
+      ],
+      "same": true
+    }
+  ]
+}

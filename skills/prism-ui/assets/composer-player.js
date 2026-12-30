@@ -46,7 +46,13 @@ function mountPrism(host, config, onAction = () => {}, saved) {
             ? 'M-20 ' + (45 + u * 100) + ' Q' + (155 + 80 * u) + ' ' + (428 - 340 * u) + ' 425 ' + 185 * u
             : 'M-30 ' + (243 - 83 * u) + ' Q220 ' + (-125 + 320 * u) + ' 440 ' + (168 - 137 * u)
       paths +=
-        '<path d="' + d + '" stroke="url(#foil' + id + ')" opacity="' + (0.46 + 0.54 * Math.sin(z)) + '"/>'
+        '<path d="' +
+        d +
+        '" stroke="url(#foil' +
+        id +
+        ')" opacity="' +
+        (0.46 + 0.54 * Math.sin(z)) +
+        '"/>'
     }
     return (
       '<svg class="art" aria-hidden="true" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="foil' +
@@ -154,7 +160,7 @@ function mountPrism(host, config, onAction = () => {}, saved) {
   ][kind]
   root.innerHTML =
     '<style>' +
-    css +
+    css.replace(/(\d*\.\d+)s\b/g, (_, s) => Math.min(Number(s) * 1000, config.duration) + 'ms') +
     '</style><div class="room" role="group" aria-label="' +
     names[kind] +
     '"><div class="motion">' +
@@ -163,7 +169,9 @@ function mountPrism(host, config, onAction = () => {}, saved) {
   const room = $('.room'),
     motion = $('.motion')
   const animate = (el, frames, ms = 420) =>
-    restore || fixed() ? null : el.animate(frames, { duration: ms, easing: ease })
+    restore || fixed()
+      ? null
+      : el.animate(frames, { duration: Math.min(ms, config.duration), easing: ease })
   function emit(value) {
     if (restore) return
     const detail = { component: kind, value }
@@ -381,7 +389,15 @@ function mountPrism(host, config, onAction = () => {}, saved) {
         offset: f.at / 100,
         opacity: f.opacity / 100,
         transform:
-          'translate(' + f.x + 'px,' + f.y + 'px) rotate(' + f.rotate + 'deg) scale(' + f.scale / 100 + ')',
+          'translate(' +
+          f.x +
+          'px,' +
+          f.y +
+          'px) rotate(' +
+          f.rotate +
+          'deg) scale(' +
+          f.scale / 100 +
+          ')',
         easing: config.ease,
       })),
       { duration: config.duration, fill: 'both' },

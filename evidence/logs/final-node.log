@@ -1,0 +1,16 @@
+Brief cases 60 failed 0
+{
+  samples: 400,
+  violations: 0,
+  first: 400,
+  top3: 400,
+  samePairs: 200,
+  conflicts: 40,
+  expectedConflicts: 40
+}
+Full-page intent, token audit and project roundtrip PASS
+Catalog PASS 200 bilingual runs, 600 plans, 2300 contrast pairs. RGB distance <26: 0
+Constraints PASS
+47 examples 4460 unique lines
+
+Package checksums are in downloads/checksums-1.9.0.txt

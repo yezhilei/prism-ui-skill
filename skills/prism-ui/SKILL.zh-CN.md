@@ -1,5 +1,9 @@
 # Prism UI
 
+## 智能设计 · v1.9.0
+
+遇到整页设计、比较多套方案、品牌约束或 DESIGN.md 交接时，先读[设计流程](references/zh-CN/intelligence.md)。用[智能设计](assets/design.html)或本地 CLI 对照真实约束，遇到冲突先报告。使用[审美核查](references/zh-CN/critique.md)逐项检查选定方案。只按需查询数据，不要把整库放入上下文。保留项目原有规则，先看差异再写文件。
+
 47 组示例均支持简体中文和英文。保留同目录的 [language.js](assets/language.js)。可用页首按钮切换，或在示例网址后加 `?lang=zh` 或 `?lang=en`。交互后检查两种语言的状态提示、无障碍名称和窄屏排版。
 
 ## 智能推荐与关键帧

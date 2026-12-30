@@ -1,3 +1,58 @@
+# v1.9.0 · 正式版验收 / Local verification
+
+[交互验收页与截图](evidence/index.html) · [指标原始值](evidence/performance.json) · [Design Intelligence](skills/prism-ui/assets/design.html?scene=stay)
+
+本页记录 Windows 本地验收，与[云端测试](https://github.com/yezhilei/prism-ui-skill/actions/workflows/skill-checks.yml)分开统计。基线为 main 的 v1.8.1，提交 `d9acb718ed1e0dad55bdcfac9a7d57cc37e448b3`，本地源文件重算 Git 树为 `8b69e7dcde1eb66c8916fdeb9b109a3cb100ee31`。新旧目录隔离。下方较早版本的云端与真机信息不适用于本版。
+
+Browser previews work from local files. Tests use Node 24.21.0, Python 3.14.7, project development dependencies, Edge and the Playwright Firefox and WebKit builds on Windows. Install development dependencies separately when reproducing. Tests rewrite evidence files, so run them on a copy. No live API or user account is used.
+
+在仓库根目录操作。只浏览无需准备测试环境。浏览器构建位置可用 PLAYWRIGHT_BROWSERS_PATH 指定。历史对照、旧工程与耗时对比需要在同级 prism-ui-v1.8.1 目录检出 v1.8.1 标签。旧版完整目录不要用于升级。
+ 
+~~~powershell
+node ../prism-ui-v1.8.1/scripts/test-brief.cjs
+node scripts/test-brief.cjs
+node scripts/test-intent.cjs
+node scripts/test-page-intent.cjs
+node scripts/test-atlas.cjs
+node scripts/review-catalog.cjs
+node scripts/test-all-designs.cjs
+node scripts/test-offline-kit.cjs
+node scripts/test-roundtrip.cjs
+node scripts/test-stay.cjs
+node scripts/build-examples.cjs --check
+node scripts/test-examples.cjs
+node scripts/test-touch.cjs
+node scripts/test-lifecycle.cjs
+node scripts/test-cn.cjs
+node scripts/test-studio.cjs
+node scripts/preview.cjs test-premium
+node scripts/preview.cjs check-demos
+foreach ($engine in 'chromium','firefox','webkit') {
+  $env:PRISM_ENGINE=$engine
+  node scripts/test-design.cjs
+  node scripts/test-project.cjs
+  node scripts/test-composer.cjs
+  node scripts/test-engines.cjs
+}
+python scripts/package.py
+node scripts/check-downloads.cjs
+node --test scripts/install.test.mjs
+node scripts/bench-design.cjs
+~~~
+
+旧版附加回归可使用下面的命令，旧版存在 210 条违规，预期退出码为 1。独立验收题与评测器原样保存在 evidence/independent。要复跑，将该子目录复制为解压根目录下的 work/v19/independent，当前仓库对应 outputs/prism-ui-v1.9.0，与 outputs 并列的是 work。评测器校验固定题集并拒绝覆盖已有输出。调整过规则后的所有复跑都算已见样本。
+
+~~~powershell
+node scripts/test-intent.cjs ../prism-ui-v1.8.1/skills/prism-ui/assets/composer-rules.js
+node ../../work/v19/independent/evaluate.cjs retest5
+~~~
+
+Use `node scripts/test-offline-kit.cjs` to verify the local entry after extraction. Browser versions are recorded in [versions.log](evidence/logs/versions.log). The examples are for local simulated transactions only.
+
+The 400-input matrix is a regression suite of 200 bilingual pairs. All 60 old cases passed on both builds. The frozen set scored 19/44 on the baseline, 39/44 on the first candidate and 44/44 after tuning. Only 39/44 represents the initial unseen evaluation of the new rules. Separate checks rendered 600 standard pages in Chromium and tested 12 scenarios × 3 variants × 3 engines offline. See the linked JSON and logs for scope and exceptions. No independent human review, physical phone, screen reader or whole-site accessibility certification is claimed.
+
+---
+
 # v1.8.1 · 智能推荐与本地草稿
 
 - `npm run test:brief` 验证 60 条中英文需求中的显式约束，包括连续否定、局部禁用、静态优先、时长单位、颜色与备选耗尽。用例为定向回归集，不能推算自然输入的准确率。

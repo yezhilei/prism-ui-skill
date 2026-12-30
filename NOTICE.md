@@ -26,3 +26,5 @@ Prism UI 品牌与标识、独立图片、截图、宣传图文、视频、配�
 The five new studies are independent implementations. The [reference matrix](MATRIX.md) records public demos, source links, APIs and upstream license labels, including Commons Clause additions for Animate UI and React Bits. No upstream runtime code or artwork from those eight references is distributed with these studies. No new third-party runtime dependency. Example exports retain the MIT notice. Preview screenshots follow the existing reserved materials policy.
 
 新增示例的可运行代码和文档按项目 MIT 条款提供。预览截图沿用素材保留条款。项目未获得参考品牌的授权或背书。
+
+The local lab bundles the existing VELA and Fold demo imagery for offline preview. The reserved-material terms above still apply. Replace the imagery before independent redistribution. 预览页使用原项目保留素材，独立分发前请替换。

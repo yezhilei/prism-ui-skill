@@ -1,28 +1,22 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-**[v1.8.1](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.8.1)**　·　[Open Motion Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=en)　·　[47 live demos](https://yezhilei.github.io/prism-ui-skill/#play)　·　[简体中文](README.zh-CN.md)
+## v1.9.0 · Design Intelligence
 
-**Describe an interaction. Drag a keyframe. Ship the code.** A bilingual design skill for coding agents, with an offline motion editor for five interactive components.
+[Open the lab](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=en&scene=stay) · [Six critiques](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design-review.html?lang=en) · [Workflow](skills/prism-ui/references/intelligence.md) · [Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/index.html) · [简体中文](README.zh-CN.md)
 
-[![Prism UI Motion Studio · Flip a pass, retime the curve, save a favorite, swipe the deck and export React](launch/motion-studio.gif)](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=en)
+![Three interactive booking layouts](evidence/preview.jpg)
 
-[Try a design brief](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=en&brief=1) · [Studio guide](skills/prism-ui/references/composer.md) · [Compare real builds](https://yezhilei.github.io/prism-ui-skill/#compare-vela) · [Changes](CHANGELOG.md)
+Open the HTML locally without installing. Compare availability, space and price with the same sample booking. Export a standalone page, design record, CSS tokens and project JSON. Local drafts store settings without the original request when storage is available.
 
-## Start in Codex
+100 bilingual scenarios use 11 task families alongside 60 styles, 100 palettes and 50 type pairings. All transactions are simulated and no fonts are bundled. [Motion Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) exports individual React and Vue components.
 
-Run in a new project with Node.js and npm. Review the source and confirm the installation when prompted.
+[Release notes](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.0) · [Checksums](downloads/checksums-1.9.0.txt)
 
-```sh
+### Install in a new Codex project
+
+~~~sh
 npx skills add yezhilei/prism-ui-skill -a codex
-```
-
-> $prism-ui Build a mobile shop. Use a pink favorite button. No purple, no 3D. Respect reduced motion.
-
-The local rules match 16 project types and six design systems. Check the exclusions, then edit a component on the timeline and export HTML, React, Vue or CSS. The last draft stays in this browser when storage is available. Save JSON to move between devices.
-
-**Already installed?** Use the versioned installer below with `--upgrade` for a backup and local edit checks.
-
-[Integration](COMPONENTS.md) · [Coverage](MATRIX.md) · [Screenshots](https://yezhilei.github.io/prism-ui-skill/review/) · [DeepSeek, Doubao & TRAE](https://yezhilei.github.io/prism-ui-skill/cn/) · [Try the lens](https://yezhilei.github.io/prism-ui-skill/#demo-32)
+~~~
 
 ### Choose your tool
 
@@ -31,14 +25,14 @@ The local rules match 16 project types and six design systems. Check the exclusi
 Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `deepseek`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.8.1.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui codex
 ```
 
 Already installed in this project? Append --upgrade to the command above. The installer backs up unmodified official versions in the project root and refuses to overwrite edits. Add --dry-run to preview the changes.
 
 ### Manual alternative
 
-[Download v1.8.1](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.8.1.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.9.0](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.9.0.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 

@@ -1,0 +1,1335 @@
+{
+  "summary": {
+    "version": "1.8.1",
+    "stage": "baseline",
+    "pass": 19,
+    "total": 44,
+    "checks": 66,
+    "misses": 31,
+    "groups": {
+      "correction": {
+        "pass": 1,
+        "total": 7
+      },
+      "roles": {
+        "pass": 0,
+        "total": 6
+      },
+      "negation": {
+        "pass": 7,
+        "total": 8
+      },
+      "timing": {
+        "pass": 3,
+        "total": 8
+      },
+      "conflict": {
+        "pass": 4,
+        "total": 4
+      },
+      "neutral": {
+        "pass": 4,
+        "total": 4
+      },
+      "date": {
+        "pass": 0,
+        "total": 3
+      },
+      "ranking": {
+        "pass": 0,
+        "total": 4
+      }
+    }
+  },
+  "casesHash": "88DFB136D73571AC3B5ABD778F8B0D764F2576F82FC2F0C38FA175CACDCA188C",
+  "testHash": "C43CE12E8486A8AF74F1F8196FD8B0255B05DE2383951DAE3F3AD10C2CE23A14",
+  "sourceHash": "708527E51BA8247A6B1AB8A0FAE2394C882754543BA60B8E79AAADB3DDEA03CB",
+  "node": "v24.21.0",
+  "rows": [
+    {
+      "id": 1,
+      "group": "correction",
+      "lang": "zh",
+      "brief": "最初想做紫色，后来定了，主色改成深蓝。",
+      "expected": {
+        "palette": 5
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 2,
+      "group": "correction",
+      "lang": "en",
+      "brief": "The mockup used a carousel. Replace the carousel with a lightbox.",
+      "expected": {
+        "component": 3
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 3,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 3,
+      "group": "correction",
+      "lang": "zh",
+      "brief": "把原先的 3D 通行证换成收藏按钮。",
+      "expected": {
+        "component": 2
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 0,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "component"
+      ],
+      "ok": false
+    },
+    {
+      "id": 4,
+      "group": "correction",
+      "lang": "en",
+      "brief": "I asked for mint earlier. Actually, use amber as the primary color.",
+      "expected": {
+        "palette": 2
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 1,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 5,
+      "group": "correction",
+      "lang": "zh",
+      "brief": "原来要 purple，现在主色换成 pink。",
+      "expected": {
+        "palette": 3
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 6,
+      "group": "correction",
+      "lang": "en",
+      "brief": "Use a dock. On second thought, switch to a carousel.",
+      "expected": {
+        "component": 4
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "component"
+      ],
+      "ok": false
+    },
+    {
+      "id": 7,
+      "group": "correction",
+      "lang": "zh",
+      "brief": "过渡动画原来是 180 毫秒，改成 0.45 秒。",
+      "expected": {
+        "duration": 450
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 180,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "duration"
+      ],
+      "ok": false
+    },
+    {
+      "id": 8,
+      "group": "roles",
+      "lang": "en",
+      "brief": "A store with a navy primary color and green for success only.",
+      "expected": {
+        "palette": 5,
+        "successPalette": 1
+      },
+      "actual": {
+        "name": "Retail",
+        "component": 2,
+        "palette": 1,
+        "successPalette": "(missing)",
+        "duration": 360,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette",
+        "successPalette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 9,
+      "group": "roles",
+      "lang": "zh",
+      "brief": "成功提示单独用绿色，主色用橙色。",
+      "expected": {
+        "palette": 2,
+        "successPalette": 1
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 1,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette",
+        "successPalette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 10,
+      "group": "roles",
+      "lang": "zh",
+      "brief": "主色用 navy，success 状态用 mint。",
+      "expected": {
+        "palette": 5,
+        "successPalette": 1
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 1,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette",
+        "successPalette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 11,
+      "group": "roles",
+      "lang": "en",
+      "brief": "Make successful saves pink. The main theme should stay monochrome.",
+      "expected": {
+        "palette": 4,
+        "successPalette": 3
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 3,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette",
+        "successPalette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 12,
+      "group": "roles",
+      "lang": "zh",
+      "brief": "整个界面用黑白配色，只有保存成功时才显示紫色。",
+      "expected": {
+        "palette": 4,
+        "successPalette": 0
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "palette",
+        "successPalette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 13,
+      "group": "roles",
+      "lang": "en",
+      "brief": "Use purple as the primary color. Use teal for the success message.",
+      "expected": {
+        "palette": 0,
+        "successPalette": 1
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "successPalette"
+      ],
+      "ok": false
+    },
+    {
+      "id": 14,
+      "group": "negation",
+      "lang": "zh",
+      "brief": "我不做酒店预订，只做新闻。",
+      "expected": {
+        "name": "新闻|编辑出版"
+      },
+      "actual": {
+        "name": "旅行预订",
+        "component": 4,
+        "palette": 2,
+        "successPalette": "(missing)",
+        "duration": 480,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "name"
+      ],
+      "ok": false
+    },
+    {
+      "id": 15,
+      "group": "negation",
+      "lang": "en",
+      "brief": "This is a wiki, not a portfolio or a gallery.",
+      "expected": {
+        "name": "Knowledge base",
+        "notComponent": 3
+      },
+      "actual": {
+        "name": "Knowledge base",
+        "component": 1,
+        "palette": 4,
+        "successPalette": "(missing)",
+        "duration": 200,
+        "conflict": false,
+        "excluded": {
+          "components": [
+            3
+          ],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 16,
+      "group": "negation",
+      "lang": "zh",
+      "brief": "不要轮播、画廊或导航，我只要点赞。",
+      "expected": {
+        "component": 2,
+        "blockedC": [
+          4,
+          3,
+          1
+        ]
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 2,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [
+            1,
+            3,
+            4
+          ],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 17,
+      "group": "negation",
+      "lang": "en",
+      "brief": "No purple or green, please. Stick with rose.",
+      "expected": {
+        "palette": 3,
+        "blockedP": [
+          0,
+          1
+        ]
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 3,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": [
+            0,
+            1
+          ]
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 18,
+      "group": "negation",
+      "lang": "zh",
+      "brief": "别用 3D，别用 carousel，保留 dock。",
+      "expected": {
+        "component": 1,
+        "blockedC": [
+          0,
+          4
+        ]
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [
+            0,
+            4
+          ],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 19,
+      "group": "negation",
+      "lang": "en",
+      "brief": "Keep transitions at 220ms but disable the carousel.",
+      "expected": {
+        "duration": 220,
+        "still": false,
+        "blockedC": [
+          4
+        ]
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 220,
+        "conflict": false,
+        "excluded": {
+          "components": [
+            4
+          ],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 20,
+      "group": "negation",
+      "lang": "zh",
+      "brief": "禁止所有动画，哪怕设计稿写着过渡 300 毫秒。",
+      "expected": {
+        "duration": 0,
+        "still": true
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 0,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": true,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 21,
+      "group": "negation",
+      "lang": "en",
+      "brief": "Without any motion, show the navigation.",
+      "expected": {
+        "component": 1,
+        "still": true,
+        "duration": 0
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 0,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": true,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 22,
+      "group": "timing",
+      "lang": "zh",
+      "brief": "短信验证码 60 秒后允许重新发送，按钮动画为 260 毫秒。",
+      "expected": {
+        "duration": 260
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 4000,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "duration"
+      ],
+      "ok": false
+    },
+    {
+      "id": 23,
+      "group": "timing",
+      "lang": "en",
+      "brief": "Refresh the dashboard every 2 seconds. Set the fade animation to 360ms.",
+      "expected": {
+        "duration": 360
+      },
+      "actual": {
+        "name": "Finance",
+        "component": 1,
+        "palette": 1,
+        "successPalette": "(missing)",
+        "duration": 360,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 24,
+      "group": "timing",
+      "lang": "zh",
+      "brief": "查询超时 3s，切换动画 180ms。",
+      "expected": {
+        "duration": 180
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 3000,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "duration"
+      ],
+      "ok": false
+    },
+    {
+      "id": 25,
+      "group": "timing",
+      "lang": "en",
+      "brief": "The API timeout is 1.5s. Leave motion at its default.",
+      "expected": {
+        "notDuration": 1500
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 1500,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "notDuration"
+      ],
+      "ok": false
+    },
+    {
+      "id": 26,
+      "group": "timing",
+      "lang": "zh",
+      "brief": "订单支付倒计时 30 秒，界面沿用默认动效时长。",
+      "expected": {
+        "notDuration": 4000
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 4000,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "notDuration"
+      ],
+      "ok": false
+    },
+    {
+      "id": 27,
+      "group": "timing",
+      "lang": "en",
+      "brief": "Animate the save button over 0.65s. Session expires after 900s.",
+      "expected": {
+        "duration": 650
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 2,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 650,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 28,
+      "group": "timing",
+      "lang": "zh",
+      "brief": "淡入动效持续 0.32 秒，成功提示停留 2 秒。",
+      "expected": {
+        "duration": 320
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 29,
+      "group": "timing",
+      "lang": "en",
+      "brief": "A 0s network retry delay, with a 240ms slide animation.",
+      "expected": {
+        "duration": 240,
+        "still": false
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 0,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": true,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "duration",
+        "still"
+      ],
+      "ok": false
+    },
+    {
+      "id": 30,
+      "group": "conflict",
+      "lang": "en",
+      "brief": "Exclude 3D and navigation and favorite and gallery and carousel.",
+      "expected": {
+        "conflict": true,
+        "component": null
+      },
+      "actual": {
+        "name": "General layout",
+        "component": null,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": true,
+        "excluded": {
+          "components": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 31,
+      "group": "conflict",
+      "lang": "zh",
+      "brief": "禁用紫色、绿色、橙色、粉色、黑白和深蓝。",
+      "expected": {
+        "conflict": true,
+        "palette": null
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": null,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": true,
+        "excluded": {
+          "components": [],
+          "palettes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 32,
+      "group": "conflict",
+      "lang": "zh",
+      "brief": "不要 3D、导航、收藏和画廊，只用轮播。",
+      "expected": {
+        "conflict": false,
+        "component": 4
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 4,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 33,
+      "group": "conflict",
+      "lang": "en",
+      "brief": "No green, no pink, no monochrome, no navy, no amber. Purple is fine.",
+      "expected": {
+        "conflict": false,
+        "palette": 0
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 34,
+      "group": "neutral",
+      "lang": "en",
+      "brief": "A quiet screen with generous margins.",
+      "expected": {
+        "name": "General layout"
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 35,
+      "group": "neutral",
+      "lang": "zh",
+      "brief": "页面四周留白，正文尽量清晰。",
+      "expected": {
+        "name": "通用布局"
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 36,
+      "group": "neutral",
+      "lang": "en",
+      "brief": "Restore the existing border radius.",
+      "expected": {
+        "name": "General layout"
+      },
+      "actual": {
+        "name": "General layout",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 37,
+      "group": "neutral",
+      "lang": "zh",
+      "brief": "只改字号，不要做成电商商城。",
+      "expected": {
+        "name": "通用布局"
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [],
+      "ok": true
+    },
+    {
+      "id": 38,
+      "group": "date",
+      "lang": "zh",
+      "brief": "理发店预约服务，选日期时请调起系统原生日期选择器。",
+      "expected": {
+        "control": "date"
+      },
+      "actual": {
+        "name": "预约服务",
+        "component": 1,
+        "palette": 1,
+        "successPalette": "(missing)",
+        "duration": 220,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "control"
+      ],
+      "ok": false
+    },
+    {
+      "id": 39,
+      "group": "date",
+      "lang": "en",
+      "brief": "Choose a date with the native browser date picker for salon appointments.",
+      "expected": {
+        "control": "date"
+      },
+      "actual": {
+        "name": "Appointments",
+        "component": 1,
+        "palette": 1,
+        "successPalette": "(missing)",
+        "duration": 220,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "control"
+      ],
+      "ok": false
+    },
+    {
+      "id": 40,
+      "group": "date",
+      "lang": "zh",
+      "brief": "入住日期用原生 input type=date，别用轮播。",
+      "expected": {
+        "control": "date",
+        "notComponent": 4
+      },
+      "actual": {
+        "name": "通用布局",
+        "component": 1,
+        "palette": 0,
+        "successPalette": "(missing)",
+        "duration": 320,
+        "conflict": false,
+        "excluded": {
+          "components": [
+            4
+          ],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "control"
+      ],
+      "ok": false
+    },
+    {
+      "id": 41,
+      "group": "ranking",
+      "lang": "en",
+      "brief": "Build both a travel booking screen and a finance dashboard. Both tasks matter.",
+      "expected": {
+        "containsTasks": [
+          "Travel",
+          "Finance"
+        ]
+      },
+      "actual": {
+        "name": "Travel",
+        "component": 4,
+        "palette": 2,
+        "successPalette": "(missing)",
+        "duration": 480,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "containsTasks"
+      ],
+      "ok": false
+    },
+    {
+      "id": 42,
+      "group": "ranking",
+      "lang": "zh",
+      "brief": "两个入口同等重要，一个是学生课程学习，一个是医院挂号。",
+      "expected": {
+        "containsTasks": [
+          "Learning",
+          "Healthcare"
+        ]
+      },
+      "actual": {
+        "name": "在线教育",
+        "component": 4,
+        "palette": 2,
+        "successPalette": "(missing)",
+        "duration": 420,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "containsTasks"
+      ],
+      "ok": false
+    },
+    {
+      "id": 43,
+      "group": "ranking",
+      "lang": "zh",
+      "brief": "需要 restaurant 点餐，也需要团队协作看板，各占一半。",
+      "expected": {
+        "containsTasks": [
+          "Dining",
+          "Workspace"
+        ]
+      },
+      "actual": {
+        "name": "餐饮点单",
+        "component": 2,
+        "palette": 2,
+        "successPalette": "(missing)",
+        "duration": 260,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "containsTasks"
+      ],
+      "ok": false
+    },
+    {
+      "id": 44,
+      "group": "ranking",
+      "lang": "en",
+      "brief": "Design a legal services page for a law firm.",
+      "expected": {
+        "name": "Professional services",
+        "containsTasks": [
+          "Professional services"
+        ]
+      },
+      "actual": {
+        "name": "Professional services",
+        "component": 1,
+        "palette": 5,
+        "successPalette": "(missing)",
+        "duration": 240,
+        "conflict": false,
+        "excluded": {
+          "components": [],
+          "palettes": []
+        },
+        "still": false,
+        "control": "(missing)",
+        "topTasks": "(missing)"
+      },
+      "failed": [
+        "containsTasks"
+      ],
+      "ok": false
+    }
+  ]
+}

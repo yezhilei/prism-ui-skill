@@ -106,7 +106,7 @@ function validate(obj) {
     obj.version !== 1 ||
     !num(obj.component, 0, 4) ||
     !num(obj.palette, 0, colors.length - 1) ||
-    !num(obj.duration, 100, 4000) ||
+    !num(obj.duration, 1, 4000) ||
     !num(obj.ease, 0, 3) ||
     typeof obj.still !== 'boolean' ||
     !Array.isArray(obj.frames) ||
@@ -314,7 +314,8 @@ function graph(keep = false) {
     hi = Math.max(...fs.map((f) => f[layer]))
   const y = (v) => (hi === lo ? 42 : 65 - (46 * (v - lo)) / (hi - lo))
   let path = ''
-  for (let u = 0; u <= 200; u++) path += (u ? 'L' : 'M') + u * 3 + ' ' + y(sample(u / 2, layer)).toFixed(2)
+  for (let u = 0; u <= 200; u++)
+    path += (u ? 'L' : 'M') + u * 3 + ' ' + y(sample(u / 2, layer)).toFixed(2)
   $('line').setAttribute('d', path)
   $('area').setAttribute('d', path + 'L600 84H0Z')
   if (!keep) {
@@ -513,7 +514,7 @@ $('undo').onclick = () => restore(past, future)
 $('redo').onclick = () => restore(future, past)
 $('duration').onchange = (e) =>
   change(() => {
-    model.duration = clamp(Math.round(+e.target.value || model.duration), 100, 4000)
+    model.duration = clamp(Math.round(+e.target.value || model.duration), 1, 4000)
   })
 $('ease').onchange = (e) =>
   change(() => {
@@ -558,7 +559,7 @@ function planText(p) {
     p.name + ' · ' + p.system,
     p.reason,
     p.constraint,
-    tr(titles[p.component]) + ' · ' + p.duration + ' ms',
+    (p.control === 'date' ? p.componentName : tr(titles[p.component])) + ' · ' + p.duration + ' ms',
     colors[p.palette].join(' / '),
     t('Reference #', '参考示例 #') + p.demo,
   ].join('\n')
@@ -588,7 +589,15 @@ function recommend() {
   }
   line('h3', p.name + ' · ' + p.system)
   if (p.conflict) {
-    line('p', p.constraint)
+    line(
+      'p',
+      p.constraint +
+        ' ' +
+        p.trace
+          .filter((r) => r.hard)
+          .map((r) => r.source)
+          .join(' · '),
+    )
     return
   }
   const exclusions = [
@@ -602,7 +611,7 @@ function recommend() {
     'p',
     p.intent +
       ' · ' +
-      tr(titles[p.component]) +
+      (p.control === 'date' ? p.componentName : tr(titles[p.component])) +
       ' / ' +
       tr(tones[p.palette]) +
       ' / ' +
@@ -617,6 +626,14 @@ function recommend() {
     sw.append(chip)
   }
   if (p.alternative && p.alternative !== p.system) line('p', t('Also consider ', '备选 ') + p.alternative)
+  if (p.control === 'date') {
+    const date = line('input', '')
+    date.type = 'date'
+    date.setAttribute('aria-label', p.componentName)
+    const page = line('a', t('Open booking designs', '打开预订方案'))
+    page.href = 'design.html?lang=' + lang + '&scene=stay'
+    return
+  }
   const apply = line('button', t('Apply & preview', '应用并预览'))
   apply.className = 'primary'
   apply.type = 'button'
@@ -678,7 +695,7 @@ const notice =
 function fileText(i) {
   const data = JSON.stringify(config()),
     fn = mountPrism.toString(),
-    license = 'Prism UI v1.8.1 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
+    license = 'Prism UI v1.9.0 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
   if (i === 0)
     return (
       '<!doctype html><html lang="' +
@@ -862,6 +879,15 @@ $('lang').onclick = () => {
   button(document.querySelector('.formats'), s, () => showFile(i)),
 )
 loadDraft()
+if (query.has('component') && query.has('ms')) {
+  const ms = Number(query.get('ms')),
+    ink = Number(query.get('ink'))
+  if (Number.isInteger(ms) && ms >= 0 && ms <= 4000) {
+    model.still = ms === 0
+    model.duration = ms || 300
+  }
+  if (Number.isInteger(ink) && colors[ink]) model.palette = ink
+}
 render()
 if (query.get('brief') === '1') {
   // 官网入口只打开一次推荐窗口，刷新后可直接继续编辑草稿。

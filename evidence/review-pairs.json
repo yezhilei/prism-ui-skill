@@ -1,0 +1,1466 @@
+{
+  "scenes": {
+    "method": "number of different fields",
+    "fields": [
+      "type",
+      "domain",
+      "audience",
+      "action",
+      "fields",
+      "priority",
+      "recovery"
+    ],
+    "nearest": [
+      {
+        "a": [
+          "dental",
+          "洁牙预约",
+          "Dental visit"
+        ],
+        "b": [
+          "clinic",
+          "门诊挂号",
+          "Clinic booking"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "选诊室",
+              "Choose clinic"
+            ],
+            [
+              "选科室",
+              "Choose department"
+            ]
+          ],
+          "fields": [
+            [
+              "东区 / 西区 · 预约日期 · 时段 · 服务",
+              "East / West · Day · Slot · Service"
+            ],
+            [
+              "眼科 / 骨科 · 预约日期 · 时段 · 服务",
+              "Eye / Bone · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "预约前核对诊室地址",
+              "Match the dental office address"
+            ],
+            [
+              "核对科室及出诊日期",
+              "Check department and clinic day"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "salon",
+          "美发预约",
+          "Hair salon"
+        ],
+        "b": [
+          "clinic",
+          "门诊挂号",
+          "Clinic booking"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "约发型师",
+              "Book stylist"
+            ],
+            [
+              "选科室",
+              "Choose department"
+            ]
+          ],
+          "fields": [
+            [
+              "陶然 / 青禾 · 预约日期 · 时段 · 服务",
+              "Tao / Qing · Day · Slot · Service"
+            ],
+            [
+              "眼科 / 骨科 · 预约日期 · 时段 · 服务",
+              "Eye / Bone · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "显示造型师的下一个空档",
+              "Show the stylist’s next opening"
+            ],
+            [
+              "核对科室及出诊日期",
+              "Check department and clinic day"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "salon",
+          "美发预约",
+          "Hair salon"
+        ],
+        "b": [
+          "dental",
+          "洁牙预约",
+          "Dental visit"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "约发型师",
+              "Book stylist"
+            ],
+            [
+              "选诊室",
+              "Choose clinic"
+            ]
+          ],
+          "fields": [
+            [
+              "陶然 / 青禾 · 预约日期 · 时段 · 服务",
+              "Tao / Qing · Day · Slot · Service"
+            ],
+            [
+              "东区 / 西区 · 预约日期 · 时段 · 服务",
+              "East / West · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "显示造型师的下一个空档",
+              "Show the stylist’s next opening"
+            ],
+            [
+              "预约前核对诊室地址",
+              "Match the dental office address"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "court",
+          "球场预定",
+          "Court reservation"
+        ],
+        "b": [
+          "clinic",
+          "门诊挂号",
+          "Clinic booking"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "订场地",
+              "Reserve court"
+            ],
+            [
+              "选科室",
+              "Choose department"
+            ]
+          ],
+          "fields": [
+            [
+              "网球 / 壁球 · 预约日期 · 时段 · 服务",
+              "Tennis / Squash · Day · Slot · Service"
+            ],
+            [
+              "眼科 / 骨科 · 预约日期 · 时段 · 服务",
+              "Eye / Bone · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "对照场地类型和使用时段",
+              "Match court type and duration"
+            ],
+            [
+              "核对科室及出诊日期",
+              "Check department and clinic day"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "court",
+          "球场预定",
+          "Court reservation"
+        ],
+        "b": [
+          "dental",
+          "洁牙预约",
+          "Dental visit"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "订场地",
+              "Reserve court"
+            ],
+            [
+              "选诊室",
+              "Choose clinic"
+            ]
+          ],
+          "fields": [
+            [
+              "网球 / 壁球 · 预约日期 · 时段 · 服务",
+              "Tennis / Squash · Day · Slot · Service"
+            ],
+            [
+              "东区 / 西区 · 预约日期 · 时段 · 服务",
+              "East / West · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "对照场地类型和使用时段",
+              "Match court type and duration"
+            ],
+            [
+              "预约前核对诊室地址",
+              "Match the dental office address"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "court",
+          "球场预定",
+          "Court reservation"
+        ],
+        "b": [
+          "salon",
+          "美发预约",
+          "Hair salon"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "订场地",
+              "Reserve court"
+            ],
+            [
+              "约发型师",
+              "Book stylist"
+            ]
+          ],
+          "fields": [
+            [
+              "网球 / 壁球 · 预约日期 · 时段 · 服务",
+              "Tennis / Squash · Day · Slot · Service"
+            ],
+            [
+              "陶然 / 青禾 · 预约日期 · 时段 · 服务",
+              "Tao / Qing · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "对照场地类型和使用时段",
+              "Match court type and duration"
+            ],
+            [
+              "显示造型师的下一个空档",
+              "Show the stylist’s next opening"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "repair",
+          "上门维修",
+          "Home repair"
+        ],
+        "b": [
+          "clinic",
+          "门诊挂号",
+          "Clinic booking"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "约师傅",
+              "Book service"
+            ],
+            [
+              "选科室",
+              "Choose department"
+            ]
+          ],
+          "fields": [
+            [
+              "水管 / 门锁 · 预约日期 · 时段 · 服务",
+              "Plumbing / Lock · Day · Slot · Service"
+            ],
+            [
+              "眼科 / 骨科 · 预约日期 · 时段 · 服务",
+              "Eye / Bone · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "标明师傅到达的时间窗",
+              "Show the arrival window"
+            ],
+            [
+              "核对科室及出诊日期",
+              "Check department and clinic day"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "repair",
+          "上门维修",
+          "Home repair"
+        ],
+        "b": [
+          "dental",
+          "洁牙预约",
+          "Dental visit"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "约师傅",
+              "Book service"
+            ],
+            [
+              "选诊室",
+              "Choose clinic"
+            ]
+          ],
+          "fields": [
+            [
+              "水管 / 门锁 · 预约日期 · 时段 · 服务",
+              "Plumbing / Lock · Day · Slot · Service"
+            ],
+            [
+              "东区 / 西区 · 预约日期 · 时段 · 服务",
+              "East / West · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "标明师傅到达的时间窗",
+              "Show the arrival window"
+            ],
+            [
+              "预约前核对诊室地址",
+              "Match the dental office address"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "repair",
+          "上门维修",
+          "Home repair"
+        ],
+        "b": [
+          "salon",
+          "美发预约",
+          "Hair salon"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "约师傅",
+              "Book service"
+            ],
+            [
+              "约发型师",
+              "Book stylist"
+            ]
+          ],
+          "fields": [
+            [
+              "水管 / 门锁 · 预约日期 · 时段 · 服务",
+              "Plumbing / Lock · Day · Slot · Service"
+            ],
+            [
+              "陶然 / 青禾 · 预约日期 · 时段 · 服务",
+              "Tao / Qing · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "标明师傅到达的时间窗",
+              "Show the arrival window"
+            ],
+            [
+              "显示造型师的下一个空档",
+              "Show the stylist’s next opening"
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "repair",
+          "上门维修",
+          "Home repair"
+        ],
+        "b": [
+          "court",
+          "球场预定",
+          "Court reservation"
+        ],
+        "distance": 3,
+        "differences": {
+          "action": [
+            [
+              "约师傅",
+              "Book service"
+            ],
+            [
+              "订场地",
+              "Reserve court"
+            ]
+          ],
+          "fields": [
+            [
+              "水管 / 门锁 · 预约日期 · 时段 · 服务",
+              "Plumbing / Lock · Day · Slot · Service"
+            ],
+            [
+              "网球 / 壁球 · 预约日期 · 时段 · 服务",
+              "Tennis / Squash · Day · Slot · Service"
+            ]
+          ],
+          "priority": [
+            [
+              "标明师傅到达的时间窗",
+              "Show the arrival window"
+            ],
+            [
+              "对照场地类型和使用时段",
+              "Match court type and duration"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "styles": {
+    "method": "number of different fields",
+    "fields": [
+      "grid",
+      "image",
+      "control",
+      "hierarchy",
+      "accent",
+      "gap",
+      "scale",
+      "weight"
+    ],
+    "nearest": [
+      {
+        "a": [
+          "S18",
+          "脚注手册",
+          "Footnotes"
+        ],
+        "b": [
+          "S0",
+          "林间手记",
+          "Field notes"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "引用",
+              "Citation"
+            ],
+            [
+              "晚数",
+              "Nights"
+            ]
+          ],
+          "accent": [
+            [
+              "标签小字",
+              "Caption"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            26,
+            30
+          ]
+        }
+      },
+      {
+        "a": [
+          "S19",
+          "市民指引",
+          "Wayfinding"
+        ],
+        "b": [
+          "S1",
+          "旅摄影集",
+          "Travel folio"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "窗口",
+              "Counter"
+            ],
+            [
+              "地点",
+              "Place"
+            ]
+          ],
+          "accent": [
+            [
+              "标签小字",
+              "Caption"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            27,
+            31
+          ]
+        }
+      },
+      {
+        "a": [
+          "S20",
+          "车站时牌",
+          "Departures"
+        ],
+        "b": [
+          "S2",
+          "明细账",
+          "Ledger"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "站台",
+              "Platform"
+            ],
+            [
+              "合计",
+              "Total"
+            ]
+          ],
+          "accent": [
+            [
+              "标签小字",
+              "Caption"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            28,
+            32
+          ]
+        }
+      },
+      {
+        "a": [
+          "S21",
+          "批次追踪",
+          "Batch"
+        ],
+        "b": [
+          "S3",
+          "分时刻度",
+          "Time slots"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "批号",
+              "Batch"
+            ],
+            [
+              "时段",
+              "Time"
+            ]
+          ],
+          "accent": [
+            [
+              "标签小字",
+              "Caption"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            29,
+            33
+          ]
+        }
+      },
+      {
+        "a": [
+          "S22",
+          "课堂练习",
+          "Lesson"
+        ],
+        "b": [
+          "S4",
+          "烘焙标签",
+          "Roast label"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "章节",
+              "Chapter"
+            ],
+            [
+              "产地",
+              "Origin"
+            ]
+          ],
+          "accent": [
+            [
+              "标签小字",
+              "Caption"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            30,
+            34
+          ]
+        }
+      },
+      {
+        "a": [
+          "S23",
+          "对比条形标尺",
+          "Comparison"
+        ],
+        "b": [
+          "S5",
+          "剧院席位",
+          "Theatre map"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "差额",
+              "Difference"
+            ],
+            [
+              "座位",
+              "Seat"
+            ]
+          ],
+          "accent": [
+            [
+              "标签小字",
+              "Caption"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            31,
+            35
+          ]
+        }
+      },
+      {
+        "a": [
+          "S36",
+          "黑匣剧场",
+          "Black box"
+        ],
+        "b": [
+          "S0",
+          "林间手记",
+          "Field notes"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "场次",
+              "Show"
+            ],
+            [
+              "晚数",
+              "Nights"
+            ]
+          ],
+          "accent": [
+            [
+              "紧凑行距",
+              "Tight lines"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            25,
+            30
+          ]
+        }
+      },
+      {
+        "a": [
+          "S36",
+          "黑匣剧场",
+          "Black box"
+        ],
+        "b": [
+          "S18",
+          "脚注手册",
+          "Footnotes"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "场次",
+              "Show"
+            ],
+            [
+              "引用",
+              "Citation"
+            ]
+          ],
+          "accent": [
+            [
+              "紧凑行距",
+              "Tight lines"
+            ],
+            [
+              "标签小字",
+              "Caption"
+            ]
+          ],
+          "scale": [
+            25,
+            26
+          ]
+        }
+      },
+      {
+        "a": [
+          "S37",
+          "食谱卡片",
+          "Recipe"
+        ],
+        "b": [
+          "S1",
+          "旅摄影集",
+          "Travel folio"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "份量",
+              "Portions"
+            ],
+            [
+              "地点",
+              "Place"
+            ]
+          ],
+          "accent": [
+            [
+              "紧凑行距",
+              "Tight lines"
+            ],
+            [
+              "细衬线",
+              "Fine serif"
+            ]
+          ],
+          "scale": [
+            26,
+            31
+          ]
+        }
+      },
+      {
+        "a": [
+          "S37",
+          "食谱卡片",
+          "Recipe"
+        ],
+        "b": [
+          "S19",
+          "市民指引",
+          "Wayfinding"
+        ],
+        "distance": 3,
+        "differences": {
+          "hierarchy": [
+            [
+              "份量",
+              "Portions"
+            ],
+            [
+              "窗口",
+              "Counter"
+            ]
+          ],
+          "accent": [
+            [
+              "紧凑行距",
+              "Tight lines"
+            ],
+            [
+              "标签小字",
+              "Caption"
+            ]
+          ],
+          "scale": [
+            26,
+            27
+          ]
+        }
+      }
+    ]
+  },
+  "palettes": {
+    "method": "Euclidean RGB distance, background and primary",
+    "fields": [
+      "bg",
+      "primary",
+      "focus",
+      "success",
+      "warning",
+      "danger",
+      "text"
+    ],
+    "nearest": [
+      {
+        "a": [
+          "P44",
+          "冰川煤墨",
+          "Ice Carbon"
+        ],
+        "b": [
+          "P14",
+          "玉版煤墨",
+          "Jade Carbon"
+        ],
+        "distance": 30.215889859476256,
+        "differences": {
+          "bg": [
+            "#eef4fb",
+            "#eef5ef"
+          ],
+          "primary": [
+            "#5c5c5c",
+            "#4c4c4c"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P74",
+          "瓷白煤墨",
+          "Chalk Carbon"
+        ],
+        "b": [
+          "P72",
+          "瓷白赭石",
+          "Chalk Ochre"
+        ],
+        "distance": 31.3368792319848,
+        "differences": {
+          "primary": [
+            "#414141",
+            "#4a4223"
+          ],
+          "focus": [
+            "#373737",
+            "#60470d"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P58",
+          "水雾青柠",
+          "Mist Lime"
+        ],
+        "b": [
+          "P48",
+          "冰川青柠",
+          "Ice Lime"
+        ],
+        "distance": 31.384709652950434,
+        "differences": {
+          "bg": [
+            "#f0f2f5",
+            "#eef4fb"
+          ],
+          "primary": [
+            "#237914",
+            "#306122"
+          ],
+          "focus": [
+            "#2f5519",
+            "#344f1f"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P74",
+          "瓷白煤墨",
+          "Chalk Carbon"
+        ],
+        "b": [
+          "P14",
+          "玉版煤墨",
+          "Jade Carbon"
+        ],
+        "distance": 31.74901573277509,
+        "differences": {
+          "bg": [
+            "#ffffff",
+            "#eef5ef"
+          ],
+          "primary": [
+            "#414141",
+            "#4c4c4c"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P58",
+          "水雾青柠",
+          "Mist Lime"
+        ],
+        "b": [
+          "P38",
+          "砂岩青柠",
+          "Sand Lime"
+        ],
+        "distance": 32.2335229225724,
+        "differences": {
+          "bg": [
+            "#f0f2f5",
+            "#f5efe7"
+          ],
+          "primary": [
+            "#237914",
+            "#126b02"
+          ],
+          "focus": [
+            "#2f5519",
+            "#21600d"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P44",
+          "冰川煤墨",
+          "Ice Carbon"
+        ],
+        "b": [
+          "P4",
+          "米纸煤墨",
+          "Rice Carbon"
+        ],
+        "distance": 32.63433774416144,
+        "differences": {
+          "bg": [
+            "#eef4fb",
+            "#f8f5ed"
+          ],
+          "primary": [
+            "#5c5c5c",
+            "#6c6c6c"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P51",
+          "水雾瓷青",
+          "Mist Celadon"
+        ],
+        "b": [
+          "P0",
+          "米纸松针",
+          "Rice Fir"
+        ],
+        "distance": 33.19638534539566,
+        "differences": {
+          "bg": [
+            "#f0f2f5",
+            "#f8f5ed"
+          ],
+          "primary": [
+            "#013441",
+            "#174838"
+          ],
+          "focus": [
+            "#195554",
+            "#103b29"
+          ],
+          "success": [
+            "#145632",
+            "#215734"
+          ],
+          "warning": [
+            "#774009",
+            "#874400"
+          ],
+          "danger": [
+            "#9b202a",
+            "#a02724"
+          ],
+          "text": [
+            "#202224",
+            "#142d24"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P64",
+          "茶盏煤墨",
+          "Tea Carbon"
+        ],
+        "b": [
+          "P4",
+          "米纸煤墨",
+          "Rice Carbon"
+        ],
+        "distance": 33.793490497431605,
+        "differences": {
+          "bg": [
+            "#ffefdc",
+            "#f8f5ed"
+          ],
+          "primary": [
+            "#5c5c5c",
+            "#6c6c6c"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P74",
+          "瓷白煤墨",
+          "Chalk Carbon"
+        ],
+        "b": [
+          "P34",
+          "砂岩煤墨",
+          "Sand Carbon"
+        ],
+        "distance": 35.09985754956849,
+        "differences": {
+          "bg": [
+            "#ffffff",
+            "#f5efe7"
+          ],
+          "primary": [
+            "#414141",
+            "#373737"
+          ]
+        }
+      },
+      {
+        "a": [
+          "P54",
+          "水雾煤墨",
+          "Mist Carbon"
+        ],
+        "b": [
+          "P34",
+          "砂岩煤墨",
+          "Sand Carbon"
+        ],
+        "distance": 35.270384177096794,
+        "differences": {
+          "bg": [
+            "#ddf3f8",
+            "#f5efe7"
+          ],
+          "primary": [
+            "#2c2c2c",
+            "#373737"
+          ]
+        }
+      }
+    ]
+  },
+  "fonts": {
+    "method": "number of different fields",
+    "fields": [
+      "title",
+      "body",
+      "num",
+      "sizes",
+      "weights",
+      "leading"
+    ],
+    "nearest": [
+      {
+        "a": [
+          "F1",
+          "Microsoft YaHei × Palatino Linotype / Segoe UI",
+          "Palatino Linotype × Microsoft YaHei / Segoe UI"
+        ],
+        "b": [
+          "F0",
+          "SimSun × Georgia / Segoe UI",
+          "Georgia × SimSun / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Palatino Linotype\",\"Microsoft YaHei\",\"PingFang SC\",\"Microsoft YaHei\",serif",
+            "\"Georgia\",\"SimSun\",\"PingFang SC\",\"Microsoft YaHei\",serif"
+          ],
+          "sizes": [
+            [
+              31,
+              16,
+              24
+            ],
+            [
+              30,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F2",
+          "KaiTi × Cambria / Segoe UI",
+          "Cambria × KaiTi / Segoe UI"
+        ],
+        "b": [
+          "F0",
+          "SimSun × Georgia / Segoe UI",
+          "Georgia × SimSun / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Cambria\",\"KaiTi\",\"PingFang SC\",\"Microsoft YaHei\",serif",
+            "\"Georgia\",\"SimSun\",\"PingFang SC\",\"Microsoft YaHei\",serif"
+          ],
+          "sizes": [
+            [
+              32,
+              16,
+              24
+            ],
+            [
+              30,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F2",
+          "KaiTi × Cambria / Segoe UI",
+          "Cambria × KaiTi / Segoe UI"
+        ],
+        "b": [
+          "F1",
+          "Microsoft YaHei × Palatino Linotype / Segoe UI",
+          "Palatino Linotype × Microsoft YaHei / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Cambria\",\"KaiTi\",\"PingFang SC\",\"Microsoft YaHei\",serif",
+            "\"Palatino Linotype\",\"Microsoft YaHei\",\"PingFang SC\",\"Microsoft YaHei\",serif"
+          ],
+          "sizes": [
+            [
+              32,
+              16,
+              24
+            ],
+            [
+              31,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F3",
+          "FangSong × Times New Roman / Segoe UI",
+          "Times New Roman × FangSong / Segoe UI"
+        ],
+        "b": [
+          "F0",
+          "SimSun × Georgia / Segoe UI",
+          "Georgia × SimSun / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Times New Roman\",\"FangSong\",\"PingFang SC\",\"Microsoft YaHei\",serif",
+            "\"Georgia\",\"SimSun\",\"PingFang SC\",\"Microsoft YaHei\",serif"
+          ],
+          "sizes": [
+            [
+              33,
+              16,
+              24
+            ],
+            [
+              30,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F3",
+          "FangSong × Times New Roman / Segoe UI",
+          "Times New Roman × FangSong / Segoe UI"
+        ],
+        "b": [
+          "F1",
+          "Microsoft YaHei × Palatino Linotype / Segoe UI",
+          "Palatino Linotype × Microsoft YaHei / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Times New Roman\",\"FangSong\",\"PingFang SC\",\"Microsoft YaHei\",serif",
+            "\"Palatino Linotype\",\"Microsoft YaHei\",\"PingFang SC\",\"Microsoft YaHei\",serif"
+          ],
+          "sizes": [
+            [
+              33,
+              16,
+              24
+            ],
+            [
+              31,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F3",
+          "FangSong × Times New Roman / Segoe UI",
+          "Times New Roman × FangSong / Segoe UI"
+        ],
+        "b": [
+          "F2",
+          "KaiTi × Cambria / Segoe UI",
+          "Cambria × KaiTi / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Times New Roman\",\"FangSong\",\"PingFang SC\",\"Microsoft YaHei\",serif",
+            "\"Cambria\",\"KaiTi\",\"PingFang SC\",\"Microsoft YaHei\",serif"
+          ],
+          "sizes": [
+            [
+              33,
+              16,
+              24
+            ],
+            [
+              32,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F5",
+          "SimSun × Trebuchet MS / Segoe UI",
+          "Trebuchet MS × SimSun / Segoe UI"
+        ],
+        "b": [
+          "F4",
+          "DengXian × Arial / Segoe UI",
+          "Arial × DengXian / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Trebuchet MS\",\"SimSun\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
+            "\"Arial\",\"DengXian\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif"
+          ],
+          "sizes": [
+            [
+              35,
+              16,
+              24
+            ],
+            [
+              34,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F6",
+          "Microsoft YaHei × Verdana / Segoe UI",
+          "Verdana × Microsoft YaHei / Segoe UI"
+        ],
+        "b": [
+          "F4",
+          "DengXian × Arial / Segoe UI",
+          "Arial × DengXian / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Verdana\",\"Microsoft YaHei\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
+            "\"Arial\",\"DengXian\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif"
+          ],
+          "sizes": [
+            [
+              36,
+              16,
+              24
+            ],
+            [
+              34,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F6",
+          "Microsoft YaHei × Verdana / Segoe UI",
+          "Verdana × Microsoft YaHei / Segoe UI"
+        ],
+        "b": [
+          "F5",
+          "SimSun × Trebuchet MS / Segoe UI",
+          "Trebuchet MS × SimSun / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Verdana\",\"Microsoft YaHei\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
+            "\"Trebuchet MS\",\"SimSun\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif"
+          ],
+          "sizes": [
+            [
+              36,
+              16,
+              24
+            ],
+            [
+              35,
+              16,
+              24
+            ]
+          ]
+        }
+      },
+      {
+        "a": [
+          "F7",
+          "KaiTi × Garamond / Segoe UI",
+          "Garamond × KaiTi / Segoe UI"
+        ],
+        "b": [
+          "F4",
+          "DengXian × Arial / Segoe UI",
+          "Arial × DengXian / Segoe UI"
+        ],
+        "distance": 2,
+        "differences": {
+          "title": [
+            "\"Garamond\",\"KaiTi\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
+            "\"Arial\",\"DengXian\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif"
+          ],
+          "sizes": [
+            [
+              37,
+              16,
+              24
+            ],
+            [
+              34,
+              16,
+              24
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

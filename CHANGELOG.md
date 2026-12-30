@@ -1,3 +1,10 @@
+# v1.9.0 · Design Intelligence
+
+- Compare three runnable directions and export HTML, tokens, JSON and a managed design record. [中文体验](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html)
+- Respect corrections, role-specific colors and motion bounds. Filter exclusions, explain matches, lock choices and recover drafts. 保留原 47 个示例、5 个工作室组件及原工程格式。
+- [Validation](https://yezhilei.github.io/prism-ui-skill/evidence/) · [Contrast pairs](evidence/contrast.json) · [Download checksums](downloads/checksums-1.9.0.txt)
+- [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.0) · [Design Intelligence](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=en) · [安装与升级](COMPATIBILITY.md)
+
 # v1.8.1 · Motion Studio / 推荐与工程恢复
 
 [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.8.1) · [Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=en) · [中文工作室](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=zh)

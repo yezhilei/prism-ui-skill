@@ -1,14 +1,14 @@
-# Prism UI 1.7 · Install and verify / 安装与验证
+# Prism UI 1.9.0 · Install and verify / 安装与验证
 
 Quick install for a fresh Codex project　`npx skills add yezhilei/prism-ui-skill -a codex`
 
-[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.8.1.zip) · [Checksums](downloads/checksums-1.8.1.txt) · [License scope](NOTICE.md)
+[Choose a tool on the website / 官网选择器](https://yezhilei.github.io/prism-ui-skill/#install) · [Skill ZIP](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.9.0.zip) · [Checksums](downloads/checksums-1.9.0.txt) · [License scope](NOTICE.md)
 
 ## 中文入口 / Chinese clients
 
 [中文安装与测试](cn/README.md) · [交互式指南](https://yezhilei.github.io/prism-ui-skill/cn/) · [同题实测](https://yezhilei.github.io/prism-ui-skill/cn/#results)
 
-Doubao Work takes a [flat ZIP](downloads/prism-ui-doubao-1.8.1.zip), not a CLI target. The personal upload package contains a Chinese entry file and local resources. The official store has separate submission requirements. For regular chat, paste the [Chinese prompt](downloads/prism-ui-zh-1.8.1.txt). Prompt-only runs do not verify skill discovery.
+Doubao Work takes a [flat ZIP](downloads/prism-ui-doubao-1.9.0.zip), not a CLI target. The personal upload package contains a Chinese entry file and local resources. The official store has separate submission requirements. For regular chat, paste the [Chinese prompt](downloads/prism-ui-zh-1.9.0.txt). Prompt-only runs do not verify skill discovery.
 
 ## One command / 一行命令
 
@@ -17,7 +17,7 @@ From the project root with Node.js 22+ and npm, run the command below. Replace t
 在项目根目录运行，把最后一项改为表中对应的工具代号。命令使用官网托管的版本包，不写入项目依赖。Windows PowerShell 如果禁用 ps1 脚本，使用 `npx.cmd` 代替 `npx`。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.8.1.tgz prism-ui gemini
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui gemini
 ```
 
 | Official guide / 官方文档 | Tool key / 代号 | Project path / 项目目录 | Client check / 客户端实测 |

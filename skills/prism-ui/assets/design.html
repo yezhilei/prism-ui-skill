@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prism UI · Design Intelligence</title>
+    <link rel="stylesheet" href="design.css" />
+    <script defer src="composer-rules.js"></script>
+    <script defer src="design-data.js"></script>
+    <script defer src="design-engine.js"></script>
+    <script defer src="design-page.js"></script>
+    <script defer src="design.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32">
+          <path d="M2 28 16 3 19 24Z" fill="#aae6c9" />
+          <path d="M16 3 30 28 19 24Z" fill="#6055ee" />
+          <path d="M2 28 19 24 16 17Z" fill="#1e2134" />
+        </svg>
+        Prism UI
+        <small>/ &nbsp; 1.9</small>
+      </div>
+      <nav>
+        <button id="library"></button>
+        <a id="studio" href="composer.html"></a>
+        <button id="lang"></button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">DESIGN INTELLIGENCE　/　01</div>
+          <h1 id="headline"></h1>
+          <p id="intro"></p>
+        </div>
+        <form autocomplete="off">
+          <textarea autocomplete="off" id="input" maxlength="500" required></textarea>
+          <div class="tools">
+            <select id="sample"></select>
+            <button class="cta" id="go"></button>
+          </div>
+        </form>
+      </section>
+      <section class="meta">
+        <div id="facts"></div>
+        <details id="constraints">
+          <summary id="edit"></summary>
+          <div id="locks"></div>
+          <p id="evidence"></p>
+        </details>
+        <div id="notice" role="status"></div>
+      </section>
+      <div id="switcher"></div>
+      <section id="board"></section>
+      <section id="delivery" hidden>
+        <h2></h2>
+        <p></p>
+        <div id="files"></div>
+        <pre id="doc"></pre>
+      </section>
+      <footer>
+        <a href="design-review.html" id="review">设计对照</a>
+        　Prism UI　 /　 Design Intelligence　 ·　 v1.9.0
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="bar">
+        <strong id="heading"></strong>
+        <button id="close">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

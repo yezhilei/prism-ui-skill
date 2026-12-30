@@ -1,28 +1,22 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-**[v1.8.1 正式版](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.8.1)**　·　[进入动效工作室](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=zh)　·　[体验 47 个交互](https://yezhilei.github.io/prism-ui-skill/#play)　·　[English](README.md)
+## v1.9.0 · 智能设计系统
 
-**写一句需求，拖动关键帧，导出可运行的代码。** Prism UI 是给编程助手用的中英双语设计技能，内置可离线编辑的 5 个交互组件。
+[打开智能设计](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?scene=stay) · [六组视觉对照](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design-review.html) · [中文操作说明](skills/prism-ui/references/zh-CN/intelligence.md) · [实测报告](https://yezhilei.github.io/prism-ui-skill/evidence/index.html) · [English](README.md)
 
-[![Prism UI 动效工作室 · 翻转票卡、拖动关键帧、点击收藏、甩出卡片并导出 React](launch/motion-studio.gif)](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=zh)
+![民宿预订三方案](evidence/preview.jpg)
 
-[试试智能推荐](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=zh&brief=1) · [工作室指南](skills/prism-ui/references/zh-CN/composer.md) · [同题实测](https://yezhilei.github.io/prism-ui-skill/cn/#results) · [更新记录](CHANGELOG.md)
+打开本地 HTML 即可使用，无需安装。先改民宿入住日期，再比较 A 房态、B 房型与 C 价格。点“选定并导出”取得 HTML、DESIGN.md、tokens.css 和 project.json。输入框默认不保存原文，重新打开只恢复设置。浏览器的本地存储策略可能影响恢复。
 
-## 在 Codex 中使用
+100 个双语场景共用 11 组任务控件，另有 60 套风格、100 套配色、50 组字体。所有交易都是示例。字体名称引用系统字体，不捆绑字体文件。组件级 React 和 Vue 导出由 [Motion Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) 提供。
 
-在新项目根目录运行，需要 Node.js 和 npm。核对来源后按提示确认安装。
+[正式版说明](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.0) · [下载校验值](downloads/checksums-1.9.0.txt)
 
-```sh
+### 在新的 Codex 项目中安装
+
+~~~sh
 npx skills add yezhilei/prism-ui-skill -a codex
-```
-
-> $prism-ui 做一个手机商城，收藏按钮用粉色，不要蓝紫，不要 3D，遵循系统的减少动态效果设置。
-
-本地规则覆盖 16 类场景、6 套设计规范。核对排除项后，在时间轴上编辑组件并导出 HTML、React、Vue 或 CSS。浏览器允许存储时自动保留最近的工程，换设备请导出 JSON。
-
-**已经安装过？** 用下方指定版本的安装命令加 `--upgrade`，可备份旧版并检查本地修改。
-
-[国内下载与中文教程](https://yezhilei.github.io/prism-ui-skill/cn/) · [DeepSeek、豆包与 TRAE](cn/README.md) · [中文纯提示词](downloads/prism-ui-zh-1.8.1.txt) · [接入指南](COMPONENTS.md) · [拆解镜头](https://yezhilei.github.io/prism-ui-skill/#demo-32)
+~~~
 
 ### 选择你的开发工具
 
@@ -31,14 +25,14 @@ npx skills add yezhilei/prism-ui-skill -a codex
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`deepseek`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.8.1.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui codex
 ```
 
 已有项目版时，在上面命令末尾加 `--upgrade`。官方旧版会自动备份至项目根目录，已修改的文件保留原样。追加 `--dry-run` 可预览差异。
 
 ### 手动安装（任选其一）
 
-[下载 v1.8.1 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.8.1.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.9.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.9.0.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 

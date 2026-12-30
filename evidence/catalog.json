@@ -1,0 +1,3785 @@
+[
+  {
+    "id": "stay",
+    "lang": 0,
+    "hit": [
+      "湖畔民宿",
+      "民宿"
+    ],
+    "styles": [
+      "S0",
+      "S1",
+      "S2"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "stay",
+    "lang": 1,
+    "hit": [
+      "Lakeside stay",
+      "stay"
+    ],
+    "styles": [
+      "S0",
+      "S1",
+      "S2"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "clinic",
+    "lang": 0,
+    "hit": [
+      "门诊挂号",
+      "挂号"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "clinic",
+    "lang": 1,
+    "hit": [
+      "Clinic booking",
+      "clinic booking",
+      "clinic"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "dental",
+    "lang": 0,
+    "hit": [
+      "洁牙预约"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "dental",
+    "lang": 1,
+    "hit": [
+      "Dental visit",
+      "dental visit",
+      "dental"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "salon",
+    "lang": 0,
+    "hit": [
+      "美发预约"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "salon",
+    "lang": 1,
+    "hit": [
+      "Hair salon",
+      "hair salon",
+      "salon"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "court",
+    "lang": 0,
+    "hit": [
+      "球场预定"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "court",
+    "lang": 1,
+    "hit": [
+      "Court reservation",
+      "court reservation",
+      "court"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "repair",
+    "lang": 0,
+    "hit": [
+      "上门维修"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "repair",
+    "lang": 1,
+    "hit": [
+      "Home repair",
+      "home repair",
+      "repair"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "pet",
+    "lang": 0,
+    "hit": [
+      "宠物护理"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "pet",
+    "lang": 1,
+    "hit": [
+      "Pet care",
+      "pet care",
+      "pet"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "tour",
+    "lang": 0,
+    "hit": [
+      "展览导览"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "tour",
+    "lang": 1,
+    "hit": [
+      "Museum tour",
+      "museum tour",
+      "tour"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "visa",
+    "lang": 0,
+    "hit": [
+      "柜台取号"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "visa",
+    "lang": 1,
+    "hit": [
+      "Service queue",
+      "service queue"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "studio",
+    "lang": 0,
+    "hit": [
+      "录音棚租用"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "studio",
+    "lang": 1,
+    "hit": [
+      "Studio rental",
+      "studio rental",
+      "studio"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "coach",
+    "lang": 0,
+    "hit": [
+      "私教排课"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "coach",
+    "lang": 1,
+    "hit": [
+      "Personal training",
+      "personal training"
+    ],
+    "styles": [
+      "S3",
+      "S7",
+      "S15"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "brew",
+    "lang": 0,
+    "hit": [
+      "手冲咖啡"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "brew",
+    "lang": 1,
+    "hit": [
+      "Filter coffee",
+      "filter coffee"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "grocery",
+    "lang": 0,
+    "hit": [
+      "生鲜配送"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "grocery",
+    "lang": 1,
+    "hit": [
+      "Grocery delivery",
+      "grocery delivery",
+      "grocery"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "floral",
+    "lang": 0,
+    "hit": [
+      "鲜花订购"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "floral",
+    "lang": 1,
+    "hit": [
+      "Bouquet order",
+      "bouquet order"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "book",
+    "lang": 0,
+    "hit": [
+      "独立书店",
+      "书店"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "book",
+    "lang": 1,
+    "hit": [
+      "Bookshop",
+      "bookshop"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "gear",
+    "lang": 0,
+    "hit": [
+      "露营装备",
+      "露营"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "gear",
+    "lang": 1,
+    "hit": [
+      "Camping gear",
+      "camping gear",
+      "gear",
+      "camping"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "print",
+    "lang": 0,
+    "hit": [
+      "艺术微喷"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "print",
+    "lang": 1,
+    "hit": [
+      "Art prints",
+      "art prints",
+      "print"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lunch",
+    "lang": 0,
+    "hit": [
+      "午餐外卖",
+      "外卖"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lunch",
+    "lang": 1,
+    "hit": [
+      "Lunch delivery",
+      "lunch delivery",
+      "lunch"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "merch",
+    "lang": 0,
+    "hit": [
+      "乐队周边"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "merch",
+    "lang": 1,
+    "hit": [
+      "Band merch",
+      "band merch",
+      "merch"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bread",
+    "lang": 0,
+    "hit": [
+      "烘焙预售"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bread",
+    "lang": 1,
+    "hit": [
+      "Bakery preorder",
+      "bakery preorder"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "kit",
+    "lang": 0,
+    "hit": [
+      "电子套件"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "kit",
+    "lang": 1,
+    "hit": [
+      "Electronics kits",
+      "electronics kits",
+      "kit"
+    ],
+    "styles": [
+      "S4",
+      "S8",
+      "S12"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "concert",
+    "lang": 0,
+    "hit": [
+      "音乐会选座"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "concert",
+    "lang": 1,
+    "hit": [
+      "Concert seats",
+      "concert seats",
+      "concert"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "cinema",
+    "lang": 0,
+    "hit": [
+      "影院选座"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "cinema",
+    "lang": 1,
+    "hit": [
+      "Cinema seats",
+      "cinema seats",
+      "cinema"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "rail",
+    "lang": 0,
+    "hit": [
+      "高铁选座"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "rail",
+    "lang": 1,
+    "hit": [
+      "Rail seats",
+      "rail seats",
+      "rail"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "ferry",
+    "lang": 0,
+    "hit": [
+      "渡轮订票"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "ferry",
+    "lang": 1,
+    "hit": [
+      "Ferry pass",
+      "ferry pass",
+      "ferry"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lecture",
+    "lang": 0,
+    "hit": [
+      "讲座报名"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lecture",
+    "lang": 1,
+    "hit": [
+      "Lecture signup",
+      "lecture signup",
+      "lecture"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bus",
+    "lang": 0,
+    "hit": [
+      "机场巴士"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bus",
+    "lang": 1,
+    "hit": [
+      "Airport shuttle",
+      "airport shuttle"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "match",
+    "lang": 0,
+    "hit": [
+      "球赛看台"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "match",
+    "lang": 1,
+    "hit": [
+      "Stadium stands",
+      "stadium stands"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "park",
+    "lang": 0,
+    "hit": [
+      "车位预留"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "park",
+    "lang": 1,
+    "hit": [
+      "Parking space",
+      "parking space"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "desk",
+    "lang": 0,
+    "hit": [
+      "共享工位"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "desk",
+    "lang": 1,
+    "hit": [
+      "Coworking desk",
+      "coworking desk",
+      "desk"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "theatre",
+    "lang": 0,
+    "hit": [
+      "剧场订座"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "theatre",
+    "lang": 1,
+    "hit": [
+      "Theatre tickets",
+      "theatre tickets",
+      "theatre"
+    ],
+    "styles": [
+      "S5",
+      "S13",
+      "S20"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "expense",
+    "lang": 0,
+    "hit": [
+      "费用审批"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "expense",
+    "lang": 1,
+    "hit": [
+      "Expense approval",
+      "expense approval",
+      "expense"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "leave",
+    "lang": 0,
+    "hit": [
+      "假期审核"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "leave",
+    "lang": 1,
+    "hit": [
+      "Leave review",
+      "leave review",
+      "leave"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "invoice",
+    "lang": 0,
+    "hit": [
+      "发票核对"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "invoice",
+    "lang": 1,
+    "hit": [
+      "Invoice matching",
+      "invoice matching",
+      "invoice"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "quality",
+    "lang": 0,
+    "hit": [
+      "出厂质检"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "quality",
+    "lang": 1,
+    "hit": [
+      "Quality inspection",
+      "quality inspection",
+      "quality"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "moderate",
+    "lang": 0,
+    "hit": [
+      "内容审核"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "moderate",
+    "lang": 1,
+    "hit": [
+      "Content review",
+      "content review"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "vendor",
+    "lang": 0,
+    "hit": [
+      "供应商准入"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "vendor",
+    "lang": 1,
+    "hit": [
+      "Vendor review",
+      "vendor review",
+      "vendor"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "hire",
+    "lang": 0,
+    "hit": [
+      "候选人排期"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "hire",
+    "lang": 1,
+    "hit": [
+      "Interview planning",
+      "interview planning"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "asset",
+    "lang": 0,
+    "hit": [
+      "资产盘点"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "asset",
+    "lang": 1,
+    "hit": [
+      "Asset inventory",
+      "asset inventory",
+      "asset"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "release",
+    "lang": 0,
+    "hit": [
+      "版本验收"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "release",
+    "lang": 1,
+    "hit": [
+      "Release review",
+      "release review",
+      "release"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "grant",
+    "lang": 0,
+    "hit": [
+      "项目立项"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "grant",
+    "lang": 1,
+    "hit": [
+      "Grant review",
+      "grant review",
+      "grant"
+    ],
+    "styles": [
+      "S6",
+      "S16",
+      "S21"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "finance",
+    "lang": 0,
+    "hit": [
+      "财务预算",
+      "预算"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "finance",
+    "lang": 1,
+    "hit": [
+      "Finance budget",
+      "finance budget",
+      "finance"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "stock",
+    "lang": 0,
+    "hit": [
+      "仓库补货"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "stock",
+    "lang": 1,
+    "hit": [
+      "Stock planning",
+      "stock planning",
+      "stock"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "solar",
+    "lang": 0,
+    "hit": [
+      "光伏调度"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "solar",
+    "lang": 1,
+    "hit": [
+      "Solar dispatch",
+      "solar dispatch",
+      "solar"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "water",
+    "lang": 0,
+    "hit": [
+      "灌溉配额"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "water",
+    "lang": 1,
+    "hit": [
+      "Irrigation quota",
+      "irrigation quota"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "ads",
+    "lang": 0,
+    "hit": [
+      "广告投放"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "ads",
+    "lang": 1,
+    "hit": [
+      "Ad spend",
+      "ad spend"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "fund",
+    "lang": 0,
+    "hit": [
+      "研究经费"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "fund",
+    "lang": 1,
+    "hit": [
+      "Research funds",
+      "research funds",
+      "fund"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "hours",
+    "lang": 0,
+    "hit": [
+      "工时规划"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "hours",
+    "lang": 1,
+    "hit": [
+      "Workload",
+      "workload"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "cloud",
+    "lang": 0,
+    "hit": [
+      "云端容量"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "cloud",
+    "lang": 1,
+    "hit": [
+      "Cloud storage",
+      "cloud storage",
+      "cloud"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "carbon",
+    "lang": 0,
+    "hit": [
+      "碳排配额"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "carbon",
+    "lang": 1,
+    "hit": [
+      "Carbon quota",
+      "carbon quota",
+      "carbon"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "fleet",
+    "lang": 0,
+    "hit": [
+      "运力调度"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "fleet",
+    "lang": 1,
+    "hit": [
+      "Fleet dispatch",
+      "fleet dispatch",
+      "fleet"
+    ],
+    "styles": [
+      "S9",
+      "S17",
+      "S23"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "news",
+    "lang": 0,
+    "hit": [
+      "新闻简报",
+      "新闻"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "news",
+    "lang": 1,
+    "hit": [
+      "News digest",
+      "news digest",
+      "news"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "guide",
+    "lang": 0,
+    "hit": [
+      "知识库"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "guide",
+    "lang": 1,
+    "hit": [
+      "Knowledge base",
+      "knowledge base"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "law",
+    "lang": 0,
+    "hit": [
+      "律所业务指南",
+      "律所"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "law",
+    "lang": 1,
+    "hit": [
+      "Law firm guides",
+      "law firm guides",
+      "law",
+      "law firm"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "story",
+    "lang": 0,
+    "hit": [
+      "儿童绘本",
+      "绘本"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "story",
+    "lang": 1,
+    "hit": [
+      "Storybook",
+      "storybook"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "recipe",
+    "lang": 0,
+    "hit": [
+      "料理手册"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "recipe",
+    "lang": 1,
+    "hit": [
+      "Recipe bookmark",
+      "recipe bookmark",
+      "recipe"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "photo",
+    "lang": 0,
+    "hit": [
+      "摄影作品集",
+      "摄影"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "photo",
+    "lang": 1,
+    "hit": [
+      "Photo portfolio",
+      "photo portfolio",
+      "photo",
+      "portfolio"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "archive",
+    "lang": 0,
+    "hit": [
+      "地方档案"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "archive",
+    "lang": 1,
+    "hit": [
+      "City archive",
+      "city archive",
+      "archive"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "journal",
+    "lang": 0,
+    "hit": [
+      "期刊检索"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "journal",
+    "lang": 1,
+    "hit": [
+      "Paper index",
+      "paper index"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "trail",
+    "lang": 0,
+    "hit": [
+      "徒步路书",
+      "徒步"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "trail",
+    "lang": 1,
+    "hit": [
+      "Trail notes",
+      "trail notes",
+      "trail"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "manual",
+    "lang": 0,
+    "hit": [
+      "设备手册"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "manual",
+    "lang": 1,
+    "hit": [
+      "Device manual",
+      "device manual",
+      "manual"
+    ],
+    "styles": [
+      "S10",
+      "S18",
+      "S24"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "team",
+    "lang": 0,
+    "hit": [
+      "团队看板"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "team",
+    "lang": 1,
+    "hit": [
+      "Team kanban",
+      "team kanban",
+      "team",
+      "kanban"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "course",
+    "lang": 0,
+    "hit": [
+      "课程学习"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "course",
+    "lang": 1,
+    "hit": [
+      "Course progress",
+      "course progress",
+      "course"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "move",
+    "lang": 0,
+    "hit": [
+      "搬家清单"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "move",
+    "lang": 1,
+    "hit": [
+      "Moving list",
+      "moving list"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "trip",
+    "lang": 0,
+    "hit": [
+      "旅行清单"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "trip",
+    "lang": 1,
+    "hit": [
+      "Travel list",
+      "travel list"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "garden",
+    "lang": 0,
+    "hit": [
+      "园艺养护"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "garden",
+    "lang": 1,
+    "hit": [
+      "Garden tasks",
+      "garden tasks",
+      "garden"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "museum",
+    "lang": 0,
+    "hit": [
+      "藏品入库"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "museum",
+    "lang": 1,
+    "hit": [
+      "Collection intake",
+      "collection intake"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "build",
+    "lang": 0,
+    "hit": [
+      "工地巡检"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "build",
+    "lang": 1,
+    "hit": [
+      "Site inspection",
+      "site inspection"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "event",
+    "lang": 0,
+    "hit": [
+      "活动筹备"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "event",
+    "lang": 1,
+    "hit": [
+      "Event plan",
+      "event plan",
+      "event"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "podcast",
+    "lang": 0,
+    "hit": [
+      "播客制作"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "podcast",
+    "lang": 1,
+    "hit": [
+      "Podcast edit",
+      "podcast edit",
+      "podcast"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "habit",
+    "lang": 0,
+    "hit": [
+      "习惯打卡"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "habit",
+    "lang": 1,
+    "hit": [
+      "Habit tracker",
+      "habit tracker",
+      "habit"
+    ],
+    "styles": [
+      "S11",
+      "S22",
+      "S25"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "road",
+    "lang": 0,
+    "hit": [
+      "道路报修"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "road",
+    "lang": 1,
+    "hit": [
+      "Road issue",
+      "road issue",
+      "road"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "light",
+    "lang": 0,
+    "hit": [
+      "路灯故障"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "light",
+    "lang": 1,
+    "hit": [
+      "Street lights",
+      "street lights",
+      "light"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lost",
+    "lang": 0,
+    "hit": [
+      "失物登记"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lost",
+    "lang": 1,
+    "hit": [
+      "Lost property",
+      "lost property",
+      "lost"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "feedback",
+    "lang": 0,
+    "hit": [
+      "意见征集"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "feedback",
+    "lang": 1,
+    "hit": [
+      "Public feedback",
+      "public feedback",
+      "feedback"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "noise",
+    "lang": 0,
+    "hit": [
+      "噪声反馈"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "noise",
+    "lang": 1,
+    "hit": [
+      "Noise report",
+      "noise report",
+      "noise"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "recycle",
+    "lang": 0,
+    "hit": [
+      "回收报备"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "recycle",
+    "lang": 1,
+    "hit": [
+      "Recycling",
+      "recycling"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "barrier",
+    "lang": 0,
+    "hit": [
+      "无障碍设施"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "barrier",
+    "lang": 1,
+    "hit": [
+      "Access issue",
+      "access issue"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "parcel",
+    "lang": 0,
+    "hit": [
+      "快递异常",
+      "快递"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "parcel",
+    "lang": 1,
+    "hit": [
+      "Parcel claim",
+      "parcel claim",
+      "parcel"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "support",
+    "lang": 0,
+    "hit": [
+      "售后工单",
+      "售后"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "support",
+    "lang": 1,
+    "hit": [
+      "Help ticket",
+      "help ticket"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bug",
+    "lang": 0,
+    "hit": [
+      "缺陷跟踪"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bug",
+    "lang": 1,
+    "hit": [
+      "Bug report",
+      "bug report",
+      "bug"
+    ],
+    "styles": [
+      "S14",
+      "S19",
+      "S26"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "image",
+    "lang": 0,
+    "hit": [
+      "图片压缩"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "image",
+    "lang": 1,
+    "hit": [
+      "Image compression",
+      "image compression",
+      "image"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "video",
+    "lang": 0,
+    "hit": [
+      "视频剪辑"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "video",
+    "lang": 1,
+    "hit": [
+      "Video trim",
+      "video trim",
+      "video"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "sound",
+    "lang": 0,
+    "hit": [
+      "音频淡出"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "sound",
+    "lang": 1,
+    "hit": [
+      "Audio fade",
+      "audio fade"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "map",
+    "lang": 0,
+    "hit": [
+      "地图比例"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "map",
+    "lang": 1,
+    "hit": [
+      "Map scale",
+      "map scale",
+      "map"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "type",
+    "lang": 0,
+    "hit": [
+      "排版试样"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "type",
+    "lang": 1,
+    "hit": [
+      "Type specimen",
+      "type specimen",
+      "type"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bake",
+    "lang": 0,
+    "hit": [
+      "烘焙配比"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bake",
+    "lang": 1,
+    "hit": [
+      "Baking ratio",
+      "baking ratio"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lightmix",
+    "lang": 0,
+    "hit": [
+      "舞台灯光"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "lightmix",
+    "lang": 1,
+    "hit": [
+      "Stage lighting",
+      "stage lighting"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "robot",
+    "lang": 0,
+    "hit": [
+      "机械节拍"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "robot",
+    "lang": 1,
+    "hit": [
+      "Cycle timer",
+      "cycle timer"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "motion",
+    "lang": 0,
+    "hit": [
+      "动效曲线"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "motion",
+    "lang": 1,
+    "hit": [
+      "Motion timing",
+      "motion timing",
+      "motion"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "print3",
+    "lang": 0,
+    "hit": [
+      "打印缩放"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "print3",
+    "lang": 1,
+    "hit": [
+      "Print scale",
+      "print scale"
+    ],
+    "styles": [
+      "S27",
+      "S28",
+      "S29"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "metro",
+    "lang": 0,
+    "hit": [
+      "地铁换乘",
+      "地铁"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "metro",
+    "lang": 1,
+    "hit": [
+      "Metro route",
+      "metro route",
+      "metro"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bike",
+    "lang": 0,
+    "hit": [
+      "骑行路线"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "bike",
+    "lang": 1,
+    "hit": [
+      "Cycle route",
+      "cycle route"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "museumwalk",
+    "lang": 0,
+    "hit": [
+      "博物馆动线"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "museumwalk",
+    "lang": 1,
+    "hit": [
+      "Museum path",
+      "museum path"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "campus",
+    "lang": 0,
+    "hit": [
+      "校园导航"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "campus",
+    "lang": 1,
+    "hit": [
+      "Campus walk",
+      "campus walk",
+      "campus"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "freight",
+    "lang": 0,
+    "hit": [
+      "货运路径"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "freight",
+    "lang": 1,
+    "hit": [
+      "Freight route",
+      "freight route",
+      "freight"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "hike",
+    "lang": 0,
+    "hit": [
+      "登山向导"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "hike",
+    "lang": 1,
+    "hit": [
+      "Mountain route",
+      "mountain route"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "ev",
+    "lang": 0,
+    "hit": [
+      "充电站导航"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "ev",
+    "lang": 1,
+    "hit": [
+      "Charging route",
+      "charging route"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "island",
+    "lang": 0,
+    "hit": [
+      "环岛行程"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "island",
+    "lang": 1,
+    "hit": [
+      "Island itinerary",
+      "island itinerary",
+      "island"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "shopwalk",
+    "lang": 0,
+    "hit": [
+      "商圈导购"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  },
+  {
+    "id": "shopwalk",
+    "lang": 1,
+    "hit": [
+      "Shopping route",
+      "shopping route"
+    ],
+    "styles": [
+      "S30",
+      "S31",
+      "S32"
+    ],
+    "schemes": 3,
+    "blocked": {
+      "components": [],
+      "palettes": []
+    },
+    "valid": true
+  }
+]

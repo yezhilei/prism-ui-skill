@@ -1,0 +1,4 @@
+board scroll / Esc / unmount abort OK
+ambient offscreen pause / resume OK
+point 2 reflow / mouse OK
+{ burst1000ms: 1.3, nextFrameMs: 5.6, final: '$999.00' }

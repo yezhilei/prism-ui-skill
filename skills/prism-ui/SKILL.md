@@ -1,9 +1,13 @@
 ---
 name: prism-ui
-description: Design, build or refine responsive websites, dashboards, product pages, portfolios and interactive web components. Use for frontend layout, gestures, microinteractions, spring physics, page transitions, scroll storytelling and 3D product views. 适用于中文网页设计、移动端布局、交互动效与前端组件开发。Exclude backend-only work, copywriting and refactors with no visible changes.
+description: Design, build or refine responsive websites, dashboards, product pages, portfolios and interactive web components. Use for page alternatives, generating DESIGN.md, frontend layout, gestures, microinteractions, spring physics, page transitions, scroll storytelling and 3D product views. 适用于中文网页设计、移动端布局、交互动效与前端组件开发。Exclude backend-only work, copywriting and refactors with no visible changes.
 ---
 
 # Prism UI
+
+## Design Intelligence · v1.9.0
+
+For page alternatives, constraints, visual direction or DESIGN.md handoff, read the [design workflow](references/intelligence.md). Use [Design Intelligence](assets/design.html) or its local CLI. Surface contradictions before generating. Check the selected page against the [critique guide](references/critique.md). Query only relevant records. Inspect the diff before writing into an authorized project.
 
 Read the existing design notes, styles and relevant components first. Identify the main task, target devices and constraints. Match the project's language, framework and accessibility conventions. Answer in the user's language. For Chinese guidance, see the [Chinese edition](SKILL.zh-CN.md). All 47 examples support English and Simplified Chinese. Keep [language.js](assets/language.js) beside the examples. Use the header switch or append `?lang=en` or `?lang=zh` to a demo URL. Check both languages after interaction, including errors, accessible names and narrow layouts.
 

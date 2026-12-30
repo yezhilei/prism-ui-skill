@@ -64,9 +64,18 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node scripts/check-downloads.cjs
       - run: npm run test:brief
+      - run: npm run test:intent
+      - run: node scripts/test-page-intent.cjs
+      - run: npm run test:atlas
+      - run: node scripts/review-catalog.cjs
+      - run: node scripts/test-all-designs.cjs
+      - run: node scripts/test-stay.cjs
+      - run: node scripts/test-offline-kit.cjs
       - run: npm run check:examples
       - run: npm run test:engines
       - run: npm run test:composer
+      - run: npm run test:design
+      - run: npm run test:project
       - run: npm run test:examples
       - run: npm run test:studio
       - run: npm run test:touch
@@ -96,3 +105,5 @@ jobs:
       - run: node node_modules/playwright-core/cli.js install --with-deps "$PRISM_ENGINE"
       - run: npm run test:engines
       - run: npm run test:composer
+      - run: npm run test:design
+      - run: npm run test:project

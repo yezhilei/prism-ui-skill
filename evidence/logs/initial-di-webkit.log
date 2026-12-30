@@ -1,0 +1,37 @@
+webkit stay 3 passed
+webkit brew 3 passed
+webkit concert 3 passed
+webkit clinic 3 passed
+webkit finance 3 passed
+webkit expense 3 passed
+webkit course 3 passed
+webkit news 3 passed
+webkit road 3 passed
+webkit image 3 passed
+webkit metro 3 passed
+webkit support 3 passed
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   0,
++   1,
++   2,
++   3,
++   4,
++   5,
++   6,
++   7,
++   8,
++   9
++ ]
+- []
+
+    at <workspace>\outputs\prism-ui-v1.9.0\scripts\test-design.cjs:169:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

@@ -1,3 +1,9 @@
+# Design Intelligence · Preview decisions
+
+The main task is comparing a decision under constraints. Keep three equal comparison frames on wide screens. At 1020px switch to one active frame. Below 720px the generated page stacks fields. Use the selected palette for the page and reserve violet for the editor. Date inputs stay native, motion honors reduced motion and missing matches stay visible.
+
+The default stay comparison uses the VELA demo photo with one price source across views. See [the exported record](evidence/民宿/0/DESIGN.md) and [test inventory](evidence/index.html).
+
 # Prism UI 官网
 
 以既有示例的深色舞台、薄荷色反馈和原生 HTML 为基础。遵循 Apple HIG 的直接操作与可中断反馈原则。网站、图标和 WebGL 扭结均独立实现。

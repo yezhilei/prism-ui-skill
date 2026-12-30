@@ -197,7 +197,192 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     ],
   ]
   // 拆开否定、转折和重新指定的范围。先收集排除项，再选允许的首选方案。
-  const clauses = text
+  // 语义角色与数值范围分开提取，不把营业时间和倒计时当成入场动效。
+  const trace = [],
+    conflicts = [],
+    denyColors = new Set(),
+    extra = new Set()
+  let primary,
+    successPalette,
+    floor = 0,
+    ceiling = Infinity,
+    exact,
+    calendar = false,
+    forceStill = false,
+    background,
+    layout
+  const record = (kind, source, value, hard = true) => trace.push({ kind, source, value, hard })
+  const splitText = text
+    .replace(/\b(no|avoid|without|exclude|never use|do not use)\s+([^.;!?\n，]+)/g, (all, neg, list) => {
+      let carry = true
+      return (
+        neg +
+        ' ' +
+        list
+          .split(/,\s*/)
+          .map((part, i) => {
+            if (!i) return part
+            if (/success|primary|button|with |for |instead|only/.test(part)) carry = false
+            if (
+              !/^(?:(?:and|or)\s+)?(?:3d|swipe|carousel|autoplay|slides?|animation|purple|blue|pink|navy|orange|green|motion|gallery|navigation|favorites?|mint|black|white|teal)(?:\b|$)/.test(
+                part,
+              )
+            )
+              carry = false
+            return carry ? 'no ' + part.replace(/^(and|or)\s+/, '') : part
+          })
+          .join(', ')
+      )
+    })
+    .replace(/not only|不仅仅?/g, '')
+    .replace(
+      /(?:系统|os|system|prefers)[^,，。;]{0,12}(?:减少动态效果|reduced[- ]motion)[^,，。;]*/gi,
+      '',
+    )
+  const blocks = splitText
+    .replace(/(?<=紫|色|绿|粉)用(?=粉|青|蓝|紫|绿|黑|深|薄荷|橙|暖)/g, ',')
+    .split(
+      /[,;。!?！？\n]|\.(?!\d)|(?:但是|但|而是|改成|改为|改用|换成|换为|转为)|\b(?:but|instead use|switch to|change to|then use|rather than use)\b/,
+    )
+    .map((x) => x.trim())
+    .filter(Boolean)
+  let forceBlack = false,
+    banBlack = false
+  const reject =
+    /不要|不是|别用|禁用|禁止|避免|不用|不含|不允许|排除|不使用|无需|去掉|拒绝|无须|不需要|不想|没有|\b(?:no|do not|don't|don’t|never|avoid|not|without|exclude|disable|remove|forbid)\b/
+  const tonePatterns = [
+    /紫色|紫系|蓝紫|紫罗兰|鸢尾|purple|indigo|violet|lavender/,
+    /绿(?:色|系)|墨绿|薄荷|青绿|green|mint|teal|emerald|forest/,
+    /琥珀|橙色|暖色|orange|amber|warm/,
+    /粉色|粉红|莓果|玫红|pink|rose|berry/,
+    /黑白|单色|灰阶|monochrome|black and white|grayscale/,
+    /深蓝|藏蓝|海军蓝|蓝色|蓝系|\bblue\b|navy/,
+  ]
+  const roles = /成功|success|positive state|confirmation/
+  const source = String(brief).slice(0, 500)
+  const actions =
+    /动画|动效|时长|反馈|过渡|缓动|淡入|淡出|motion|animate|animation|transition|fade|duration|easing/
+  const bounds =
+    /不超过|不能超过|不要超过|不高于|至多|最多|上限|以内|以下|少于|小于|at most|up to|no more than|under|below|maximum|max\b|cap|within|not exceed|[≤<]/
+  const mins = /不少于|至少|最少|下限|以上|不低于|at least|minimum|min\b|no less than|[≥>]/
+  for (const s of blocks) {
+    const negative = reject.test(s) && !bounds.test(s) && !mins.test(s)
+    if (/背景|background/.test(s) && /黑色?|black/.test(s)) {
+      if (negative) banBlack = true
+      else {
+        forceBlack = true
+        background = 'black'
+      }
+      record('background', s, negative ? '!black' : 'black')
+    }
+    if (!negative && /米白|奶油色|ivory|cream/.test(s)) {
+      background = 'ivory'
+      record('background', s, background)
+    }
+    if (
+      !negative &&
+      /日历|入住日期|type=date|日期选择|选日期|选择日期|check.in date|calendar|date ?picker|pick dates/.test(
+        s,
+      )
+    ) {
+      calendar = true
+      record('control', s, 'date')
+    }
+    if (negative && /autoplay|auto.play|自动播放/.test(s)) {
+      extra.add('autoplay')
+      record('exclude', s, 'autoplay')
+    }
+    if (!negative && /单列|single.column|两栏|双栏|two.column/.test(s)) {
+      layout = /单列|single/.test(s) ? 'single' : 'split'
+      record('layout', s, layout)
+    }
+    if (
+      /^(?:无动画|无动效|静态|disable motion|static only)|(?:关闭|禁用|不要|禁止|避免|不需要|无需|取消|no |without |disable |turn off )(?:页面|所有|任何|全局|全部|all |any |the )?(?:动画|动效|动态效果|过渡|animations?\b|motion\b|transitions?\b)/.test(
+        s,
+      )
+    )
+      forceStill = true
+    const colorParts = s.split(
+      /\band\b(?=[^,]{0,22}success)|(?<=色|pink|green|blue|navy|purple|orange)\s*(?:并且|同时|且|，|and )(?=成功|主色|success|primary)/,
+    )
+    for (const c of colorParts) {
+      const cut = c.search(reject),
+        role = roles.test(c) ? 'success' : 'primary'
+      const found = tonePatterns
+        .flatMap((p, i) => {
+          const m = c.match(p)
+          return m ? [{ i, at: m.index }] : []
+        })
+        .sort((a, b) => a.at - b.at)
+      for (const { i, at } of found) {
+        const ban = (cut >= 0 && at >= cut) || /禁用$|禁止$|不要$|[- ]free$/.test(c)
+        if (ban) {
+          if (role === 'primary') {
+            denyColors.add(i)
+            if (i === 5 && !/navy|深蓝|藏蓝|海军蓝/.test(c)) denyColors.add(0)
+          }
+          record(role, c, '!' + i)
+        } else if (role === 'success') {
+          successPalette = i
+          record('success', c, i)
+        } else {
+          primary = i
+          record('primary', c, i, /必须|只能|指定|must|required|only/.test(c))
+        }
+      }
+    }
+    for (const m of s.matchAll(
+      /(\d+(?:\.\d+)?|\.\d+)\s*(milliseconds?|ms|毫秒|seconds?|secs?|s\b|秒)/g,
+    )) {
+      const prefix = s.slice(0, m.index),
+        suffix = s.slice(m.index + m[0].length)
+      const n = Math.round(+m[1] * (/^(?:m|毫)/.test(m[2]) ? 1 : 1000))
+      const local = prefix.slice(-22) + ' ' + suffix.slice(0, 15)
+      if (
+        /倒计时|开售|刷新|剩余|课时|时长为期|定时|刷新|超时|等待|视频|countdown|sale starts|refresh|expires|timeout|video|remaining|retry after|wait /.test(
+          local,
+        ) &&
+        !actions.test(prefix.slice(-7))
+      )
+        continue
+      const limit = bounds.test(local),
+        minimum = mins.test(local)
+      if (
+        !limit &&
+        !minimum &&
+        !actions.test(s) &&
+        !(exact != null && /^\s*\d/.test(s)) &&
+        !/^(?:ms|毫秒)/.test(m[2])
+      )
+        continue
+      if (limit || minimum) {
+        const lower = minimum && (!limit || prefix.search(mins) > prefix.search(bounds))
+        if (lower) floor = Math.max(floor, n)
+        else ceiling = Math.min(ceiling, n)
+        record(lower ? 'minMs' : 'maxMs', s, n)
+      } else if (!negative) {
+        exact = n
+        record('ms', s, n)
+      }
+    }
+  }
+  if (forceBlack && banBlack)
+    conflicts.push(t('Allow black or change the required background.', '取消黑色禁令或更换必选背景。'))
+  if (
+    primary !== undefined &&
+    denyColors.has(primary) &&
+    trace.some((r) => r.kind === 'primary' && r.value === primary && r.hard)
+  )
+    conflicts.push(
+      t('Change the required color or remove its exclusion.', '请更改必选颜色或取消对应禁令。'),
+    )
+  if (
+    floor > ceiling ||
+    floor > 4000 ||
+    (exact !== undefined && (exact < floor || exact > ceiling || exact > 4000))
+  )
+    conflicts.push(t('Adjust the motion interval or fixed duration.', '调整动效上下限或指定时长。'))
+  const clauses = splitText
     .replace(/\b(do not|don['’]t|never|not|avoid)\s+(?:use|keep|prefer)\b/g, '$1')
     .replace(/\bnot only\b/g, '')
     .replace(/不只是|不仅仅|不仅/g, '')
@@ -211,7 +396,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
   const wanted = [],
     avoided = []
   const neg =
-    /无(?=3d|轮播|导航|收藏|画廊)|不要|不用|不想要?|不能用?|无需|无须|禁止|禁用|拒绝|别用|避免|排除|去掉|移除|关闭|不使用|不需要|不允许|不含|不加|不采用|没有|\b(?:no|not|avoid|without|never|exclude|disable|remove|turn off|don['’]t|do not)\b/
+    /不做|不考虑|无(?=3d|轮播|导航|收藏|画廊)|不要|不用|不想要?|不能用?|无需|无须|禁止|禁用|拒绝|别用|避免|排除|去掉|移除|关闭|不使用|不需要|不允许|不含|不加|不采用|没有|\b(?:no|not|avoid|without|never|exclude|disable|remove|turn off|don['’]t|do not)\b/
   for (const part of clauses) {
     const m = neg.exec(part)
     if (!m) {
@@ -244,6 +429,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     .map(([en, cn, system, terms, component, demo, duration, palette, reason, why]) => {
       const hits = matches(terms)
       return {
+        key: en,
         name: t(en, cn),
         system,
         hits,
@@ -252,7 +438,10 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
         duration,
         palette,
         reason: t(reason, why),
-        score: hits.reduce((a, k) => a + Math.min(k.length, 5), 0),
+        score: hits.reduce(
+          (a, k) => a + Math.min(k.length, 5) + (positive.trimStart().startsWith(k) ? 1 : 0),
+          0,
+        ),
       }
     })
     .sort((a, b) => b.score - a.score)
@@ -310,8 +499,64 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
   // 餐厅的“菜单”指内容，显式导航仍可覆盖。
   if (plan.demo === 14) interactions[1] = interactions[1].replace('menu|', '').replace('菜单|', '')
   const behavior = pick(interactions, plan.component, [1, 3, 2, 4, 0])
-  const color = pick(palettes, plan.palette, [0, 1, 2, 3, 4, 5])
-  plan.conflict = behavior.chosen === undefined || color.chosen === undefined
+  for (const block of blocks) {
+    if (reject.test(block)) continue
+    const specific = interactions.findIndex(
+      (terms, i) => !behavior.blocked.includes(i) && hits(block, terms).length,
+    )
+    if (specific >= 0) behavior.chosen = behavior.explicit = specific
+  }
+  const color = {
+    blocked: [...denyColors],
+    chosen: [primary, plan.palette, 0, 1, 2, 3, 4, 5].find((i) => i != null && !denyColors.has(i)),
+  }
+  plan.successPalette = successPalette
+  plan.primary = primary
+  plan.background = background
+  plan.banBlack = banBlack
+  plan.trace = trace
+  plan.problems = conflicts
+  plan.control = calendar ? 'date' : 'component'
+  plan.layout = layout
+  plan.motion = { min: floor, max: Number.isFinite(ceiling) ? ceiling : 4000, exact }
+  plan.topTasks = ranked
+    .filter((r) => r.score)
+    .slice(0, 3)
+    .map((r) => r.key)
+  if (!plan.topTasks.length) plan.topTasks = ['General layout']
+  plan.avoid = [...extra]
+  for (const i of behavior.blocked)
+    record(
+      'exclude',
+      blocks.find((s) => hits(s, interactions[i]).length && reject.test(s)) || negative,
+      i,
+    )
+  plan.audience = source.match(
+    /老人|老年|儿童|学生|成人|企业|家庭|团队|顾客|seniors?|children|students?|adults?|family|team|business/i,
+  )?.[0]
+  plan.brand = source.match(/(?:品牌名|brand name)\s*[为=:：]?\s*([\w一-龥 -]{1,35})/i)?.[1]
+  plan.locale = /中英|bilingual/.test(text) ? 'both' : lang
+  plan.tone = tone
+  plan.device = /desktop|桌面/.test(text)
+    ? 'desktop'
+    : /mobile|手机|移动/.test(text)
+      ? 'mobile'
+      : 'responsive'
+  plan.access = /对比度|障碍|a11y|contrast|accessible/.test(text) || /减少动态|reduced.motion/.test(text)
+  plan.dense = /表格|密集|紧凑|dense|compact|table/.test(text)
+  for (const [key, re] of Object.entries({
+    task: null,
+    audience: null,
+    device: /手机|移动|桌面|desktop|mobile/,
+    access: /无障碍|对比度|减少动态|reduced.motion/,
+    brand: null,
+    style: /简约|克制|专业|活泼|大胆|playful|bold|minimal|formal/,
+    language: /中英|bilingual/,
+  })) {
+    const fragment = re ? text.match(re)?.[0] : key === 'task' ? plan.hits[0] : plan[key]
+    if (fragment) record(key, fragment, fragment, false)
+  }
+  plan.conflict = !!conflicts.length || behavior.chosen === undefined || color.chosen === undefined
   plan.component = behavior.chosen ?? null
   plan.palette = color.chosen ?? null
   plan.excluded = { components: behavior.blocked, palettes: color.blocked }
@@ -324,11 +569,14 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
         x,
       ),
     )
-  const duration = positive.match(/(\d+(?:\.\d+)?)\s*(ms\b|s\b|毫秒|秒)/)
-  if (duration) {
-    const ms = Number(duration[1]) * (/^(s|秒)$/.test(duration[2]) ? 1000 : 1)
-    if (ms === 0) plan.still = true
-    else plan.duration = Math.max(100, Math.min(4000, Math.round(ms)))
+  plan.still = plan.still || forceStill || exact === 0 || ceiling === 0
+  plan.duration = Math.max(floor, Math.min(ceiling, exact ?? plan.duration))
+  if (plan.still) record('motion', blocks.find((x) => actions.test(x)) || 'static', 0)
+  if (plan.still && floor > 0) {
+    plan.conflict = true
+    conflicts.push(
+      t('Remove the minimum duration or the static requirement.', '移除最小时长或静态要求。'),
+    )
   }
   const intent = behavior.explicit
   plan.componentName = ['Orbit pass', 'Magnetic dock', 'Liquid save', 'Shared gallery', 'Swipe stack'][
@@ -350,6 +598,18 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       'All available options in a category were excluded. Relax a constraint to continue.',
       '有一类选项已全部排除，请调整条件后重试。',
     )
+  if (calendar) {
+    plan.componentName = t('Native date picker', '原生日期选择器')
+    plan.intent = t(
+      'Use native dates outside the motion library.',
+      '工作室没有日历组件，使用原生日期控件。',
+    )
+    plan.reason = t(
+      'Choose the dates and validate availability before confirming.',
+      '选择日期，先验证房态再确认。',
+    )
+  }
+  if (conflicts.length) plan.constraint = conflicts.join(' ')
   return plan
 }
 if (typeof module !== 'undefined' && module.exports) {

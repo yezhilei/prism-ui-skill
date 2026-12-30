@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "scene": "stay",
+  "style": "S0",
+  "font": "F0",
+  "ink": "P0",
+  "variant": 0,
+  "rev": 0,
+  "structure": "single",
+  "lang": 0,
+  "tokens": {
+    "bg": "#f8f5ed",
+    "surface": "#fffefa",
+    "text": "#142d24",
+    "muted": "#465e53",
+    "primary": "#174838",
+    "on": "#ffffff",
+    "line": "#798478",
+    "focus": "#103b29",
+    "success": "#215734",
+    "warning": "#874400",
+    "danger": "#a02724",
+    "hover": "#0f3629",
+    "active": "#092e21",
+    "mode": "light",
+    "leading": 1.5,
+    "ms": "200ms",
+    "radius": "6px",
+    "gap": "18px",
+    "size": "30px",
+    "weight": 500,
+    "display": "\"Georgia\",\"SimSun\",\"PingFang SC\",\"Microsoft YaHei\",serif",
+    "body": "\"Segoe UI\",\"Microsoft YaHei\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
+    "number": "\"Consolas\",monospace"
+  },
+  "ms": 200,
+  "component": null,
+  "avoid": [
+    "autoplay",
+    "3D",
+    "swipe",
+    "iris"
+  ],
+  "bounds": {
+    "min": 0,
+    "max": 200
+  }
+}
