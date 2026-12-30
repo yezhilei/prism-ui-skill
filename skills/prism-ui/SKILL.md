@@ -9,6 +9,10 @@ Read the existing design notes, styles and relevant components first. Identify t
 
 For Chinese clients, chat-only handoff or offline delivery, follow the [host guide](references/zh-CN/clients.md). Resolve references relative to this file.
 
+## Match the brief and edit motion
+
+For a design recommendation, motion timeline, keyframes or advanced components, read the [studio guide](references/composer.md). Use the [local rules](assets/composer-rules.js) via Node when available. Report the task evidence, a system choice, an interaction, timing and a reduced-motion alternative. When a project already has tokens, preserve them. The [offline studio](assets/composer.html) adds five editable components alongside the 47 numbered demos. Use [the player](assets/composer-player.js) for the live implementation. Test the selected output and disclose any untested devices.
+
 ## Build from the task
 
 1. Keep the existing system. For a new interface choose [one design system](references/systems.md) by task. Map a useful exception to existing tokens rather than importing another UI kit.

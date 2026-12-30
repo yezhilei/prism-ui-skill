@@ -21,6 +21,8 @@ const server=require('node:http').createServer((req,res)=>{
   p.setDefaultTimeout(13000);
   await p.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
   await p.waitForTimeout(400);
+  assert.match(await p.locator('#studioLink').getAttribute('href'),/composer\.html\?lang=zh/)
+  assert.match(await p.locator('#briefLink').getAttribute('href'),/brief=1/)
   assert.equal(await p.evaluate(()=>!!window.PrismRecipes),false);
   await p.goto(base+'#demo-37');
   await p.waitForSelector('#screen iframe[data-ready]');

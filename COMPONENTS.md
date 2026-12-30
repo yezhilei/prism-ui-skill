@@ -1,3 +1,7 @@
+# Motion Studio · v1.8.0
+
+The five [studio components](skills/prism-ui/references/composer.md) use a separate export surface. Open [Motion Studio](skills/prism-ui/assets/composer.html) and choose Export. Original gallery adapters are documented below. [中文接入](skills/prism-ui/references/zh-CN/composer.md)
+
 # Integrate a tuned example / 接入定制组件
 
 [Open 25 · Magnetic favorite](https://yezhilei.github.io/prism-ui-skill/#demo-25) and choose a format under Live controls. Preview and download the file, or copy it into your project. Changes are kept separately for each example during this page session. Reset restores its defaults. The original demo link opens the unmodified example.

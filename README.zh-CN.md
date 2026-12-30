@@ -1,13 +1,15 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-**v1.7.1 · Premium Motion**　[在线调参](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [变更和回退](CHANGELOG.md) · [接入示例](COMPONENTS.md) · [差距表](MATRIX.md) · [截图与试用](https://yezhilei.github.io/prism-ui-skill/review/)
+**v1.8.0 · Motion Studio**　[在线调参](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [变更和回退](CHANGELOG.md) · [接入示例](COMPONENTS.md) · [差距表](MATRIX.md) · [截图与试用](https://yezhilei.github.io/prism-ui-skill/review/)
 
-切换中英文时保留导航位置、看板顺序和正文展开状态。[浏览器和移动端测试范围](QA.md)
+[打开动效工作室](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=zh) · [智能推荐](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=zh&brief=1) · [使用说明](skills/prism-ui/references/zh-CN/composer.md)
+
+描述任务，获取可解释的本地建议。用时间轴调整 5 个工作室组件，保存 JSON 或导出 HTML、React、Vue、CSS。原有 47 组示例保留原编号。
 
 [43 玻璃导航](https://yezhilei.github.io/prism-ui-skill/#demo-43) · [44 金额动画](https://yezhilei.github.io/prism-ui-skill/#demo-44) · [45 拖拽看板](https://yezhilei.github.io/prism-ui-skill/#demo-45) · [46 标题入场](https://yezhilei.github.io/prism-ui-skill/#demo-46) · [47 曲线实验室](https://yezhilei.github.io/prism-ui-skill/#demo-47)
 
 
-[国内下载和中文教程](https://yezhilei.github.io/prism-ui-skill/cn/) · [DeepSeek Harness / 豆包工作 / TRAE 国内版](cn/README.md) · [中文纯提示词](downloads/prism-ui-zh-1.7.1.txt) · [同题生成实测](https://yezhilei.github.io/prism-ui-skill/cn/#results)
+[国内下载和中文教程](https://yezhilei.github.io/prism-ui-skill/cn/) · [DeepSeek Harness / 豆包工作 / TRAE 国内版](cn/README.md) · [中文纯提示词](downloads/prism-ui-zh-1.8.0.txt) · [同题生成实测](https://yezhilei.github.io/prism-ui-skill/cn/#results)
 
 [English](README.md) · **简体中文**　/　[官网](https://yezhilei.github.io/prism-ui-skill/) · [交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [安装](#选择你的开发工具)
 
@@ -30,14 +32,14 @@
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`deepseek`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.7.1.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.8.0.tgz prism-ui codex
 ```
 
 已有项目版时，在上面命令末尾加 `--upgrade`。官方旧版会自动备份至项目根目录，已修改的文件保留原样。追加 `--dry-run` 可预览差异。
 
 ### 手动安装（任选其一）
 
-[下载 v1.7.1 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.7.1.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.8.0 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.8.0.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 

@@ -1,3 +1,12 @@
+# v1.8.0 · 工作室验收
+
+- Windows 本机 Edge、Firefox、WebKit 检查 320、390、768、1280 CSS 像素宽度，覆盖五个工作室组件、推荐应用、关键帧拖动和键盘微调、撤销重做、JSON 恢复与错误输入、横滑与减少动态效果。
+- Chromium 中运行原 47 组双语导出回归，另对 5 个组件的 HTML、React 和 Vue 导出实际挂载和点击。组件内部状态是本地示例。CSS 输出只包含入场动画。
+- 复跑用 npm run test:composer。环境变量 PRISM_ENGINE 可设为 chromium、firefox、webkit。依赖安装见下方浏览器说明。云端结果见 [Actions](https://github.com/yezhilei/prism-ui-skill/actions/workflows/skill-checks.yml)。
+- 触摸视口和鼠标拖动属于自动化模拟。未验证手机真机、实体 Safari、读屏器实听、第三方镜像和各 AI 产品登录后行为。
+
+以下为历史测试记录。
+
 # v1.7.1 · 浏览器与安装验收
 
 Windows 本地测试，Playwright Core 1.66.1。以下浏览器均为无头模式。以本次的 [GitHub Actions](https://github.com/yezhilei/prism-ui-skill/actions/workflows/skill-checks.yml) 记录为准核对云端结果。

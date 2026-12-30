@@ -1,6 +1,6 @@
 interface:
   display_name: "Prism UI"
-  short_description: "Build responsive web interfaces with 42 interaction examples"
+  short_description: "Plan responsive UI and edit motion with 47 demos and 5 components"
   default_prompt: "Use $prism-ui to design and build a responsive page, then test keyboard input, touch and reduced motion."
 policy:
   allow_implicit_invocation: true

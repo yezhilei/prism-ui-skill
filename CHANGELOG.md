@@ -1,3 +1,12 @@
+# v1.8.0 · Motion Studio / 动效工作室
+
+[Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.8.0) · [Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) · [Guide](skills/prism-ui/references/composer.md) · [中文指南](skills/prism-ui/references/zh-CN/composer.md)
+
+- Bilingual local matching for ten project types and six design systems. 本地推荐支持任务、交互、色彩和动态偏好。
+- Visual timeline, scrubbing, editable poses, easing curves, looping, undo and JSON round trips. 可拖动关键帧、调整五种属性并保存工程。
+- Orbit pass, magnetic dock, liquid save, shared gallery and swipe stack. Five studio components with HTML, React, Vue and CSS output. 原 47 组示例和链接保留。
+- Upgrades from 1.7.1 preserve a backup. Move the upgraded directory aside and restore the backup to roll back. 升级前可用 --upgrade --dry-run 查看差异。
+
 # v1.7.1 · Stability / 稳定性更新
 
 [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.7.1) · [Test scope / 测试范围](QA.md)

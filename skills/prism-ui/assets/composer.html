@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Prism UI · Motion Studio</title>
+    <link rel="stylesheet" href="composer.css" />
+    <script defer src="composer-rules.js"></script>
+    <script defer src="composer-player.js"></script>
+    <script defer src="composer.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="https://yezhilei.github.io/prism-ui-skill/">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <path fill="#5346f0" d="M15 0 30 27H0Z" />
+          <path fill="#adfcbe" d="M15 0 18 22 0 27Z" />
+          <path fill="#101123" d="m18 22 12 5H0Z" />
+        </svg>
+        Prism UI
+      </a>
+      <div class="title" data-t="Motion Studio|动效工作室"></div>
+      <div class="spacer"></div>
+      <button id="lang"></button>
+      <button id="briefOpen" class="outline" data-i="spark">
+        <span data-t="Design brief|智能推荐"></span>
+      </button>
+      <button id="export" class="primary" data-i="code"><span data-t="Export|导出"></span></button>
+    </header>
+    <main>
+      <aside class="library">
+        <h2 data-t="Components|组件库"></h2>
+        <div id="list"></div>
+        <section class="guide">
+          <div class="eyebrow" data-t="Design direction|设计建议"></div>
+          <h3 id="profile"></h3>
+          <div id="reason"></div>
+          <div id="tokens"></div>
+          <button id="spec" data-i="copy" data-t="Copy brief|复制设计方案"></button>
+        </section>
+      </aside>
+      <section class="work">
+        <div class="toolbar">
+          <b id="name"></b>
+          <div class="spacer"></div>
+          <button id="undo" data-i="undo" data-tip="Undo|撤销"></button>
+          <button id="redo" data-i="redo" data-tip="Redo|重做"></button>
+          <button id="reset" data-i="reset" data-tip="Reset motion|重置动效"></button>
+          <button id="full" data-i="full" data-tip="Focus preview|聚焦预览"></button>
+        </div>
+        <div id="canvas">
+          <div id="hint"></div>
+          <div id="host"></div>
+          <span class="cross">+</span>
+          <span class="cross">+</span>
+          <span class="cross">+</span>
+          <span class="cross">+</span>
+          <div class="paint" id="palette"></div>
+        </div>
+        <div class="transport">
+          <button class="play" id="play"></button>
+          <output id="clock"></output>
+          <button id="loop" data-i="loop" data-tip="Loop|循环"></button>
+          <div class="spacer"></div>
+          <button id="add" data-i="add" data-t="Keyframe|关键帧"></button>
+          <button id="remove" data-i="trash" data-tip="Delete selected keyframe|删除选中帧"></button>
+        </div>
+        <div class="tracks">
+          <div id="ruler"></div>
+          <div id="graph">
+            <svg viewBox="0 0 600 84" preserveAspectRatio="none" aria-hidden="true">
+              <path id="area" />
+              <path id="line" />
+            </svg>
+            <div id="markers"></div>
+            <i id="head"></i>
+          </div>
+          <input id="scrub" type="range" min="0" max="100" value="100" aria-label="Timeline" />
+          <div class="caption">
+            <span data-t="Drag diamonds or scrub to insert|拖动菱形调时间，拖动进度条后可插帧"></span>
+            <b id="frameCount"></b>
+          </div>
+        </div>
+      </section>
+      <aside class="inspector">
+        <h2 data-t="Motion|动效设置"></h2>
+        <label class="field">
+          <span data-t="Duration|时长"></span>
+          <input type="number" min="100" max="4000" step="10" id="duration" />
+          <span>ms</span>
+        </label>
+        <label class="field">
+          <span data-t="Easing|缓动"></span>
+          <select id="ease"></select>
+        </label>
+        <label class="check">
+          <input id="still" type="checkbox" />
+          <span data-t="Reduce motion|减少动态效果"></span>
+        </label>
+        <div class="sub">
+          <h2 id="selected"></h2>
+          <output id="percent"></output>
+        </div>
+        <label class="field">
+          <span data-t="Time|帧时间"></span>
+          <input id="when" type="number" min="0" max="100" step="1" />
+          %
+        </label>
+        <div id="fields"></div>
+        <p class="note" id="mode"></p>
+      </aside>
+    </main>
+    <dialog id="brief">
+      <form id="recommend">
+        <div class="bar">
+          <h2 data-t="Design brief|智能设计推荐"></h2>
+          <button type="button" data-close data-i="close" data-tip="Close|关闭"></button>
+        </div>
+        <label for="input" data-t="What are you building?|你想做什么网页？"></label>
+        <textarea id="input" maxlength="500" rows="3"></textarea>
+        <div id="examples"></div>
+        <div class="bar">
+          <select id="priority" aria-label="Style"></select>
+          <button class="primary" data-i="spark" data-t="Recommend|生成推荐"></button>
+        </div>
+        <div id="result"></div>
+        <p
+          class="note"
+          data-t="Local keyword rules. Your brief stays in this tab.|本地关键词匹配，需求内容不会上传。"
+        ></p>
+      </form>
+    </dialog>
+    <dialog id="out">
+      <div class="bar">
+        <h2 data-t="Export motion|导出动效"></h2>
+        <button data-close data-i="close" data-tip="Close|关闭"></button>
+      </div>
+      <div class="formats"></div>
+      <textarea id="source" rows="12" readonly spellcheck="false" aria-label="Code"></textarea>
+      <div class="bar">
+        <button id="import" data-i="load" data-t="Load JSON|载入 JSON"></button>
+        <input hidden type="file" accept=".json,application/json" id="file" />
+        <div class="spacer"></div>
+        <button id="download" data-i="save" data-t="Download|下载"></button>
+        <button id="copy" class="primary" data-i="copy" data-t="Copy|复制"></button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

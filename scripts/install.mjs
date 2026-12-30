@@ -43,7 +43,7 @@ function install(args) {
   }
   if (!target) throw new Error(usage)
   const files = snapshot(source)
-  for (const path of ['LICENSE','assets/premium.js','assets/premium.html','assets/recipes.js','assets/code.js','assets/optic.js','assets/showcase.js','assets/playground.js','agents/openai.yaml']) {
+  for (const path of ['LICENSE','assets/premium.js','assets/premium.html','assets/recipes.js','assets/composer.html','assets/composer.css','assets/composer.js','assets/composer-rules.js','assets/composer-player.js','assets/code.js','assets/optic.js','assets/showcase.js','assets/playground.js','agents/openai.yaml']) {
     if (!files.has(path)) throw new Error('Missing resource: ' + path)
   }
   const md = files.get('SKILL.md')?.toString().replaceAll('\r\n', '\n') || ''
@@ -61,10 +61,10 @@ function install(args) {
   const dry = flags.includes('--dry-run')
   if (stat(dest)) {
     const actual = snapshot(dest)
-    if (same(actual, files)) return 'Verified 1.7.1 ' + dest
+    if (same(actual, files)) return 'Verified 1.8.0 ' + dest
     const version = official.get(fingerprint(actual))
     if (!version) throw new Error('Local files differ. Unrecognized or modified install. Left untouched: ' + dest)
-    const plan = version + ' -> 1.7.1\n' + changes(actual, files)
+    const plan = version + ' -> 1.8.0\n' + changes(actual, files)
     if (dry) return 'Would upgrade ' + plan
     if (!upgrade) throw new Error('Official ' + version + ' detected. Re-run with --upgrade. ' + dest)
     // 先在技能目录之外写入并核验，再更名切换。旧版保留在独立目录，不覆盖已有备份。
@@ -92,6 +92,7 @@ function install(args) {
   return 'Installed and verified ' + dest
 }
 const official = new Map(Object.entries({
+  "8d690202c316a25ceee8499d1556731b75b63ec253aaeadace1c20f55cace75d": "1.7.1",
   "70a893b13089f938cd0fab63c38ad3a340fe9e674eb58070255377c5a9029173": "1.7.0",
   "4f1044892cf2c3a01a56cdbd20aac0faccd84877da70f2d107d2cf44bb5d8faf": "1.6.0",
   "e875ff1ec511145a01ae6cb59f43a86024a55a06b0dfc8a86fdc098f8d7024d5": "1.5.0",
