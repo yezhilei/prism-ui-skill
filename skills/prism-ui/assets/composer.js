@@ -863,5 +863,12 @@ $('lang').onclick = () => {
 )
 loadDraft()
 render()
-if (query.get('brief') === '1') $('briefOpen').click()
-else if (draftState !== 'restored') play()
+if (query.get('brief') === '1') {
+  // 官网入口只打开一次推荐窗口，刷新后可直接继续编辑草稿。
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    const url = new URL(location.href)
+    url.searchParams.delete('brief')
+    history.replaceState(history.state, '', url)
+  }
+  $('briefOpen').click()
+} else if (draftState !== 'restored') play()
