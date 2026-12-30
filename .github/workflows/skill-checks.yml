@@ -1,12 +1,18 @@
 name: Prism UI installer
 on:
   workflow_dispatch:
+    inputs:
+      intel_mac:
+        description: 'Run macOS on Intel instead of Apple Silicon'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - 'skills/prism-ui/**'
       - 'scripts/**'
       - 'site/**'
+      - 'cn/sample-*.html'
       - 'index.html'
       - 'downloads/*'
       - 'package.json'
@@ -18,7 +24,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os:
+          - ubuntu-latest
+          - windows-latest
+          # 默认使用 Apple Silicon。ARM64 队列拥堵时可手动选择 Intel。
+          - ${{ inputs.intel_mac && 'macos-26-intel' || 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
