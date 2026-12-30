@@ -11,6 +11,8 @@ const colors = [
   ['#0d2830', '#096361', '#55c79f', '#ebff90'],
   ['#3d1e31', '#ac411c', '#ff9964', '#fff0a9'],
   ['#380953', '#ab1760', '#ff65a4', '#ffe1c3'],
+  ['#15171e', '#363a42', '#9ea5ae', '#f3f6fa'],
+  ['#06172e', '#103c75', '#4489bd', '#acdeff'],
 ]
 const titles = [
   'Orbit pass|空间通行证',
@@ -26,7 +28,7 @@ const hints = [
   'Tap to expand · Esc to return|点击展开 · Esc 返回',
   'Swipe or use the arrows|左右滑动或点击箭头',
 ]
-const tones = ['Iris|鸢尾', 'Forest|青苔', 'Amber|琥珀', 'Berry|莓果']
+const tones = ['Iris|鸢尾', 'Forest|青苔', 'Amber|琥珀', 'Berry|莓果', 'Ink|黑白', 'Navy|深蓝']
 const easing = [
   'cubic-bezier(.2,.75,.25,1)',
   'cubic-bezier(.37,0,.63,1)',
@@ -103,7 +105,7 @@ function validate(obj) {
     !obj ||
     obj.version !== 1 ||
     !num(obj.component, 0, 4) ||
-    !num(obj.palette, 0, 3) ||
+    !num(obj.palette, 0, colors.length - 1) ||
     !num(obj.duration, 100, 4000) ||
     !num(obj.ease, 0, 3) ||
     typeof obj.still !== 'boolean' ||
@@ -145,6 +147,65 @@ let brief = t('Music festival ticket', '音乐节门票'),
 const config = () => ({ ...model, lang, colors: colors[model.palette], ease: easing[model.ease] })
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
   snap = () => JSON.stringify({ ...model, selection: selected, brief, priority })
+// 只存经过同一格式校验的工程数据，原始需求和撤销历史不进入浏览器存储。
+const draftKey = 'prism-ui.motion-studio.v1'
+let stored = null,
+  draftState = 'ready'
+function showDraft() {
+  const status = {
+    ready: t('Autosave on · this browser', '自动保存已开启 · 仅限此浏览器'),
+    saved: t('Saved locally', '已在本机保存'),
+    restored: t('Draft restored', '已恢复上次工程'),
+    invalid: t('Invalid draft · ignored', '上次草稿无效，已跳过'),
+    blocked: t('Storage unavailable · export JSON', '存储不可用，请导出 JSON'),
+    conflict: t(
+      'Another tab changed the draft. Export JSON before reloading.',
+      '其他标签页已更改草稿，请先导出 JSON 再刷新。',
+    ),
+  }
+  $('draft').textContent = status[draftState]
+  $('draft').dataset.state = draftState
+}
+function loadDraft() {
+  try {
+    stored = localStorage.getItem(draftKey)
+  } catch {
+    draftState = 'blocked'
+    return
+  }
+  if (!stored || query.has('component')) return
+  try {
+    if (stored.length > 16000) throw Error('size')
+    model = validate(JSON.parse(stored))
+    selected = model.frames.length - 1
+    brief = ''
+    draftState = 'restored'
+  } catch {
+    draftState = 'invalid'
+  }
+}
+function saveDraft() {
+  const next = JSON.stringify(model)
+  if (stored === next) return
+  try {
+    if (localStorage.getItem(draftKey) !== stored) draftState = 'conflict'
+    else {
+      localStorage.setItem(draftKey, next)
+      stored = next
+      draftState = 'saved'
+    }
+  } catch {
+    draftState = 'blocked'
+  }
+  showDraft()
+}
+window.addEventListener('storage', (e) => {
+  if ((e.key === draftKey || e.key === null) && e.newValue !== stored) {
+    draftState = 'conflict'
+    showDraft()
+  }
+})
+
 function tip(s) {
   $('toast').textContent = s
   clearTimeout(toastTimer)
@@ -155,6 +216,7 @@ function remember(before) {
     past.push(before)
     if (past.length > 60) past.shift()
     future = []
+    saveDraft()
   }
   buttons()
 }
@@ -171,6 +233,7 @@ function restore(from, to) {
   to.push(snap())
   const saved = JSON.parse(from.pop())
   model = validate(saved)
+  saveDraft()
   selected = saved.selection
   brief = saved.brief
   priority = saved.priority
@@ -388,6 +451,7 @@ function sync(rebuild = false) {
   $('still').disabled = reduce.matches
   $('name').textContent = tr(titles[model.component])
   $('hint').textContent = tr(hints[model.component])
+  showDraft()
   $('mode').textContent =
     reduce.matches || model.still
       ? t('Motion off. Interactions stay available.', '动效已关闭，仍可操作组件。')
@@ -405,6 +469,11 @@ function sync(rebuild = false) {
 function preset(i, plan) {
   change(() => {
     model = initial(i)
+    if (!plan) {
+      brief = ''
+      priority = 'auto'
+      describe()
+    }
     if (plan) {
       brief = $('input').value
       priority = $('priority').value
@@ -495,6 +564,14 @@ function planText(p) {
   ].join('\n')
 }
 function describe() {
+  if (!brief) {
+    $('profile').textContent = t('Your project', '当前工程')
+    $('reason').textContent = t(
+      'Edit the animation or open Design brief for a new direction.',
+      '继续编辑动效，或打开智能推荐选择新方向。',
+    )
+    return
+  }
   const p = prismPlan(brief, lang, priority)
   $('profile').textContent = p.system
   $('reason').textContent = p.reason + ' ' + p.constraint
@@ -510,6 +587,15 @@ function recommend() {
     return el
   }
   line('h3', p.name + ' · ' + p.system)
+  if (p.conflict) {
+    line('p', p.constraint)
+    return
+  }
+  const exclusions = [
+    ...p.excluded.components.map((i) => tr(titles[i])),
+    ...p.excluded.palettes.map((i) => tr(tones[i])),
+  ]
+  if (exclusions.length) line('small', t('Excluded · ', '已排除 · ') + exclusions.join(' / ') + ' · ')
   if (p.hits.length) line('small', t('Matched ', '匹配词 ') + p.hits.join(' · '))
   line('p', p.reason + ' ' + p.constraint)
   line(
@@ -552,7 +638,7 @@ function recommend() {
 }
 $('briefOpen').onclick = () => {
   stop()
-  $('input').value = brief
+  $('input').value = brief || t('Music festival ticket', '音乐节门票')
   $('priority').value = priority
   recommend()
   $('brief').showModal()
@@ -572,12 +658,18 @@ async function copy(s) {
   }
 }
 $('spec').onclick = async () => {
-  const spec = planText({
-    ...prismPlan(brief, lang, priority),
-    component: model.component,
-    palette: model.palette,
-    duration: model.still ? 0 : model.duration,
-  })
+  const spec = brief
+    ? planText({
+        ...prismPlan(brief, lang, priority),
+        component: model.component,
+        palette: model.palette,
+        duration: model.still ? 0 : model.duration,
+      })
+    : [
+        tr(titles[model.component]),
+        colors[model.palette].join(' / '),
+        (model.still ? 0 : model.duration) + ' ms',
+      ].join(' · ')
   if (await copy(spec)) tip(t('Design brief copied', '已复制设计方案'))
   else $('briefOpen').click()
 }
@@ -586,7 +678,7 @@ const notice =
 function fileText(i) {
   const data = JSON.stringify(config()),
     fn = mountPrism.toString(),
-    license = 'Prism UI v1.8.0 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
+    license = 'Prism UI v1.8.1 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
   if (i === 0)
     return (
       '<!doctype html><html lang="' +
@@ -695,6 +787,9 @@ $('file').onchange = async (e) => {
   }
   change(() => {
     model = next
+    brief = ''
+    priority = 'auto'
+    describe()
     progress = 100
     selected = model.frames.length - 1
   }, true)
@@ -766,6 +861,7 @@ $('lang').onclick = () => {
 ;['HTML', 'React', 'Vue', 'CSS', 'JSON'].forEach((s, i) =>
   button(document.querySelector('.formats'), s, () => showFile(i)),
 )
+loadDraft()
 render()
 if (query.get('brief') === '1') $('briefOpen').click()
-else play()
+else if (draftState !== 'restored') play()

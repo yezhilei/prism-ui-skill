@@ -780,3 +780,29 @@ body.focus #canvas {
 #out h2 {
   margin-right: auto;
 }
+
+#draft {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-weight: 500;
+}
+#draft:before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #118456;
+}
+#draft:is([data-state='conflict'], [data-state='invalid'], [data-state='blocked']):before {
+  background: #a85800;
+}
+@media (max-width: 400px) {
+  .paint {
+    padding: 0;
+  }
+  .paint button {
+    min-width: 42px;
+  }
+}

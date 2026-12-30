@@ -31,7 +31,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       'Retail',
       '电商零售',
       'Material Design 3',
-      'shop|commerce|store|retail|cart|product|checkout|电商|商品|零售|商城|购物|商店|产品',
+      'shop|ecommerce|commerce|store|retail|cart|product|checkout|电商|商品|零售|商城|购物|商店|产品',
       2,
       25,
       360,
@@ -43,7 +43,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       'Finance',
       '金融数据',
       'IBM Carbon',
-      'financ|bank|metric|analytics|dashboard|report|数据|金融|证券|银行|财务|报表|仪表|大屏',
+      'finance|financial|bank|metric|analytics|dashboard|report|数据|金融|证券|银行|财务|报表|仪表|大屏',
       1,
       44,
       240,
@@ -123,8 +123,123 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       'Show one lesson per step with a visible progress indicator and resume action.',
       '每步展示一课，清晰显示进度并可继续学习。',
     ],
+    [
+      'Editorial',
+      '编辑出版',
+      'Apple HIG',
+      'news|editorial|blog|magazine|journal|新闻|出版|博客|杂志|长文',
+      3,
+      46,
+      360,
+      4,
+      'Keep the article readable. Open illustrations without losing reading position.',
+      '正文优先，图片在原位展开并保留阅读位置。',
+    ],
+    [
+      'Professional services',
+      '专业服务',
+      'Microsoft Fluent 2',
+      'law firm|legal services|consultancy|lawyer|attorney|律师|律所|法律|事务所|咨询公司',
+      1,
+      9,
+      240,
+      5,
+      'Lead with expertise and a clear appointment path. Keep contact options visible.',
+      '先解释专业方向，保留清晰的预约和联系入口。',
+    ],
+    [
+      'Knowledge base',
+      '知识库',
+      'Microsoft Fluent 2',
+      'knowledge base|documentation|wiki|知识库|帮助中心|开发文档',
+      1,
+      11,
+      200,
+      4,
+      'Keep search and the current chapter in view. Preserve the reading position.',
+      '优先显示搜索和当前章节，保留阅读位置。',
+    ],
+    [
+      'Reading',
+      '阅读学习',
+      'Material Design 3',
+      'storybook|picture book|reading app|儿童阅读|阅读应用|绘本|阅读进度',
+      4,
+      10,
+      400,
+      2,
+      'Show chapter progress. Provide next and previous actions alongside swipes.',
+      '突出章节进度，提供前后翻页按钮。',
+    ],
+    [
+      'Dining',
+      '餐饮点单',
+      'Material Design 3',
+      'restaurant|cafe|dining|餐厅|点餐|餐饮|咖啡馆|外卖',
+      2,
+      14,
+      260,
+      2,
+      'Group dishes by category. Display options and total before submission.',
+      '按品类组织菜品，确认前清晰展示规格和总价。',
+    ],
+    [
+      'Appointments',
+      '预约服务',
+      'Material Design 3',
+      'appointment|salon|预约服务|美发|美容院|日历预约',
+      1,
+      9,
+      220,
+      1,
+      'Show available dates and let people confirm a time slot.',
+      '按日期展示可选时段，保留确认操作。',
+    ],
   ]
-  const matches = (s) => s.split('|').filter((k) => text.includes(k))
+  // 拆开否定、转折和重新指定的范围。先收集排除项，再选允许的首选方案。
+  const clauses = text
+    .replace(/\b(do not|don['’]t|never|not|avoid)\s+(?:use|keep|prefer)\b/g, '$1')
+    .replace(/\bnot only\b/g, '')
+    .replace(/不只是|不仅仅|不仅/g, '')
+    .replace(
+      /(?:也|且|并)?(?=不要|不用|避免|禁用|禁止|不需要|不使用|\b(?:no|avoid|never|without|do not|don['’]t)\b)/g,
+      ',',
+    )
+    .split(
+      /[,;!?。！？；，\n]|\.(?!\d)|(?:但是|但|改用|改成|而是|保留|只用|只使用|换成|优先用)|\b(?:but|instead use|keep|prefer|use)\b/g,
+    )
+  const wanted = [],
+    avoided = []
+  const neg =
+    /无(?=3d|轮播|导航|收藏|画廊)|不要|不用|不想要?|不能用?|无需|无须|禁止|禁用|拒绝|别用|避免|排除|去掉|移除|关闭|不使用|不需要|不允许|不含|不加|不采用|没有|\b(?:no|not|avoid|without|never|exclude|disable|remove|turn off|don['’]t|do not)\b/
+  for (const part of clauses) {
+    const m = neg.exec(part)
+    if (!m) {
+      wanted.push(part)
+      continue
+    }
+    wanted.push(part.slice(0, m.index))
+    const tail = part
+      .slice(m.index + m[0].length)
+      .replace(/^\s*(?:使用|添加|任何|所有|启用|采用|用|all\b|any\b|use\b|using\b)\s*/, '')
+    const split = tail.split(
+      /(?:希望|想要|需要|请用|并使用|使用|采用|选择|更喜欢|换为|搭配|要用|用(?=粉|青|蓝|紫|绿|黑|深|薄荷|橙|暖))|\b(?:with|using|and add)\b/,
+    )
+    avoided.push(...split.shift().split(/、|和|以及|或|\b(?:or|and)\b(?!\s+white)/))
+    wanted.push(...split)
+  }
+  const positive = wanted.join(' '),
+    negative = avoided.join(' ; ')
+  function hits(source, terms) {
+    return terms
+      .split('|')
+      .filter((k) =>
+        /[一-龥]/.test(k)
+          ? source.includes(k)
+          : new RegExp('\\b' + k.trim() + '(?:s|es)?\\b', 'i').test(source),
+      )
+  }
+  const matches = (s) => hits(positive, s)
   const ranked = profiles
     .map(([en, cn, system, terms, component, demo, duration, palette, reason, why]) => {
       const hits = matches(terms)
@@ -155,22 +270,35 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
         '没有明确行业匹配，先突出单一任务和可见导航。',
       ),
     })
-  const intent = [
-    '3d|ticket|event pass|票根|空间卡|门票',
-    'navigation|menu|dock|导航|菜单|工具栏',
-    'favorite|like button|收藏|点赞',
+  const interactions = [
+    '3d|3-d|ticket|event pass|票根|空间卡|门票|立体|翻面|倾斜|通行证',
+    'navigation|menu|dock|tab|导航|菜单|工具栏|选项卡',
+    'favorite|favourite|like button|save button|收藏|点赞',
     'gallery|expand|lightbox|放大|展开|画廊',
-    'swipe|carousel|stack|轮播|滑动|卡堆',
-  ].findIndex((k) => matches(k).length)
-  if (intent >= 0) plan.component = intent
+    'swipe|carousel|stack|slider|轮播|滑动|卡堆|横滑|滑卡',
+  ]
+  const palettes = [
+    'purple|violet|indigo|紫色|蓝紫|鸢尾',
+    'mint|green|teal|绿色|薄荷|青绿|绿系',
+    'amber|orange|warm|琥珀|橙色|暖色',
+    'berry|pink|rose|粉色|玫红|莓果',
+    'monochrome|black and white|grayscale|黑白|灰阶|单色',
+    'navy|dark blue|深蓝|藏蓝|蓝色',
+  ]
+  const pick = (options, preferred, defaults) => {
+    const excluded = options.map((terms) => hits(negative, terms).length > 0)
+    const explicit = options.findIndex((terms, i) => !excluded[i] && matches(terms).length)
+    const chosen = [explicit, preferred, ...defaults].find((i) => i >= 0 && !excluded[i])
+    return { explicit, chosen, blocked: excluded.flatMap((flag, i) => (flag ? [i] : [])) }
+  }
   const tone =
-    priority === 'auto'
-      ? /简约|专业|克制|minimal|restrained|formal/.test(text)
+    priority !== 'auto'
+      ? priority
+      : /简约|专业|克制|minimal|restrained|formal/.test(positive)
         ? 'quiet'
-        : /活泼|鲜艳|大胆|bold|playful/.test(text)
+        : /活泼|鲜艳|大胆|bold|playful/.test(positive)
           ? 'bold'
           : 'auto'
-      : priority
   if (tone === 'quiet') {
     plan.palette = 1
     plan.duration = Math.min(plan.duration, 300)
@@ -179,31 +307,49 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     plan.palette = 3
     plan.duration = Math.max(plan.duration, 540)
   }
-  const accent = [
-    'purple|violet|indigo|紫色|蓝紫|鸢尾',
-    'mint|green|teal|绿色|薄荷|青绿',
-    'amber|orange|warm|琥珀|橙色|暖色',
-    'berry|pink|rose|粉色|玫红|莓果',
-  ].findIndex((k) => matches(k).length)
-  if (accent >= 0) plan.palette = accent
+  // 餐厅的“菜单”指内容，显式导航仍可覆盖。
+  if (plan.demo === 14) interactions[1] = interactions[1].replace('menu|', '').replace('菜单|', '')
+  const behavior = pick(interactions, plan.component, [1, 3, 2, 4, 0])
+  const color = pick(palettes, plan.palette, [0, 1, 2, 3, 4, 5])
+  plan.conflict = behavior.chosen === undefined || color.chosen === undefined
+  plan.component = behavior.chosen ?? null
+  plan.palette = color.chosen ?? null
+  plan.excluded = { components: behavior.blocked, palettes: color.blocked }
   plan.still =
-    /无动效|无动画|减少动效|减少动态|静态|不要动画|不要动效|低动态|no (motion|animation)|reduced? motion|static only/.test(
-      text,
+    /无动效|无动画|减少动画|减少动效|减少动态|静态|低动态|reduced?[- ]motion|static only|motion[- ]free|animations? off/.test(
+      positive,
+    ) ||
+    avoided.some((x) =>
+      /^\s*(?:一切|全部|所有|任何|页面)?(?:动画|动效|动态效果|过渡效果|animations?\b|motion\b|transitions?\b)/.test(
+        x,
+      ),
     )
+  const duration = positive.match(/(\d+(?:\.\d+)?)\s*(ms\b|s\b|毫秒|秒)/)
+  if (duration) {
+    const ms = Number(duration[1]) * (/^(s|秒)$/.test(duration[2]) ? 1000 : 1)
+    if (ms === 0) plan.still = true
+    else plan.duration = Math.max(100, Math.min(4000, Math.round(ms)))
+  }
+  const intent = behavior.explicit
   plan.componentName = ['Orbit pass', 'Magnetic dock', 'Liquid save', 'Shared gallery', 'Swipe stack'][
     plan.component
   ]
-  plan.paletteName = ['Iris', 'Forest', 'Amber', 'Berry'][plan.palette]
+  plan.paletteName = ['Iris', 'Forest', 'Amber', 'Berry', 'Ink', 'Navy'][plan.palette]
   plan.intent =
     intent >= 0
       ? t('Explicit interaction request', '按指定交互优先选择')
       : t('Based on layout task', '依据布局任务选择')
   if (plan.still) plan.duration = 0
-  plan.mobile = /移动|手机|mobile|touch|小屏/.test(text)
+  plan.mobile = /移动|手机|mobile|touch|小屏/.test(positive)
   plan.constraint = plan.mobile
     ? t('Single column. Add visible controls for gestures.', '单列优先，为手势提供明确按钮。')
     : t('Use responsive columns and a visible focus ring.', '按内容宽度分栏，保留明显的焦点环。')
   plan.alternative = ranked[1].score ? ranked[1].system : null
+  if (plan.conflict)
+    plan.constraint = t(
+      'All available options in a category were excluded. Relax a constraint to continue.',
+      '有一类选项已全部排除，请调整条件后重试。',
+    )
   return plan
 }
 if (typeof module !== 'undefined' && module.exports) {

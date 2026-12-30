@@ -63,6 +63,7 @@ jobs:
           package-manager-cache: false
       - run: npm install --no-audit --no-fund
       - run: node scripts/check-downloads.cjs
+      - run: npm run test:brief
       - run: npm run check:examples
       - run: npm run test:engines
       - run: npm run test:composer

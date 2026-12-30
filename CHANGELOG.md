@@ -1,3 +1,13 @@
+# v1.8.1 · Motion Studio / 推荐与工程恢复
+
+[Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.8.1) · [Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=en) · [中文工作室](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html?lang=zh)
+
+- Respect excluded colors, gestures and motion before applying preferences. Add six project profiles, Ink and Navy, and 60 focused bilingual checks. 优先处理排除条件与静态要求，新增六类场景、黑白和深蓝。
+- Save the last edited project locally. Validate restored data and warn about storage conflicts. 保存工程参数，跳过损坏数据，检测其他标签页的更改。
+- Add a 13-second Motion Studio demo, bilingual quick start and the v1.8.0 upgrade path. 更新演示与安装说明，支持从 v1.8.0 备份升级。
+
+Keep a JSON export before changing browsers. To roll back, move the new skill aside and restore the backup reported by the versioned installer. 回退前导出工程，再将安装器提示的备份恢复到原目录。
+
 # v1.8.0 · Motion Studio / 动效工作室
 
 [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.8.0) · [Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) · [Guide](skills/prism-ui/references/composer.md) · [中文指南](skills/prism-ui/references/zh-CN/composer.md)

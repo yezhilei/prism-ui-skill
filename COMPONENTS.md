@@ -1,4 +1,4 @@
-# Motion Studio · v1.8.0
+# Motion Studio · v1.8.1
 
 The five [studio components](skills/prism-ui/references/composer.md) use a separate export surface. Open [Motion Studio](skills/prism-ui/assets/composer.html) and choose Export. Original gallery adapters are documented below. [中文接入](skills/prism-ui/references/zh-CN/composer.md)
 

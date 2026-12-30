@@ -4,7 +4,11 @@ Open [composer.html](../assets/composer.html) directly with its four neighboring
 
 ## From brief to design
 
-Use the client's actual task, device, palette and motion preferences. For a local shortlist run `node assets/composer-rules.js "Mobile shop with a mint favorite button"` from the skill folder, or use Design brief. The same bilingual keyword scorer ranks ten starting points. Review hits, the suggested system, alternate, layout, component, palette and duration. An explicit interaction can override the industry choice. A request for no motion wins over style. Keep existing product tokens and task requirements ahead of these heuristics. When the match is weak, identify what is unknown and choose a conservative fallback.
+Use the client's actual task, device, palette and motion preferences. For a local shortlist run `node assets/composer-rules.js "Mobile shop with a mint favorite button"` from the skill folder, or use Design brief. The same bilingual keyword scorer ranks sixteen starting points. Review hits, the suggested system, alternate, layout, component, palette and duration. An explicit interaction can override the industry choice. A request for no motion wins over style. Keep existing product tokens and task requirements ahead of these heuristics. When the match is weak, identify what is unknown and choose a conservative fallback.
+
+Exclusions take precedence over explicit choices and defaults. If no candidate remains, revise the brief. Inspect the exclusions for complex phrasing.
+
+Committed edits save one local project in browser storage, without the brief. Reopening validates the draft and restores it unless the URL specifies a component. Export JSON to switch devices or when another tab changes the draft or storage is unavailable.
 
 ## Editing
 

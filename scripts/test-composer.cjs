@@ -171,6 +171,46 @@ async function mount(p, source, kind) {
     await p.emulateMedia({ reducedMotion: 'reduce' })
     await p.waitForFunction(() => document.getElementById('play').disabled)
     assert.equal(await p.locator('.motion').evaluate((el) => el.getAnimations().length), 0)
+    // 通过独立的 HTTPS 来源验证本地草稿，不依赖 file: 的浏览器存储策略。
+    const d = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    watch(d)
+    await d.route('https://draft.test/**', (route) => {
+      const name = new URL(route.request().url()).pathname.slice(1)
+      if (!/^composer[\w.-]+$/.test(name)) return route.abort()
+      return route.fulfill({ path: path.resolve(__dirname, '../skills/prism-ui/assets', name) })
+    })
+    await d.goto('https://draft.test/composer.html?lang=zh')
+    const key = 'prism-ui.motion-studio.v1'
+    await d.locator('#briefOpen').click()
+    await d.locator('#input').fill('私人需求，不要蓝紫和3D，使用粉色收藏按钮')
+    await d.locator('#recommend .primary').first().click()
+    await d.locator('#apply').click()
+    await d.locator('#duration').fill('670')
+    await d.locator('#duration').press('Tab')
+    const raw = await d.evaluate((k) => localStorage.getItem(k), key)
+    assert(raw && !raw.includes('私人需求'))
+    assert.equal(JSON.parse(raw).palette, 3)
+    await d.reload()
+    assert.equal(await d.locator('#draft').getAttribute('data-state'), 'restored')
+    assert.equal(await d.locator('#duration').inputValue(), '670')
+    assert.equal(await d.locator('.love').count(), 1)
+    await d.evaluate((k) => localStorage.setItem(k, '{bad'), key)
+    await d.locator('#duration').fill('800')
+    await d.locator('#duration').press('Tab')
+    assert.equal(await d.locator('#draft').getAttribute('data-state'), 'conflict')
+    assert.equal(await d.evaluate((k) => localStorage.getItem(k), key), '{bad')
+    await d.reload()
+    assert.equal(await d.locator('#draft').getAttribute('data-state'), 'invalid')
+    await d.addInitScript(() =>
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new Error('disabled')
+        },
+      }),
+    )
+    await d.reload()
+    assert.equal(await d.locator('#draft').getAttribute('data-state'), 'blocked')
+    await d.close()
     assert.deepEqual(errors, [])
     console.log('Composer PASS', engine)
   } finally {
