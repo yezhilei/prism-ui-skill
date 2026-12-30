@@ -1,0 +1,101 @@
+name: Publish Prism UI v1.9.0
+on:
+  push:
+    branches: [release/v1.9.0]
+permissions: {}
+jobs:
+  verify-macos:
+    if: github.repository == 'yezhilei/prism-ui-skill' && github.event.created
+    runs-on: macos-26-intel
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ef826a22475347182b8970273c875dbaa3ec462d
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: node --test scripts/install.test.mjs
+      - name: Verify the packaged installer against source
+        shell: bash
+        run: |
+          mkdir demo
+          version=$(node -p "require('./package.json').version")
+          npx --offline --yes --package="./downloads/prism-ui-skill-${version}.tgz" prism-ui gemini demo
+          node scripts/install.mjs gemini demo --check
+  release:
+    needs: verify-macos
+    if: github.repository == 'yezhilei/prism-ui-skill' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TARGET: ef826a22475347182b8970273c875dbaa3ec462d
+      GH_REPO: yezhilei/prism-ui-skill
+    steps:
+      - name: Check out the exact tested main commit
+        uses: actions/checkout@v7
+        with:
+          ref: ef826a22475347182b8970273c875dbaa3ec462d
+          persist-credentials: false
+      - name: Verify checks, source and release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$TARGET"
+          read -r checks pages <<< "52751937895 52751935400"
+          test "$(gh api repos/$GH_REPO/actions/runs/$pages --jq '.head_sha + " " + .conclusion')" = "$TARGET success"
+          test "$(gh api repos/$GH_REPO/actions/runs/$checks --jq .head_sha)" = "$TARGET"
+          gh api repos/$GH_REPO/actions/runs/$checks/jobs | jq -e '
+            (.jobs | length == 6) and
+            ([.jobs[] | select(.name == "verify (macos-latest)")] | length == 1) and
+            all(.jobs[]; .conclusion == "success" or (.name == "verify (macos-latest)" and (.status == "queued" or .status == "in_progress")))
+          '
+          test "$(node -p 'require("./package.json").version')" = 1.9.0
+          node scripts/check-downloads.cjs
+          (cd downloads && sha256sum -c checksums-1.9.0.txt)
+      - name: Publish the stable release and verify its tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Design Intelligence · 智能设计系统
+
+          [Try the lab](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=en&scene=stay) · [中文体验](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=zh&scene=stay) · [中文安装](https://yezhilei.github.io/prism-ui-skill/cn/) · [Test evidence](https://yezhilei.github.io/prism-ui-skill/evidence/)
+
+          Compare three runnable pages from one brief. Lock a palette or layout, regenerate one option and export a standalone HTML file, DESIGN.md, tokens.css and project.json. The 47 interactive demos and five Motion Studio components remain available. React and Vue exports are component-level.
+
+          - Explore 100 bilingual scenarios across 11 task families, 60 styles, 100 palettes and 50 font pairings.
+          - Check conflicting requests and motion bounds. Drafts keep settings locally without the original brief.
+          - This release includes a numeric alignment fix for Linux and imports existing F20–F29 design projects.
+          
+          输入中英文需求，对比三套可交互网页，锁定布局或配色，导出整页与项目设计规范。可用民宿示例测试日期、总价、满房拦截和恢复。示例交易均在本地模拟。字体使用系统回退。配色检查覆盖 2,300 组纯色组合，整站无障碍仍需单独验证。
+
+          ### Install or upgrade · 安装或升级
+
+          From your project root with Node.js 22+ and npm, run the first command for a fresh install or the second to upgrade. The installer backs up recognized versions and stops on local edits.
+
+          ~~~sh
+          npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui codex
+          npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui codex --upgrade
+          ~~~
+
+          手动安装选 prism-ui-v1.9.0.zip，豆包工作版选 prism-ui-doubao-1.9.0.zip，普通聊天可使用中文 TXT。下载后可对照 checksums-1.9.0.txt。旧项目升级前可追加 --upgrade --dry-run 预览。
+
+          [Full changes](https://github.com/yezhilei/prism-ui-skill/compare/v1.8.1...v1.9.0) · [License and asset scope](https://github.com/yezhilei/prism-ui-skill/blob/v1.9.0/NOTICE.md)
+          NOTES
+          gh release create v1.9.0 --target "$TARGET" --latest --title 'Prism UI v1.9.0 · Design Intelligence 智能设计系统' --notes-file "$RUNNER_TEMP/notes.md" downloads/{prism-ui-v1.9.0.zip,prism-ui-doubao-1.9.0.zip,prism-ui-skill-1.9.0.tgz,prism-ui-zh-1.9.0.txt,checksums-1.9.0.txt}
+          test "$(gh api repos/$GH_REPO/commits/v1.9.0 --jq .sha)" = "$TARGET"
+          gh release view v1.9.0 --json url,isDraft,isPrerelease,assets --jq '[.url,.isDraft,.isPrerelease,(.assets | length)]'
+          gh release download v1.9.0 --dir "$RUNNER_TEMP/prism-release"
+          cmp downloads/checksums-1.9.0.txt "$RUNNER_TEMP/prism-release/checksums-1.9.0.txt"
+          (cd "$RUNNER_TEMP/prism-release" && sha256sum -c checksums-1.9.0.txt)
