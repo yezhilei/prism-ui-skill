@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       intel_mac:
-        description: 'Run macOS on Intel instead of Apple Silicon'
+        description: 'Use Intel Mac (uncheck for Apple Silicon)'
         type: boolean
-        default: false
+        default: true
   push:
     branches: [main]
     paths:
@@ -27,8 +27,8 @@ jobs:
         os:
           - ubuntu-latest
           - windows-latest
-          # 默认使用 Apple Silicon。ARM64 队列拥堵时可手动选择 Intel。
-          - ${{ inputs.intel_mac && 'macos-26-intel' || 'macos-latest' }}
+          # 常规提交在 Intel Mac 上执行相同的测试。手动运行时取消勾选即可检查 Apple Silicon。
+          - ${{ (github.event_name == 'push' || inputs.intel_mac) && 'macos-26-intel' || 'macos-latest' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
