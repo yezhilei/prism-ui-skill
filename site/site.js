@@ -129,7 +129,7 @@ function renderSetup(){
  $('#toolTitle').textContent=name;
  $('#scope').textContent=dest;
  $('#officialTool').href=docs;
- const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui '+tool;
+ const command='npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.1.tgz prism-ui '+tool;
  const ask=t('Use $skill-installer to install skills/prism-ui from https://github.com/yezhilei/prism-ui-skill for my account and verify the files.','请用 $skill-installer 从 https://github.com/yezhilei/prism-ui-skill 安装 skills/prism-ui 到用户技能目录并核对文件。');
  const [help,content,label]={
   cli:[t('Run in your project root with Node.js 22+ and npm. Append --check to verify. Existing edits are protected.','在项目根目录运行，需要 Node.js 22+ 和 npm。末尾加 --check 可只读核验。不会覆盖已有改动。'),command,t('Copy command','复制命令')],

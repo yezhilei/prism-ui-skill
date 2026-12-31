@@ -1,5 +1,7 @@
 # Design Intelligence
 
+Use Try example for the three original cases. Enter an opaque sRGB brand in the brief or lock an exact HEX, RGB or HSL value. The engine normalizes to 8-bit HEX. Resolve conflicts by editing the brief or clearing the lock. Check the exact fill, derived on/accent colors, exports and studio handoff. The rules read up to 2,000 characters. Summarize longer briefs into actions and hard constraints. Appointments are simulated. The local image tool accepts JPEG, PNG or WebP up to 20 MiB and 32 MP. Target 1–8192 KB (1024 bytes each). JPEG output flattens transparency onto white and may downscale. The original stays out of the project.
+
 Open [the design lab](../assets/design.html) from disk. Use tabs on narrow screens. Select a task override or lock a palette and grid in Edit constraints. Regenerate one option with its circular arrow. Regenerate all after editing the brief. Local storage keeps project settings only. Export JSON before closing if storage is unavailable. Downloads start with sample data and exclude the raw brief and trial form entries.
 
 Inspect existing tokens and product states first. Use the local rules to narrow options, then check all explicit requirements. Interpretations of nuanced prose, exact brand values and compound tasks need review. Flag unsupported brand constraints instead of silently approximating them. Do not imply that sample transactions are real.

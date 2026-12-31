@@ -1,6 +1,6 @@
 {
   "name": "prism-ui-skill",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "private": true,
   "license": "MIT",
   "description": "Project installer for the Prism UI agent skill",
@@ -26,6 +26,8 @@
     "test:project": "node scripts/test-project.cjs",
     "test:atlas": "node scripts/test-atlas.cjs",
     "test:intent": "node scripts/test-intent.cjs",
+    "test:precision": "node scripts/test-precision.cjs && node scripts/test-colors.cjs",
+    "test:offline191": "node scripts/test-191.cjs",
     "test:brief": "node scripts/test-brief.cjs",
     "test:composer": "node scripts/test-composer.cjs",
     "test:engines": "node scripts/test-engines.cjs",

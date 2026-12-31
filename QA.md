@@ -1,3 +1,29 @@
+## v1.9.1 · Precision / 精确推荐
+
+[复查独立测试 / Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.1/) · [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.1)
+
+- 区分参考背景、当前任务、改口与禁用项。新增周六洁牙时段、图片压缩与精确品牌色示例。在智能设计的示例下拉框里选择前三项即可体验。
+- Preserve opaque sRGB HEX, RGB and HSL through page export, JSON and Motion Studio handoff. Check derived text and focus colors. Transparent fills and wide-gamut colors need manual design.
+- Select a Saturday cleaning slot, compare a local JPEG against the input, or pick a seat with #C2410C. Booking is simulated. No photo upload or server is involved.
+
+### 本地复查 / Reproduce
+
+在仓库根目录执行。Node 22+，浏览器测试先安装 package.json 中的开发依赖和相应 Playwright 浏览器。默认 Chromium 使用 Edge，Chrome 可设置 PRISM_BROWSER=chrome。PRISM_ENGINE 可选择 firefox 或 webkit。
+
+~~~sh
+npm run test:precision
+node scripts/check-independent.cjs
+npm run test:offline191
+node scripts/check-downloads.cjs
+node --test scripts/install.test.mjs
+~~~
+
+两组独立 AI 测试者事前冻结的双语题，各自首次运行使用不同候选代码。第一组 48 道，v1.9.0 通过 30，首次 33。第二组 40 道，旧版通过 19，第一组修复后首次 28，含 2 条回退。主要缺陷是把客户背景当主任务、漏掉严格上限和色彩矛盾。两组已转为已知回归，最后通过 48 和 40。开发回归另计，旧 4/32，新 32/32。evidence/1.9.1 保留冻结的题目、评分器与各轮结果摘要，剔除本地路径、冗余方案字段。sourceSha256 指向原始运行记录，非摘要自身的摘要值。
+
+The two frozen sets were authored independently by AI evaluators. No customer prompts or survey data. After tuning, both sets are regression tests. Do not extrapolate a success rate. Three browser engines ran the exported files offline with touch emulation, including invalid inputs, error recovery and real image encoding. No physical phones were tested. Tests of 512 sampled colors check 32,256 contrast pairs across 1,536 plans. They do not establish full accessibility.
+
+---
+
 # v1.9.0 · 正式版验收 / Local verification
 
 [交互验收页与截图](evidence/index.html) · [指标原始值](evidence/performance.json) · [Design Intelligence](skills/prism-ui/assets/design.html?scene=stay)

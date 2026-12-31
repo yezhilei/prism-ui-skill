@@ -14,6 +14,12 @@ const colors = [
   ['#15171e', '#363a42', '#9ea5ae', '#f3f6fa'],
   ['#06172e', '#103c75', '#4489bd', '#acdeff'],
 ]
+// 时间轴保留基础色板索引，把精确品牌色放在强调色槽。旧项目继续使用原来的色板。
+function studioColors(state) {
+  const base = colors[state.palette]
+  const value = state.brandHex || state.exactColors?.primary
+  return value ? [base[0], value, base[2], base[3]] : base
+}
 const titles = [
   'Orbit pass|空间通行证',
   'Magnetic dock|磁吸导航',
@@ -128,7 +134,21 @@ function validate(obj) {
     return out
   })
   const { component, palette, duration, ease, still } = obj
-  return { version: 1, component, palette, duration, ease, still, frames }
+  if (
+    obj.brandHex !== undefined &&
+    (typeof obj.brandHex !== 'string' || !/^#[a-f0-9]{6}$/i.test(obj.brandHex))
+  )
+    throw Error('Invalid brand')
+  return {
+    version: 1,
+    component,
+    palette,
+    duration,
+    ease,
+    still,
+    frames,
+    ...(obj.brandHex ? { brandHex: obj.brandHex } : {}),
+  }
 }
 let model = initial(/^[0-4]$/.test(query.get('component')) ? +query.get('component') : 0)
 let progress = 100,
@@ -144,7 +164,7 @@ let progress = 100,
   toastTimer
 let brief = t('Music festival ticket', '音乐节门票'),
   priority = 'auto'
-const config = () => ({ ...model, lang, colors: colors[model.palette], ease: easing[model.ease] })
+const config = () => ({ ...model, lang, colors: studioColors(model), ease: easing[model.ease] })
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
   snap = () => JSON.stringify({ ...model, selection: selected, brief, priority })
 // 只存经过同一格式校验的工程数据，原始需求和撤销历史不进入浏览器存储。
@@ -314,8 +334,7 @@ function graph(keep = false) {
     hi = Math.max(...fs.map((f) => f[layer]))
   const y = (v) => (hi === lo ? 42 : 65 - (46 * (v - lo)) / (hi - lo))
   let path = ''
-  for (let u = 0; u <= 200; u++)
-    path += (u ? 'L' : 'M') + u * 3 + ' ' + y(sample(u / 2, layer)).toFixed(2)
+  for (let u = 0; u <= 200; u++) path += (u ? 'L' : 'M') + u * 3 + ' ' + y(sample(u / 2, layer)).toFixed(2)
   $('line').setAttribute('d', path)
   $('area').setAttribute('d', path + 'L600 84H0Z')
   if (!keep) {
@@ -410,9 +429,7 @@ function buildFields() {
       el.onfocus = () => {
         layer = k
         graph(true)
-        group.parentElement
-          .querySelectorAll('div')
-          .forEach((l) => l.classList.toggle('active', l === group))
+        group.parentElement.querySelectorAll('div').forEach((l) => l.classList.toggle('active', l === group))
       }
       const edit = () => {
         stop()
@@ -459,7 +476,7 @@ function sync(rebuild = false) {
       : t('Select a diamond to edit its values.', '选择时间轴上的菱形来编辑该帧。')
   all('#list button').forEach((e, i) => e.setAttribute('aria-pressed', i === model.component))
   all('#palette button').forEach((e, i) => e.setAttribute('aria-pressed', i === model.palette))
-  $('tokens').innerHTML = colors[model.palette]
+  $('tokens').innerHTML = studioColors(model)
     .map((c) => '<i title="' + c + '" style="background:' + c + '"></i>')
     .join('')
   graph()
@@ -481,6 +498,7 @@ function preset(i, plan) {
       describe()
       model.duration = plan.duration || 300
       model.palette = plan.palette
+      if (plan.exactColors?.primary) model.brandHex = plan.exactColors.primary
       model.still = plan.still
     }
     selected = 3
@@ -560,7 +578,7 @@ function planText(p) {
     p.reason,
     p.constraint,
     (p.control === 'date' ? p.componentName : tr(titles[p.component])) + ' · ' + p.duration + ' ms',
-    colors[p.palette].join(' / '),
+    studioColors(p).join(' / '),
     t('Reference #', '参考示例 #') + p.demo,
   ].join('\n')
 }
@@ -613,13 +631,13 @@ function recommend() {
       ' · ' +
       (p.control === 'date' ? p.componentName : tr(titles[p.component])) +
       ' / ' +
-      tr(tones[p.palette]) +
+      (p.exactColors?.primary || tr(tones[p.palette])) +
       ' / ' +
       (p.still ? t('Static', '静态') : p.duration + ' ms'),
   )
   const sw = line('div', '')
   sw.className = 'swatches'
-  for (const color of colors[p.palette]) {
+  for (const color of studioColors(p)) {
     const chip = document.createElement('i')
     chip.style.background = color
     chip.title = color
@@ -684,7 +702,7 @@ $('spec').onclick = async () => {
       })
     : [
         tr(titles[model.component]),
-        colors[model.palette].join(' / '),
+        studioColors(model).join(' / '),
         (model.still ? 0 : model.duration) + ' ms',
       ].join(' · ')
   if (await copy(spec)) tip(t('Design brief copied', '已复制设计方案'))
@@ -695,7 +713,7 @@ const notice =
 function fileText(i) {
   const data = JSON.stringify(config()),
     fn = mountPrism.toString(),
-    license = 'Prism UI v1.9.0 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
+    license = 'Prism UI v1.9.1 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
   if (i === 0)
     return (
       '<!doctype html><html lang="' +
@@ -842,6 +860,7 @@ function render() {
       () =>
         change(() => {
           model.palette = i
+          delete model.brandHex
         }, true),
       tr(tones[i]),
     ),
@@ -887,6 +906,9 @@ if (query.has('component') && query.has('ms')) {
     model.duration = ms || 300
   }
   if (Number.isInteger(ink) && colors[ink]) model.palette = ink
+  const brand = prismPlan.parseColor(query.get('brand') || '')
+  if (brand) model.brandHex = brand
+  else delete model.brandHex
 }
 render()
 if (query.get('brief') === '1') {

@@ -1,17 +1,17 @@
-# Prism UI v1.9.0 中文安装手册
+# Prism UI v1.9.1 中文安装手册
 
 新项目快速安装到 Codex　`npx skills add yezhilei/prism-ui-skill -a codex`
 
-[打开中文指南和同题实测](https://yezhilei.github.io/prism-ui-skill/cn/) · [47 组交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [核验 SHA-256](../downloads/checksums-1.9.0.txt)
+[打开中文指南和同题实测](https://yezhilei.github.io/prism-ui-skill/cn/) · [47 组交互实验室](https://yezhilei.github.io/prism-ui-skill/#play) · [核验 SHA-256](../downloads/checksums-1.9.1.txt)
 
 ## 先看你用的是什么
 
 | 场景 | 文件或入口 | 安装完成的标志 |
 | --- | --- | --- |
-| DeepSeek、豆包普通聊天 | [中文纯提示词](../downloads/prism-ui-zh-1.9.0.txt) | 发出具体需求后获得代码。不会自动加载本地资源 |
-| DeepSeek Harness | [项目包](../downloads/prism-ui-v1.9.0.zip) | 新会话能发现并读取 prism-ui |
+| DeepSeek、豆包普通聊天 | [中文纯提示词](../downloads/prism-ui-zh-1.9.1.txt) | 发出具体需求后获得代码。不会自动加载本地资源 |
+| DeepSeek Harness | [项目包](../downloads/prism-ui-v1.9.1.zip) | 新会话能发现并读取 prism-ui |
 | TRAE 国内版 IDE | 同一个项目包 | 技能面板的项目页签能看到 prism-ui |
-| 豆包工作电脑版 | [专用 ZIP](../downloads/prism-ui-doubao-1.9.0.zip) | 上传后在个人技能中能找到 prism-ui |
+| 豆包工作电脑版 | [专用 ZIP](../downloads/prism-ui-doubao-1.9.1.zip) | 上传后在个人技能中能找到 prism-ui |
 
 ### 普通聊天，无需安装
 
@@ -46,14 +46,14 @@
 在项目根目录用 Node.js 22+ 与 npm 选一行。下面两行分别用于 Harness 和 TRAE。没有 Node.js 就使用上面的手动方式。
 
 ~~~sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui deepseek
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.0.tgz prism-ui trae
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.1.tgz prism-ui deepseek
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.1.tgz prism-ui trae
 ~~~
 
 在所选命令末尾追加 `--check` 校验本地副本。升级官方项目版先加 `--upgrade --dry-run` 预览，再只加 `--upgrade` 执行。已有改动会使升级停止，请保留自己的文件。豆包导入和纯文本不使用这两条命令。
 
 ## 国内访问与离线分享
 
-[JSDMirror 项目包](https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.0/downloads/prism-ui-v1.9.0.zip) · [豆包专用包](https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.0/downloads/prism-ui-doubao-1.9.0.zip) · [纯提示词](https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.0/downloads/prism-ui-zh-1.9.0.txt)
+[JSDMirror 项目包](https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.1/downloads/prism-ui-v1.9.1.zip) · [豆包专用包](https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.1/downloads/prism-ui-doubao-1.9.1.zip) · [纯提示词](https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.1/downloads/prism-ui-zh-1.9.1.txt)
 
-这是第三方国内加速备用线路。可用性取决于网络和缓存。先从官方仓库查看校验值，再在下载目录执行 `Get-FileHash .\\prism-ui-v1.9.0.zip -Algorithm SHA256`（Windows PowerShell）或 `shasum -a 256 prism-ui-v1.9.0.zip`（macOS）。换用其他文件时替换文件名。不一致时不要导入，改用官方源。也可以把核验过的 ZIP 或 TXT 直接发给朋友。
+这是第三方国内加速备用线路。可用性取决于网络和缓存。先从官方仓库查看校验值，再在下载目录执行 `Get-FileHash .\\prism-ui-v1.9.1.zip -Algorithm SHA256`（Windows PowerShell）或 `shasum -a 256 prism-ui-v1.9.1.zip`（macOS）。换用其他文件时替换文件名。不一致时不要导入，改用官方源。也可以把核验过的 ZIP 或 TXT 直接发给朋友。

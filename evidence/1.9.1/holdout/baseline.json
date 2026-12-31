@@ -1,0 +1,2550 @@
+{
+ "frozen": {
+  "cases.json": "7e6930bae7a669801337f4b63e51de34c700d73a42ca14c5995aeb849c464181",
+  "run.cjs": "b50831f60ca8131e5d587e4242a5863930e60e65e1c0daa252a520762e177d28"
+ },
+ "node": "v24.21.0",
+ "dataHash": "bce7c7e2ef42abc2929bb71a18a4337d3c7786f9373e59abe6340dff615f6bd8",
+ "engineHash": "d37b95244a7a2bebe643bf3d38bcd0495a7b7b2f5ab077547c97afc8deafbc5a",
+ "summary": {
+  "all": {
+   "pass": 19,
+   "scene": 22,
+   "total": 40
+  },
+  "zh": {
+   "pass": 10,
+   "scene": 11,
+   "total": 20
+  },
+  "en": {
+   "pass": 9,
+   "scene": 11,
+   "total": 20
+  },
+  "A": {
+   "pass": 5,
+   "scene": 5,
+   "total": 10
+  },
+  "B": {
+   "pass": 3,
+   "scene": 3,
+   "total": 10
+  },
+  "C": {
+   "pass": 4,
+   "scene": 4,
+   "total": 10
+  },
+  "D": {
+   "pass": 7,
+   "scene": 10,
+   "total": 10
+  }
+ },
+ "results": [
+  {
+   "id": "A01",
+   "lang": 0,
+   "scene": "light",
+   "actual": "general",
+   "issue": "信息不足，请指定行业",
+   "errors": [
+    "场景",
+    "缺少三个无阻塞的不同方案",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A02",
+   "lang": 1,
+   "scene": "desk",
+   "actual": "desk",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "desk",
+     "lang": 1,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#3e0f5e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "desk",
+     "lang": 1,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#3e0f5e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "desk",
+     "lang": 1,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#3e0f5e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A03",
+   "lang": 0,
+   "scene": "image",
+   "actual": "general",
+   "issue": "信息不足，请指定行业",
+   "errors": [
+    "场景",
+    "缺少三个无阻塞的不同方案",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A04",
+   "lang": 1,
+   "scene": "salon",
+   "actual": "salon",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "salon",
+     "lang": 1,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#993eb0",
+      "bg": "#eef5ef",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "salon",
+     "lang": 1,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#993eb0",
+      "bg": "#eef5ef",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "salon",
+     "lang": 1,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#993eb0",
+      "bg": "#eef5ef",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A05",
+   "lang": 0,
+   "scene": "noise",
+   "actual": "general",
+   "issue": "信息不足，请指定行业",
+   "errors": [
+    "场景",
+    "缺少三个无阻塞的不同方案",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A06",
+   "lang": 1,
+   "scene": "lecture",
+   "actual": "lecture",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "lecture",
+     "lang": 1,
+     "variant": 0,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#806503",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "420ms"
+     }
+    },
+    {
+     "scene": "lecture",
+     "lang": 1,
+     "variant": 1,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#806503",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "420ms"
+     }
+    },
+    {
+     "scene": "lecture",
+     "lang": 1,
+     "variant": 2,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#806503",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "420ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A07",
+   "lang": 0,
+   "scene": "invoice",
+   "actual": "general",
+   "issue": "信息不足，请指定行业",
+   "errors": [
+    "场景",
+    "缺少三个无阻塞的不同方案",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 0,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#215734",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 1,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#215734",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "general",
+     "lang": 0,
+     "variant": 2,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#215734",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A08",
+   "lang": 1,
+   "scene": "habit",
+   "actual": "build",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "build",
+     "lang": 1,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b204bf",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "build",
+     "lang": 1,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b204bf",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "build",
+     "lang": 1,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b204bf",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A09",
+   "lang": 0,
+   "scene": "grocery",
+   "actual": "grocery",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "grocery",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#735e9a",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "grocery",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#735e9a",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "grocery",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#735e9a",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "lang": 1,
+   "scene": "photo",
+   "actual": "photo",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "photo",
+     "lang": 1,
+     "variant": 0,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#050395",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    },
+    {
+     "scene": "photo",
+     "lang": 1,
+     "variant": 1,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#050395",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    },
+    {
+     "scene": "photo",
+     "lang": 1,
+     "variant": 2,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#050395",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B01",
+   "lang": 0,
+   "scene": "cinema",
+   "actual": "concert",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "concert",
+     "lang": 0,
+     "variant": 0,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "840ms"
+     }
+    },
+    {
+     "scene": "concert",
+     "lang": 0,
+     "variant": 1,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "840ms"
+     }
+    },
+    {
+     "scene": "concert",
+     "lang": 0,
+     "variant": 2,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "840ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "lang": 1,
+   "scene": "ferry",
+   "actual": "tour",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "tour",
+     "lang": 1,
+     "variant": 0,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b204bf",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    },
+    {
+     "scene": "tour",
+     "lang": 1,
+     "variant": 1,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b204bf",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    },
+    {
+     "scene": "tour",
+     "lang": 1,
+     "variant": 2,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b204bf",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "lang": 0,
+   "scene": "brew",
+   "actual": "brew",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "brew",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "brew",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "brew",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "lang": 1,
+   "scene": "bug",
+   "actual": "guide",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "guide",
+     "lang": 1,
+     "variant": 0,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#026044",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "guide",
+     "lang": 1,
+     "variant": 1,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#026044",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "guide",
+     "lang": 1,
+     "variant": 2,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#026044",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "lang": 0,
+   "scene": "stay",
+   "actual": "studio",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "studio",
+     "lang": 0,
+     "variant": 0,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#84673e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    },
+    {
+     "scene": "studio",
+     "lang": 0,
+     "variant": 1,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#84673e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    },
+    {
+     "scene": "studio",
+     "lang": 0,
+     "variant": 2,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#84673e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "lang": 1,
+   "scene": "dental",
+   "actual": "clinic",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "clinic",
+     "lang": 1,
+     "variant": 0,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b45304",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    },
+    {
+     "scene": "clinic",
+     "lang": 1,
+     "variant": 1,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b45304",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    },
+    {
+     "scene": "clinic",
+     "lang": 1,
+     "variant": 2,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b45304",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "lang": 0,
+   "scene": "campus",
+   "actual": "campus",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "campus",
+     "lang": 0,
+     "variant": 0,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#7a201e",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "420ms"
+     }
+    },
+    {
+     "scene": "campus",
+     "lang": 0,
+     "variant": 1,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#7a201e",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "420ms"
+     }
+    },
+    {
+     "scene": "campus",
+     "lang": 0,
+     "variant": 2,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#7a201e",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "420ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B08",
+   "lang": 1,
+   "scene": "leave",
+   "actual": "expense",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "expense",
+     "lang": 1,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "expense",
+     "lang": 1,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "expense",
+     "lang": 1,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B09",
+   "lang": 0,
+   "scene": "metro",
+   "actual": "metro",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "metro",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "metro",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "metro",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#5b2182",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "lang": 1,
+   "scene": "book",
+   "actual": "grocery",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "grocery",
+     "lang": 1,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#735e9a",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "grocery",
+     "lang": 1,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#735e9a",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "grocery",
+     "lang": 1,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#735e9a",
+      "bg": "#f0f2f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "lang": 0,
+   "scene": "expense",
+   "actual": "book",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "book",
+     "lang": 0,
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#0a7871",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "200ms"
+     }
+    },
+    {
+     "scene": "book",
+     "lang": 0,
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#0a7871",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "200ms"
+     }
+    },
+    {
+     "scene": "book",
+     "lang": 0,
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#0a7871",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "200ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "lang": 1,
+   "scene": "ads",
+   "actual": "salon",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "salon",
+     "lang": 1,
+     "variant": 0,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#427502",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "salon",
+     "lang": 1,
+     "variant": 1,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#427502",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "salon",
+     "lang": 1,
+     "variant": 2,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#427502",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "lang": 0,
+   "scene": "asset",
+   "actual": "asset",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "asset",
+     "lang": 0,
+     "variant": 0,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b7aecd",
+      "bg": "#14161a",
+      "success": "#91dfab",
+      "on": "#101011",
+      "ms": "280ms"
+     }
+    },
+    {
+     "scene": "asset",
+     "lang": 0,
+     "variant": 1,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b7aecd",
+      "bg": "#14161a",
+      "success": "#91dfab",
+      "on": "#101011",
+      "ms": "280ms"
+     }
+    },
+    {
+     "scene": "asset",
+     "lang": 0,
+     "variant": 2,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#b7aecd",
+      "bg": "#14161a",
+      "success": "#91dfab",
+      "on": "#101011",
+      "ms": "280ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "lang": 1,
+   "scene": "lost",
+   "actual": "lost",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "lost",
+     "lang": 1,
+     "variant": 0,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#75024b",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "360ms"
+     }
+    },
+    {
+     "scene": "lost",
+     "lang": 1,
+     "variant": 1,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#75024b",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "360ms"
+     }
+    },
+    {
+     "scene": "lost",
+     "lang": 1,
+     "variant": 2,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#75024b",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "360ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "lang": 0,
+   "scene": "hire",
+   "actual": "hire",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "hire",
+     "lang": 0,
+     "variant": 0,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#162857",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "hire",
+     "lang": 0,
+     "variant": 1,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#162857",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    },
+    {
+     "scene": "hire",
+     "lang": 0,
+     "variant": 2,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#162857",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "240ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "lang": 1,
+   "scene": "team",
+   "actual": "bread",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "bread",
+     "lang": 1,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#026025",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "bread",
+     "lang": 1,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#026025",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "bread",
+     "lang": 1,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#026025",
+      "bg": "#ffefdc",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "lang": 0,
+   "scene": "support",
+   "actual": "photo",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "photo",
+     "lang": 0,
+     "variant": 0,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#050395",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    },
+    {
+     "scene": "photo",
+     "lang": 0,
+     "variant": 1,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#050395",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    },
+    {
+     "scene": "photo",
+     "lang": 0,
+     "variant": 2,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#050395",
+      "bg": "#ffffff",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "720ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "lang": 1,
+   "scene": "park",
+   "actual": "bus",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "bus",
+     "lang": 1,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#3605e9",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "bus",
+     "lang": 1,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#3605e9",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "bus",
+     "lang": 1,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#3605e9",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "lang": 0,
+   "scene": "guide",
+   "actual": "museumwalk",
+   "issue": "",
+   "errors": [
+    "场景",
+    "1/场景或语言",
+    "2/场景或语言",
+    "3/场景或语言"
+   ],
+   "options": [
+    {
+     "scene": "museumwalk",
+     "lang": 0,
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#212121",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "200ms"
+     }
+    },
+    {
+     "scene": "museumwalk",
+     "lang": 0,
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#212121",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "200ms"
+     }
+    },
+    {
+     "scene": "museumwalk",
+     "lang": 0,
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#212121",
+      "bg": "#fcf8f5",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "200ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "lang": 1,
+   "scene": "podcast",
+   "actual": "podcast",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "podcast",
+     "lang": 1,
+     "variant": 0,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#84673e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    },
+    {
+     "scene": "podcast",
+     "lang": 1,
+     "variant": 1,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#84673e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    },
+    {
+     "scene": "podcast",
+     "lang": 1,
+     "variant": 2,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#84673e",
+      "bg": "#eef4fb",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "480ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D01",
+   "lang": 0,
+   "scene": "archive",
+   "actual": "archive",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "archive",
+     "lang": 0,
+     "variant": 0,
+     "ms": 95,
+     "bounds": {
+      "min": 0,
+      "max": 95
+     },
+     "tokens": {
+      "primary": "#0549f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "95ms"
+     }
+    },
+    {
+     "scene": "archive",
+     "lang": 0,
+     "variant": 1,
+     "ms": 95,
+     "bounds": {
+      "min": 0,
+      "max": 95
+     },
+     "tokens": {
+      "primary": "#0549f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "95ms"
+     }
+    },
+    {
+     "scene": "archive",
+     "lang": 0,
+     "variant": 2,
+     "ms": 95,
+     "bounds": {
+      "min": 0,
+      "max": 95
+     },
+     "tokens": {
+      "primary": "#0549f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "95ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "lang": 1,
+   "scene": "recipe",
+   "actual": "recipe",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "recipe",
+     "lang": 1,
+     "variant": 0,
+     "ms": 215,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 215
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "215ms"
+     }
+    },
+    {
+     "scene": "recipe",
+     "lang": 1,
+     "variant": 1,
+     "ms": 215,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 215
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "215ms"
+     }
+    },
+    {
+     "scene": "recipe",
+     "lang": 1,
+     "variant": 2,
+     "ms": 215,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 215
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "215ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "lang": 0,
+   "scene": "lightmix",
+   "actual": "lightmix",
+   "issue": "",
+   "errors": [
+    "1/指定时长",
+    "2/指定时长",
+    "3/指定时长"
+   ],
+   "options": [
+    {
+     "scene": "lightmix",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#bd60fc",
+      "bg": "#000000",
+      "success": "#91dfab",
+      "on": "#101011",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "lightmix",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#bd60fc",
+      "bg": "#000000",
+      "success": "#91dfab",
+      "on": "#101011",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "lightmix",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#bd60fc",
+      "bg": "#000000",
+      "success": "#91dfab",
+      "on": "#101011",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "lang": 1,
+   "scene": "vendor",
+   "actual": "vendor",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "vendor",
+     "lang": 1,
+     "variant": 0,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#17345e",
+      "on": "#ffffff",
+      "ms": "280ms"
+     }
+    },
+    {
+     "scene": "vendor",
+     "lang": 1,
+     "variant": 1,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#17345e",
+      "on": "#ffffff",
+      "ms": "280ms"
+     }
+    },
+    {
+     "scene": "vendor",
+     "lang": 1,
+     "variant": 2,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#17345e",
+      "on": "#ffffff",
+      "ms": "280ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "lang": 0,
+   "scene": "stock",
+   "actual": "stock",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "stock",
+     "lang": 0,
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 260,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#126b02",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "stock",
+     "lang": 0,
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 260,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#126b02",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    },
+    {
+     "scene": "stock",
+     "lang": 0,
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 260,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#126b02",
+      "bg": "#f5efe7",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "320ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D06",
+   "lang": 1,
+   "scene": "bike",
+   "actual": "bike",
+   "issue": "",
+   "errors": [
+    "1/时长上限",
+    "2/时长上限",
+    "3/时长上限"
+   ],
+   "options": [
+    {
+     "scene": "bike",
+     "lang": 1,
+     "variant": 0,
+     "ms": 100,
+     "bounds": {
+      "min": 0,
+      "max": 100
+     },
+     "tokens": {
+      "primary": "#360395",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "100ms"
+     }
+    },
+    {
+     "scene": "bike",
+     "lang": 1,
+     "variant": 1,
+     "ms": 100,
+     "bounds": {
+      "min": 0,
+      "max": 100
+     },
+     "tokens": {
+      "primary": "#360395",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "100ms"
+     }
+    },
+    {
+     "scene": "bike",
+     "lang": 1,
+     "variant": 2,
+     "ms": 100,
+     "bounds": {
+      "min": 0,
+      "max": 100
+     },
+     "tokens": {
+      "primary": "#360395",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "100ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D07",
+   "lang": 0,
+   "scene": "video",
+   "actual": "video",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "video",
+     "lang": 0,
+     "variant": 0,
+     "ms": 135,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 135
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#215734",
+      "on": "#ffffff",
+      "ms": "135ms"
+     }
+    },
+    {
+     "scene": "video",
+     "lang": 0,
+     "variant": 1,
+     "ms": 135,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 135
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#215734",
+      "on": "#ffffff",
+      "ms": "135ms"
+     }
+    },
+    {
+     "scene": "video",
+     "lang": 0,
+     "variant": 2,
+     "ms": 135,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 135
+     },
+     "tokens": {
+      "primary": "#174838",
+      "bg": "#f8f5ed",
+      "success": "#215734",
+      "on": "#ffffff",
+      "ms": "135ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D08",
+   "lang": 1,
+   "scene": "parcel",
+   "actual": "parcel",
+   "issue": "",
+   "errors": [],
+   "options": [
+    {
+     "scene": "parcel",
+     "lang": 1,
+     "variant": 0,
+     "ms": 145,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 145
+     },
+     "tokens": {
+      "primary": "#244101",
+      "bg": "#eef5ef",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "145ms"
+     }
+    },
+    {
+     "scene": "parcel",
+     "lang": 1,
+     "variant": 1,
+     "ms": 145,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 145
+     },
+     "tokens": {
+      "primary": "#244101",
+      "bg": "#eef5ef",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "145ms"
+     }
+    },
+    {
+     "scene": "parcel",
+     "lang": 1,
+     "variant": 2,
+     "ms": 145,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 145
+     },
+     "tokens": {
+      "primary": "#244101",
+      "bg": "#eef5ef",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "145ms"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D09",
+   "lang": 0,
+   "scene": "quality",
+   "actual": "quality",
+   "issue": "调整动效上下限或指定时长。",
+   "errors": [],
+   "options": []
+  },
+  {
+   "id": "D10",
+   "lang": 1,
+   "scene": "news",
+   "actual": "news",
+   "issue": "",
+   "errors": [
+    "冲突未拦截或未提示"
+   ],
+   "options": [
+    {
+     "scene": "news",
+     "lang": 1,
+     "variant": 0,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "360ms"
+     }
+    },
+    {
+     "scene": "news",
+     "lang": 1,
+     "variant": 1,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "360ms"
+     }
+    },
+    {
+     "scene": "news",
+     "lang": 1,
+     "variant": 2,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "tokens": {
+      "primary": "#8405f3",
+      "bg": "#f8f5ed",
+      "success": "#145632",
+      "on": "#ffffff",
+      "ms": "360ms"
+     }
+    }
+   ]
+  }
+ ],
+ "sourceSha256": "44b9032dd02a8a66edc232c92c49f6138f218da3713d0ead656aa3ee50613548"
+}

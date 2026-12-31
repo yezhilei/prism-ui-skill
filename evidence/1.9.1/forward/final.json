@@ -1,0 +1,2466 @@
+{
+ "node": "v24.21.0",
+ "hashes": {
+  "forward191.cjs": "55d54f2ba793a5ec352b3046d13e2bb1711b8fab3c2730a9ca367875c5b17ba1",
+  "forward191.json": "68e35b4a3f55e644247780ed99300d219cb61bb6358a9afcee1bc52f22b4e44a"
+ },
+ "inputs": {
+  "design-data.js": "35197275de2cd8e290b9ad9979e2fd0637eca74a8cc7d47bb6a43914c7cf5cd7",
+  "design-page.js": "b376b3abce39e708a2fd2efec5d37f059b9a07cfe9d25fef6e264168f8b50f97",
+  "design-engine.js": "5ed24e8f809899799c3d17d977668726842ebc311fd5174470d764ea2e145ce9"
+ },
+ "summary": {
+  "all": {
+   "passed": 48,
+   "total": 48
+  },
+  "industry": {
+   "passed": 16,
+   "total": 16
+  },
+  "revision": {
+   "passed": 12,
+   "total": 12
+  },
+  "color": {
+   "passed": 12,
+   "total": 12
+  },
+  "mixed": {
+   "passed": 8,
+   "total": 8
+  },
+  "zh": {
+   "passed": 24,
+   "total": 24
+  },
+  "en": {
+   "passed": 24,
+   "total": 24
+  }
+ },
+ "rows": [
+  {
+   "id": "I01",
+   "brief": "园区访客开车来之前，想先在手机上把明天下午的车位预留好。做个能确认停车时间的页面。",
+   "passed": true,
+   "errors": [],
+   "actual": "park",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "park",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5d2db6",
+     "success": "#145632"
+    },
+    {
+     "scene": "park",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5d2db6",
+     "success": "#145632"
+    },
+    {
+     "scene": "park",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5d2db6",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I02",
+   "brief": "Design a grocery delivery checkout for a neighborhood co-op. Families need to review produce quantities and pick a delivery window.",
+   "passed": true,
+   "errors": [],
+   "actual": "grocery",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "grocery",
+     "variant": 0,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#bf0430",
+     "success": "#145632"
+    },
+    {
+     "scene": "grocery",
+     "variant": 1,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#bf0430",
+     "success": "#145632"
+    },
+    {
+     "scene": "grocery",
+     "variant": 2,
+     "ms": 360,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#bf0430",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I03",
+   "brief": "我们给居民做了一个报事小程序。第一屏先解决路灯坏了怎么上报，要能定位到哪根灯杆。",
+   "passed": true,
+   "errors": [],
+   "actual": "light",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "light",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#735e9a",
+     "success": "#145632"
+    },
+    {
+     "scene": "light",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#735e9a",
+     "success": "#145632"
+    },
+    {
+     "scene": "light",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#735e9a",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I04",
+   "brief": "Our warehouse runs out of parts between deliveries. I need a stock planning screen where buyers can adjust reorder quantities.",
+   "passed": true,
+   "errors": [],
+   "actual": "stock",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "stock",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#360395",
+     "success": "#145632"
+    },
+    {
+     "scene": "stock",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#360395",
+     "success": "#145632"
+    },
+    {
+     "scene": "stock",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#360395",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I05",
+   "brief": "把学生会的讲座报名搬到线上，学生看完嘉宾介绍就能留一个名额。",
+   "passed": true,
+   "errors": [],
+   "actual": "lecture",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "lecture",
+     "variant": 0,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#806503",
+     "success": "#145632"
+    },
+    {
+     "scene": "lecture",
+     "variant": 1,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#806503",
+     "success": "#145632"
+    },
+    {
+     "scene": "lecture",
+     "variant": 2,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#806503",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I06",
+   "brief": "Build a page for lab managers to check how much of their research funds is still available and allocate the rest.",
+   "passed": true,
+   "errors": [],
+   "actual": "fund",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "fund",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#3605e9",
+     "success": "#145632"
+    },
+    {
+     "scene": "fund",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#3605e9",
+     "success": "#145632"
+    },
+    {
+     "scene": "fund",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#3605e9",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I07",
+   "brief": "给面包店做个明早自取的预订页，顾客晚上选好吐司和可颂的数量，店里按单烤。",
+   "passed": true,
+   "errors": [],
+   "actual": "bread",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "bread",
+     "variant": 0,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fac60c",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "bread",
+     "variant": 1,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fac60c",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "bread",
+     "variant": 2,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fac60c",
+     "success": "#91dfab"
+    }
+   ]
+  },
+  {
+   "id": "I08",
+   "brief": "A commuter is trying to get from the red line to the airport by subway. Show a metro route with the interchange highlighted.",
+   "passed": true,
+   "errors": [],
+   "actual": "metro",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "metro",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5b2182",
+     "success": "#145632"
+    },
+    {
+     "scene": "metro",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5b2182",
+     "success": "#145632"
+    },
+    {
+     "scene": "metro",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5b2182",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I09",
+   "brief": "我在给博物馆做藏品入库系统，文保人员录入编号后还要检查年代和保存情况。",
+   "passed": true,
+   "errors": [],
+   "actual": "museum",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "museum",
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#244101",
+     "success": "#145632"
+    },
+    {
+     "scene": "museum",
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#244101",
+     "success": "#145632"
+    },
+    {
+     "scene": "museum",
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#244101",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I10",
+   "brief": "Create a tool that lets an editor fade the audio out at the end of a clip, with a preview before saving.",
+   "passed": true,
+   "errors": [],
+   "actual": "sound",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "sound",
+     "variant": 0,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#993eb0",
+     "success": "#145632"
+    },
+    {
+     "scene": "sound",
+     "variant": 1,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#993eb0",
+     "success": "#145632"
+    },
+    {
+     "scene": "sound",
+     "variant": 2,
+     "ms": 280,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#993eb0",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I11",
+   "brief": "私教工作室想让会员自己约教练，选训练项目、日期和空闲时间段后确认。",
+   "passed": true,
+   "errors": [],
+   "actual": "coach",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "coach",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0704c9",
+     "success": "#145632"
+    },
+    {
+     "scene": "coach",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0704c9",
+     "success": "#145632"
+    },
+    {
+     "scene": "coach",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0704c9",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I12",
+   "brief": "We want our HR team to coordinate interviews. Show candidate names, panel availability and a button to confirm each interview slot.",
+   "passed": true,
+   "errors": [],
+   "actual": "hire",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "hire",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#038031",
+     "success": "#145632"
+    },
+    {
+     "scene": "hire",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#038031",
+     "success": "#145632"
+    },
+    {
+     "scene": "hire",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#038031",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I13",
+   "brief": "给法务部做一页供应商准入审核，采购提交资料后，法务能退回补充或通过。",
+   "passed": true,
+   "errors": [],
+   "actual": "vendor",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "vendor",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#050395",
+     "success": "#145632"
+    },
+    {
+     "scene": "vendor",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#050395",
+     "success": "#145632"
+    },
+    {
+     "scene": "vendor",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#050395",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I14",
+   "brief": "Help parents buy adjacent cinema seats for a Saturday matinee. Make the screen direction easy to spot.",
+   "passed": true,
+   "errors": [],
+   "actual": "cinema",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "cinema",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#360395",
+     "success": "#145632"
+    },
+    {
+     "scene": "cinema",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#360395",
+     "success": "#145632"
+    },
+    {
+     "scene": "cinema",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#360395",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I15",
+   "brief": "新生迎新做一个校园导航页，从东门步行到宿舍怎么走，途中标出食堂。",
+   "passed": true,
+   "errors": [],
+   "actual": "campus",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "campus",
+     "variant": 0,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#7a201e",
+     "success": "#145632"
+    },
+    {
+     "scene": "campus",
+     "variant": 1,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#7a201e",
+     "success": "#145632"
+    },
+    {
+     "scene": "campus",
+     "variant": 2,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#7a201e",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "I16",
+   "brief": "I need an independent bookshop storefront for readers to browse staff picks and add a paperback to their basket.",
+   "passed": true,
+   "errors": [],
+   "actual": "book",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "book",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0511f3",
+     "success": "#145632"
+    },
+    {
+     "scene": "book",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0511f3",
+     "success": "#145632"
+    },
+    {
+     "scene": "book",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0511f3",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R01",
+   "brief": "上次说的门诊挂号先放下，这次改成做美发预约，顾客自己挑发型师。",
+   "passed": true,
+   "errors": [],
+   "actual": "salon",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "salon",
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#427502",
+     "success": "#145632"
+    },
+    {
+     "scene": "salon",
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#427502",
+     "success": "#145632"
+    },
+    {
+     "scene": "salon",
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#427502",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "brief": "Ignore the old hotel booking brief. We're building an airport shuttle ticket page instead, with pickup times and seats.",
+   "passed": true,
+   "errors": [],
+   "actual": "bus",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "bus",
+     "variant": 0,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#9f1b03",
+     "success": "#145632"
+    },
+    {
+     "scene": "bus",
+     "variant": 1,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#9f1b03",
+     "success": "#145632"
+    },
+    {
+     "scene": "bus",
+     "variant": 2,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#9f1b03",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "brief": "音乐会选座做得克制点，别自动播放，也不要轮播。座位图必须一直在。",
+   "passed": true,
+   "errors": [],
+   "actual": "concert",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "concert",
+     "variant": 0,
+     "ms": 300,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#46602d",
+     "success": "#145632"
+    },
+    {
+     "scene": "concert",
+     "variant": 1,
+     "ms": 300,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#46602d",
+     "success": "#145632"
+    },
+    {
+     "scene": "concert",
+     "variant": 2,
+     "ms": 300,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#46602d",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "brief": "For the expense approval workflow, keep every animation at or below 180 ms so our reviewers can work quickly.",
+   "passed": true,
+   "errors": [],
+   "actual": "expense",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "expense",
+     "variant": 0,
+     "ms": 179,
+     "bounds": {
+      "min": 0,
+      "max": 179
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5b2182",
+     "success": "#145632"
+    },
+    {
+     "scene": "expense",
+     "variant": 1,
+     "ms": 179,
+     "bounds": {
+      "min": 0,
+      "max": 179
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5b2182",
+     "success": "#145632"
+    },
+    {
+     "scene": "expense",
+     "variant": 2,
+     "ms": 179,
+     "bounds": {
+      "min": 0,
+      "max": 179
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#5b2182",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R05",
+   "brief": "手冲咖啡商城的按钮反馈原来定了 450 毫秒，现在统一改成 160 毫秒，按新数字出。",
+   "passed": true,
+   "errors": [],
+   "actual": "brew",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "brew",
+     "variant": 0,
+     "ms": 160,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 160
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#d40488",
+     "success": "#145632"
+    },
+    {
+     "scene": "brew",
+     "variant": 1,
+     "ms": 160,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 160
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#d40488",
+     "success": "#145632"
+    },
+    {
+     "scene": "brew",
+     "variant": 2,
+     "ms": 160,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 160
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#d40488",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R06",
+   "brief": "Give the photo portfolio a quiet reading flow. No carousel or autoplay, please, and no favorite button.",
+   "passed": true,
+   "errors": [],
+   "actual": "photo",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "photo",
+     "variant": 0,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#050395",
+     "success": "#145632"
+    },
+    {
+     "scene": "photo",
+     "variant": 1,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#050395",
+     "success": "#145632"
+    },
+    {
+     "scene": "photo",
+     "variant": 2,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#050395",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R07",
+   "brief": "做一个旅行清单，动效控制在 120 到 220 毫秒之间，太快看不清，太慢又耽误勾选。",
+   "passed": true,
+   "errors": [],
+   "actual": "trip",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "trip",
+     "variant": 0,
+     "ms": 220,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 220
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#a9514f",
+     "success": "#145632"
+    },
+    {
+     "scene": "trip",
+     "variant": 1,
+     "ms": 220,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 220
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#a9514f",
+     "success": "#145632"
+    },
+    {
+     "scene": "trip",
+     "variant": 2,
+     "ms": 220,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 220
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#a9514f",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R08",
+   "brief": "It's a ferry pass page, not a rail seat reservation. Let people choose a sailing before purchasing their tickets.",
+   "passed": true,
+   "errors": [],
+   "actual": "ferry",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "ferry",
+     "variant": 0,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#030256",
+     "success": "#145632"
+    },
+    {
+     "scene": "ferry",
+     "variant": 1,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#030256",
+     "success": "#145632"
+    },
+    {
+     "scene": "ferry",
+     "variant": 2,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#030256",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R09",
+   "brief": "费用审批那个需求取消了。现在主管只要批假，做假期审核，上面要显示还剩几天年假。",
+   "passed": true,
+   "errors": [],
+   "actual": "leave",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "leave",
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#037895",
+     "success": "#145632"
+    },
+    {
+     "scene": "leave",
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#037895",
+     "success": "#145632"
+    },
+    {
+     "scene": "leave",
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#037895",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "brief": "The course progress screen should have no autoplay. Please limit transitions to 0.2 seconds at most.",
+   "passed": true,
+   "errors": [],
+   "actual": "course",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "course",
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 200
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#600402",
+     "success": "#145632"
+    },
+    {
+     "scene": "course",
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 200
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#600402",
+     "success": "#145632"
+    },
+    {
+     "scene": "course",
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 200
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#600402",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R11",
+   "brief": "给宠物护理预约做移动端界面，禁用轮播。动画时长不能超过 250ms。",
+   "passed": true,
+   "errors": [],
+   "actual": "pet",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "pet",
+     "variant": 0,
+     "ms": 250,
+     "bounds": {
+      "min": 0,
+      "max": 250
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#3605e9",
+     "success": "#145632"
+    },
+    {
+     "scene": "pet",
+     "variant": 1,
+     "ms": 250,
+     "bounds": {
+      "min": 0,
+      "max": 250
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#3605e9",
+     "success": "#145632"
+    },
+    {
+     "scene": "pet",
+     "variant": 2,
+     "ms": 250,
+     "bounds": {
+      "min": 0,
+      "max": 250
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#3605e9",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "R12",
+   "brief": "Design a bug report form for our testers. Use exactly 210ms for the confirmation animation, with no carousel anywhere.",
+   "passed": true,
+   "errors": [],
+   "actual": "bug",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "bug",
+     "variant": 0,
+     "ms": 210,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 210
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#1e677a",
+     "success": "#145632"
+    },
+    {
+     "scene": "bug",
+     "variant": 1,
+     "ms": 210,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 210
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#1e677a",
+     "success": "#145632"
+    },
+    {
+     "scene": "bug",
+     "variant": 2,
+     "ms": 210,
+     "bounds": {
+      "min": 0,
+      "max": 4000,
+      "exact": 210
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#1e677a",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "brief": "给湖畔民宿做订房页，背景用象牙白，主按钮用森林绿。",
+   "passed": true,
+   "errors": [],
+   "actual": "stay",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "stay",
+     "variant": 0,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    },
+    {
+     "scene": "stay",
+     "variant": 1,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    },
+    {
+     "scene": "stay",
+     "variant": 2,
+     "ms": 480,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "brief": "Our team kanban needs a navy primary button and a green success indicator. Keep those two roles separate.",
+   "passed": true,
+   "errors": [],
+   "actual": "team",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "team",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#175e38"
+    },
+    {
+     "scene": "team",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#175e38"
+    },
+    {
+     "scene": "team",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#175e38"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "brief": "做工地巡检页，主色要用橙色，完成检查的成功提示用绿色，别把两种颜色对调了。",
+   "passed": true,
+   "errors": [],
+   "actual": "build",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "build",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b45304",
+     "success": "#175e38"
+    },
+    {
+     "scene": "build",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b45304",
+     "success": "#175e38"
+    },
+    {
+     "scene": "build",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b45304",
+     "success": "#175e38"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "brief": "For the dental visit scheduler, use our precise brand value #23548A for primary actions on a light background.",
+   "passed": true,
+   "errors": [],
+   "actual": "dental",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "dental",
+     "variant": 0,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "primary": "#23548a"
+     },
+     "intent": null,
+     "primary": "#23548a",
+     "success": "#145632"
+    },
+    {
+     "scene": "dental",
+     "variant": 1,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "primary": "#23548a"
+     },
+     "intent": null,
+     "primary": "#23548a",
+     "success": "#145632"
+    },
+    {
+     "scene": "dental",
+     "variant": 2,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "primary": "#23548a"
+     },
+     "intent": null,
+     "primary": "#23548a",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "brief": "发票核对页面请沿用旧系统配色，背景色 #FAF7F0，正文 #242B33，主色 #714124。",
+   "passed": true,
+   "errors": [],
+   "actual": "invoice",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "invoice",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "bg": "#faf7f0",
+      "text": "#242b33",
+      "primary": "#714124"
+     },
+     "intent": null,
+     "primary": "#714124",
+     "success": "#145632"
+    },
+    {
+     "scene": "invoice",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "bg": "#faf7f0",
+      "text": "#242b33",
+      "primary": "#714124"
+     },
+     "intent": null,
+     "primary": "#714124",
+     "success": "#145632"
+    },
+    {
+     "scene": "invoice",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "bg": "#faf7f0",
+      "text": "#242b33",
+      "primary": "#714124"
+     },
+     "intent": null,
+     "primary": "#714124",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "brief": "Design a dark mode podcast editing workspace. The canvas should be dark and the main controls should use pink as their primary color.",
+   "passed": true,
+   "errors": [],
+   "actual": "podcast",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "podcast",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fc55be",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "podcast",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fc55be",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "podcast",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fc55be",
+     "success": "#91dfab"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "brief": "给鲜花订购页改一下配色。之前的粉色主按钮不要了，主色改成深蓝，成功提示还是绿色。",
+   "passed": true,
+   "errors": [],
+   "actual": "floral",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "floral",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#175e38"
+    },
+    {
+     "scene": "floral",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#175e38"
+    },
+    {
+     "scene": "floral",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#175e38"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "brief": "I'm refreshing our device manual. Keep the background white and use #17364F for body text so it matches our printed guide.",
+   "passed": true,
+   "errors": [],
+   "actual": "manual",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "manual",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "text": "#17364f",
+      "bg": "#ffffff"
+     },
+     "intent": null,
+     "primary": "#8a89c8",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "manual",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "text": "#17364f",
+      "bg": "#ffffff"
+     },
+     "intent": null,
+     "primary": "#8a89c8",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "manual",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "text": "#17364f",
+      "bg": "#ffffff"
+     },
+     "intent": null,
+     "primary": "#8a89c8",
+     "success": "#91dfab"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "brief": "售后工单页用浅色模式，成功色指定为 #136B51，错误色指定为 #A52936，和现有系统一致。",
+   "passed": true,
+   "errors": [],
+   "actual": "support",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "support",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "success": "#136b51",
+      "danger": "#a52936"
+     },
+     "intent": null,
+     "primary": "#6d04c9",
+     "success": "#136b51"
+    },
+    {
+     "scene": "support",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "success": "#136b51",
+      "danger": "#a52936"
+     },
+     "intent": null,
+     "primary": "#6d04c9",
+     "success": "#136b51"
+    },
+    {
+     "scene": "support",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "success": "#136b51",
+      "danger": "#a52936"
+     },
+     "intent": null,
+     "primary": "#6d04c9",
+     "success": "#136b51"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "brief": "I want my habit tracker in light mode. Skip the purple accents; use green for the primary action instead.",
+   "passed": true,
+   "errors": [],
+   "actual": "habit",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "habit",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    },
+    {
+     "scene": "habit",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    },
+    {
+     "scene": "habit",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "brief": "这版知识库专门给夜班同事用。底色定为 #101A24，文字用 #F2F4FA，两个值都要保留。",
+   "passed": true,
+   "errors": [],
+   "actual": "guide",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "guide",
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "bg": "#101a24",
+      "text": "#f2f4fa"
+     },
+     "intent": null,
+     "primary": "#4c4c4c",
+     "success": "#145632"
+    },
+    {
+     "scene": "guide",
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "bg": "#101a24",
+      "text": "#f2f4fa"
+     },
+     "intent": null,
+     "primary": "#4c4c4c",
+     "success": "#145632"
+    },
+    {
+     "scene": "guide",
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "bg": "#101a24",
+      "text": "#f2f4fa"
+     },
+     "intent": null,
+     "primary": "#4c4c4c",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "brief": "Build a light themed cloud storage capacity dashboard. Our warning color is #8D4B05 and the primary button must be #414984.",
+   "passed": true,
+   "errors": [],
+   "actual": "cloud",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "cloud",
+     "variant": 0,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "warning": "#8d4b05",
+      "primary": "#414984"
+     },
+     "intent": null,
+     "primary": "#414984",
+     "success": "#145632"
+    },
+    {
+     "scene": "cloud",
+     "variant": 1,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "warning": "#8d4b05",
+      "primary": "#414984"
+     },
+     "intent": null,
+     "primary": "#414984",
+     "success": "#145632"
+    },
+    {
+     "scene": "cloud",
+     "variant": 2,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "warning": "#8d4b05",
+      "primary": "#414984"
+     },
+     "intent": null,
+     "primary": "#414984",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "M01",
+   "brief": "酒店里也有餐厅，但这次只做午餐外卖下单。住宿预订放到下期，点餐页别用轮播。",
+   "passed": true,
+   "errors": [],
+   "actual": "lunch",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "lunch",
+     "variant": 0,
+     "ms": 260,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fa670c",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "lunch",
+     "variant": 1,
+     "ms": 260,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fa670c",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "lunch",
+     "variant": 2,
+     "ms": 260,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#fa670c",
+     "success": "#91dfab"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "brief": "Our existing site sells concert tickets. The new page is only for selling band merch after the show. Fans should pick a shirt size and check out.",
+   "passed": true,
+   "errors": [],
+   "actual": "merch",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "merch",
+     "variant": 0,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b7aecd",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "merch",
+     "variant": 1,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b7aecd",
+     "success": "#91dfab"
+    },
+    {
+     "scene": "merch",
+     "variant": 2,
+     "ms": 840,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b7aecd",
+     "success": "#91dfab"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "brief": "旅行清单做好了，今天只做充电站导航，能看到沿途下一站的距离就行。用浅色背景，动效最多 200ms。",
+   "passed": true,
+   "errors": [],
+   "actual": "ev",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "ev",
+     "variant": 0,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 200
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b45304",
+     "success": "#145632"
+    },
+    {
+     "scene": "ev",
+     "variant": 1,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 200
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b45304",
+     "success": "#145632"
+    },
+    {
+     "scene": "ev",
+     "variant": 2,
+     "ms": 200,
+     "bounds": {
+      "min": 0,
+      "max": 200
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#b45304",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "brief": "A visitor following our museum tour lost a wallet. Design the lost property reporting screen for visitors, not another tour map.",
+   "passed": true,
+   "errors": [],
+   "actual": "lost",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "lost",
+     "variant": 0,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#823088",
+     "success": "#145632"
+    },
+    {
+     "scene": "lost",
+     "variant": 1,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#823088",
+     "success": "#145632"
+    },
+    {
+     "scene": "lost",
+     "variant": 2,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#823088",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "brief": "这家独立书店每周办讲座。书店主页不用改，我只需要讲座报名页，主按钮是 #20503C。",
+   "passed": true,
+   "errors": [],
+   "actual": "lecture",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "lecture",
+     "variant": 0,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "primary": "#20503c"
+     },
+     "intent": null,
+     "primary": "#20503c",
+     "success": "#145632"
+    },
+    {
+     "scene": "lecture",
+     "variant": 1,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "primary": "#20503c"
+     },
+     "intent": null,
+     "primary": "#20503c",
+     "success": "#145632"
+    },
+    {
+     "scene": "lecture",
+     "variant": 2,
+     "ms": 320,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": {
+      "primary": "#20503c"
+     },
+     "intent": null,
+     "primary": "#20503c",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "brief": "The desk reservation page is already live. Now I need the finance team to review expense claims for those desks. Focus on expense approval and avoid autoplay.",
+   "passed": true,
+   "errors": [],
+   "actual": "expense",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "expense",
+     "variant": 0,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    },
+    {
+     "scene": "expense",
+     "variant": 1,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    },
+    {
+     "scene": "expense",
+     "variant": 2,
+     "ms": 240,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#174838",
+     "success": "#215734"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "brief": "我们在摄影作品集上传环节遇到大图太慢的问题，只设计图片压缩工具这一步。用户拖滑块预览文件大小，禁用自动播放。",
+   "passed": true,
+   "errors": [],
+   "actual": "image",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "image",
+     "variant": 0,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#8405f3",
+     "success": "#145632"
+    },
+    {
+     "scene": "image",
+     "variant": 1,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#8405f3",
+     "success": "#145632"
+    },
+    {
+     "scene": "image",
+     "variant": 2,
+     "ms": 720,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#8405f3",
+     "success": "#145632"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "brief": "Add a booking page to our music school's course portal. The only goal here is studio rental by the hour. Use a navy primary action on a light background.",
+   "passed": true,
+   "errors": [],
+   "actual": "studio",
+   "issue": "",
+   "plans": [
+    {
+     "scene": "studio",
+     "variant": 0,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#145632"
+    },
+    {
+     "scene": "studio",
+     "variant": 1,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#145632"
+    },
+    {
+     "scene": "studio",
+     "variant": 2,
+     "ms": 420,
+     "bounds": {
+      "min": 0,
+      "max": 4000
+     },
+     "colors": null,
+     "intent": null,
+     "primary": "#0549f3",
+     "success": "#145632"
+    }
+   ]
+  }
+ ],
+ "sourceSha256": "b0f1b0ed9e7bcc97edd8f868dcc31130661e783ae2cdc532a350bccbe975b3fd"
+}

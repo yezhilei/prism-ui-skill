@@ -4,7 +4,7 @@
 <title>Prism UI 中文指南 · DeepSeek、豆包和 TRAE 国内版</title>
 <link rel="stylesheet" href="guide.css"><link rel="icon" href="../site/prism.svg">
 </head><body>
-<header><strong><i>///</i> Prism UI　<small>1.9.0</small></strong>
+<header><strong><i>///</i> Prism UI　<small>1.9.1</small></strong>
 <nav><a href="#setup">安装</a><a href="#prompt">提示词</a><a href="#results">实测</a><a href="../#play">47 组交互 ↗</a></nav></header>
 <main><p><a href="../skills/prism-ui/assets/composer.html?lang=zh">新版动效工作室 ↗</a>　<a href="../skills/prism-ui/assets/composer.html?lang=zh&amp;brief=1">智能推荐 ↗</a></p>
 <div class="hero"><div><small>PRISM UI　 /　 中文指南</small>
@@ -17,10 +17,10 @@
 <div id="pane" class="pane" aria-live="polite"></div>
 <noscript><p>完整手册见 <a href="README.md">中文教程</a>。也可下载下方文件。</p></noscript>
 <details><summary>国内下载与 SHA-256 校验</summary>
-<p>国内备用线路使用第三方 JSDMirror。若缓存未更新，请使用官网或把核验过的文件直接发给朋友。校验值以<a href="https://github.com/yezhilei/prism-ui-skill/blob/v1.9.0/downloads/checksums-1.9.0.txt">仓库里的清单</a>为准。</p>
-<p><a download href="../downloads/prism-ui-v1.9.0.zip">prism-ui-v1.9.0.zip</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.0/downloads/prism-ui-v1.9.0.zip">国内备用 ↗</a></p><pre>6175eb73018c1109455d0004665630ec0902e157580ce025a3c4ec0618b63afe</pre><p><a download href="../downloads/prism-ui-doubao-1.9.0.zip">prism-ui-doubao-1.9.0.zip</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.0/downloads/prism-ui-doubao-1.9.0.zip">国内备用 ↗</a></p><pre>3097559ef4c5f39d978cb0881648b84c425f2fcb928f678da049d813394a6cc3</pre><p><a download href="../downloads/prism-ui-zh-1.9.0.txt">prism-ui-zh-1.9.0.txt</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.0/downloads/prism-ui-zh-1.9.0.txt">国内备用 ↗</a></p><pre>885e278f0bc53bc08b4495ac4ac60bf62abb842b8fc900cdb53a46ae0efe32a7</pre>
+<p>国内备用线路使用第三方 JSDMirror。若缓存未更新，请使用官网或把核验过的文件直接发给朋友。校验值以<a href="https://github.com/yezhilei/prism-ui-skill/blob/v1.9.1/downloads/checksums-1.9.1.txt">仓库里的清单</a>为准。</p>
+<p><a download href="../downloads/prism-ui-v1.9.1.zip">prism-ui-v1.9.1.zip</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.1/downloads/prism-ui-v1.9.1.zip">国内备用 ↗</a></p><pre>5cf8aea38a59916dc05d6b98987146f5f3dfa5e62e407e0506a0a1b1437be3e4</pre><p><a download href="../downloads/prism-ui-doubao-1.9.1.zip">prism-ui-doubao-1.9.1.zip</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.1/downloads/prism-ui-doubao-1.9.1.zip">国内备用 ↗</a></p><pre>cdb9c6ac1add08e72f0a4dd2ff9f53b28eae56c8a7c777ae1cc331e5c91d03ab</pre><p><a download href="../downloads/prism-ui-zh-1.9.1.txt">prism-ui-zh-1.9.1.txt</a>　<a href="https://cdn.jsdmirror.com/gh/yezhilei/prism-ui-skill@v1.9.1/downloads/prism-ui-zh-1.9.1.txt">国内备用 ↗</a></p><pre>0f28eee6ba6b72d121e16b60001f976fdf52cf132903ffaeb24b4d2135c4c371</pre>
 <p class="muted">Windows 在下载目录的 PowerShell 中运行下方命令。选豆包包或文本时替换文件名。校验值不同，请勿导入。</p>
-<pre>Get-FileHash .\prism-ui-v1.9.0.zip -Algorithm SHA256</pre></details>
+<pre>Get-FileHash .\prism-ui-v1.9.1.zip -Algorithm SHA256</pre></details>
 <div class="links"><a href="../cn/README.md">分步安装手册 ↗</a><a href="../#install">其他工具与升级 ↗</a></div>
 </section>
 <section id="prompt"><small>02　 /　 CHAT</small><h2>只用聊天框也可以</h2>
@@ -40,7 +40,7 @@
 按需选用精细动效。浮动玻璃仅折射背景，金额按变化数位滚动，跨列排序以唯一 ID 保存、失败回滚，标题错峰时主按钮立即可用，时间曲线与物理弹簧分开调参。
 
 我的需求：做一张雾湖木屋预订卡，每晚 1280 元，晚数 1 至 5，按钮实时更新总价，不连接真实预订服务。</textarea>
-<div class="row"><button class="primary" data-copy="plain">复制当前提示词</button><button id="reset">还原原文</button><a href="../downloads/prism-ui-zh-1.9.0.txt" download>下载 TXT ↓</a></div>
+<div class="row"><button class="primary" data-copy="plain">复制当前提示词</button><button id="reset">还原原文</button><a href="../downloads/prism-ui-zh-1.9.1.txt" download>下载 TXT ↓</a></div>
 <p class="muted">拿到代码后，去掉首尾的代码围栏，保存为 UTF-8 编码的 index.html。检查内容后再用浏览器打开。</p></section>
 <section id="results"><small>03　 /　 MODEL LAB</small><h2>同一道题，直接上手</h2>
 <p>下面是独立对话中返回的原始网页，每个模型各取一次。请试着加到 5 晚，再减回 1 晚。总价应从 ¥1,280 变到 ¥6,400，再回到 ¥1,280。</p>
@@ -51,5 +51,5 @@
 <p>用 Windows 上的 Edge 在 320、390、768、1280 像素宽度检查横向溢出。再以 390 像素检查原生禁用、空格键增加、往返价格、aria-live 标记和减少动效的样式规则。没有做读屏器或实体手机测试。</p>
 <p class="muted">独立的 Skill 加载测试中，DeepSeek Harness 识别了项目内的 /prism-ui，读取了 references/zh-CN/clients.md，并返回等待中再点、失败后键盘重试、成功后取消三个验收点。豆包工作导入与 TRAE CN 内的自动调用尚未验证。</p>
 <div class="links"><a href="brief.txt">查看原题</a><a href="../scripts/test-cn.cjs">复测脚本 ↗</a><a href="https://github.com/yezhilei/prism-ui-skill">GitHub ↗</a></div></section>
-<footer>Prism UI　 /　 v1.9.0　 ·　 代码与文档 MIT，素材保留权利<a href="../">返回官网 ↑</a></footer></main>
-<div id="notice" role="status"></div><script src="guide.js?v=1.9.0"></script></body></html>
+<footer>Prism UI　 /　 v1.9.1　 ·　 代码与文档 MIT，素材保留权利<a href="../">返回官网 ↑</a></footer></main>
+<div id="notice" role="status"></div><script src="guide.js?v=1.9.1"></script></body></html>

@@ -16,10 +16,25 @@
     cache = null
   const t = (a, b) => (Array.isArray(a) ? a[lang] : lang ? b : a)
   const key = 'prism.design.v1',
-    presets = { stay: api.sample }
+    presets = { stay: api.sample },
+    demos = {
+      dental: [
+        '牙科诊所想让顾客在手机上挑个周六洗牙的时段。',
+        'Let visitors book a dental cleaning on Saturday from their phones.',
+      ],
+      image: [
+        '做一个把照片压到 200KB 以内的小工具，能对比压缩前后。',
+        'Compress a photo to 200 KB and compare before and after.',
+      ],
+      concert: [
+        '做一个演唱会选座页面，主色必须是 #C2410C。',
+        'Build a concert seat picker. Primary color must be #C2410C.',
+      ],
+    }
   const settings = () => ({
     scene: $('task').value,
     ink: $('ink').value,
+    brand: $('brand').value.trim(),
     layout: $('layout').value,
     sty: $('sty').value,
     font: $('font').value,
@@ -39,8 +54,8 @@
     document.documentElement.lang = lang ? 'en' : 'zh-CN'
     $('headline').innerHTML = t('一个需求，<em>三种设计。</em>', 'One brief. <em>Three designs.</em>')
     $('intro').textContent = t(
-      '比较真实交互，选定后导出整页与设计规范。',
-      'Try each flow. Export a working page and its design rules.',
+      '从示例试用图片压缩、周六预约或精确品牌色。选定方案后导出整页与设计规范。',
+      'Try photo compression, Saturday booking or exact brand colors. Export the page and its design rules.',
     )
     $('review').textContent = t('六组设计对照 ↗', 'Six comparisons ↗')
     $('review').href = 'design-review.html?lang=' + t('zh', 'en')
@@ -54,6 +69,9 @@
     $('sample').setAttribute('aria-label', t('示例', 'Example'))
     $('sample').innerHTML = options([
       ['', t('选择示例场景', 'Try example')],
+      ['try-dental', t('试用 · 周六洗牙', 'Try · Saturday cleaning')],
+      ['try-image', t('试用 · 压到 200 KB', 'Try · 200 KB photo')],
+      ['try-concert', t('试用 · #C2410C 选座', 'Try · #C2410C seats')],
       ...d.scenes.map((s) => [s.id, t(s.name)]),
     ])
     const menu = (id, title, list) =>
@@ -67,6 +85,9 @@
     const of = (k) => d[k].map((s) => [s.id, t(s.name)])
     $('locks').innerHTML =
       menu('task', t('纠正场景', 'Task override'), of('scenes')) +
+      '<label>' +
+      t('精确主色', 'Exact brand color') +
+      '<input id="brand" maxlength="48" placeholder="#C2410C / rgb(…)" autocomplete="off"></label>' +
       menu('ink', t('锁定配色', 'Lock palette'), of('palettes')) +
       menu('layout', t('锁定布局', 'Lock grid'), [
         ['single', t('单列', 'Single')],
@@ -78,6 +99,7 @@
       '<label>' +
       t('动效时长', 'Motion') +
       ' (ms)<input id="speed" type="number" min="0" max="4000" placeholder="Auto"></label>'
+    $('brand').value = o.brand ?? ''
     $('speed').value = o.speed ?? ''
     $('task').value = o.scene || ''
   }
@@ -140,12 +162,23 @@
         }
         const proposal = api.generate('', {
           ...op,
+          brand: '',
           scene: item,
           ink: palette.id,
           layout: op.layout || prior.structure,
           speed: ms,
         }).options[i]
-        if (!proposal) return
+        if (!proposal) {
+          $('notice').textContent = t('请检查精确主色或时长。', 'Check the brand color or timing.')
+          return
+        }
+        if (prior.intent && item === prior.scene) proposal.intent = prior.intent
+        if (prior.blocked) proposal.blocked = prior.blocked
+        const saved = { ...prior.colors }
+        if (op.brand) saved.primary = prismPlan.parseColor(op.brand)
+        else delete saved.primary
+        if (Object.keys(saved).length) proposal.colors = saved
+        else delete proposal.colors
         proposal.bounds = prior.bounds
         proposal.avoid = prior.avoid
         proposal.component = prior.component
@@ -155,6 +188,10 @@
             '色板中的角色与禁用项冲突，请换一套。',
             'A color role conflicts with exclusions. Choose another palette.',
           )
+          return
+        }
+        if (!api.customize(proposal.tokens, proposal)) {
+          $('notice').textContent = t('精确色值与禁用项冲突。', 'An exact color is excluded.')
           return
         }
         out[i] = proposal
@@ -200,6 +237,13 @@
       '</span>' +
       (opts.length
         ? '<span>' +
+          (opts[0].colors?.primary
+            ? '<i style="display:inline-block;vertical-align:middle;width:13px;height:13px;border:1px solid #888;border-radius:50%;background:' +
+              opts[0].tokens.primary +
+              '"></i> ' +
+              E(opts[0].tokens.primary.toUpperCase()) +
+              '　'
+            : '') +
           opts[0].ms +
           ' ms</span><span>' +
           t('已排除 ', 'Excluded ') +
@@ -308,6 +352,7 @@
         '</button><button class="download">HTML ↓</button></div>'
       const q = (s) => card.querySelector(s)
       if (i !== sel && matchMedia('(max-width:1020px)').matches) q('iframe').loading = 'lazy'
+      if (c.scene === 'image') q('iframe').sandbox.add('allow-downloads')
       q('iframe').srcdoc = api.bundle(c)
       q('.expand').onclick = () => {
         const frame = q('iframe')
@@ -406,7 +451,8 @@
           '&ms=' +
           c.ms +
           '&ink=' +
-          d.palettes.find((p) => p.id === c.ink).family)
+          d.palettes.find((p) => p.id === c.ink).family +
+          (c.colors?.primary ? '&brand=' + encodeURIComponent(c.colors.primary) : ''))
     a.target = '_blank'
     a.rel = 'noopener'
     $('files').append(a)
@@ -429,8 +475,8 @@
     if (!id) return
     const item = d.scenes.find((x) => x.id === id)
     controls()
-    $('input').value = t(presets[id] || item.name)
-    $('task').value = id
+    $('input').value = t(item ? presets[id] || item.name : demos[id.slice(4)])
+    $('task').value = item ? id : ''
     sel = 0
     generate()
   }
@@ -472,6 +518,7 @@
         scene: c.scene,
         layout: c.structure,
         ink: c.ink,
+        brand: c.colors?.primary,
         sty: c.style,
         font: c.font,
         speed: c.ms,
@@ -636,7 +683,7 @@
         result = { item, options: opts }
         sel = x.sel
         shift = opts.map((c) => c.rev)
-        controls(x.params)
+        controls({ ...x.params, brand: x.params?.brand || opts[0].colors?.primary })
         $('input').value = ''
         await ensure(item.id)
         $('input').placeholder = t(

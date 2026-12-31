@@ -1,0 +1,579 @@
+{
+  "total": 32,
+  "passed": 4,
+  "rows": [
+    {
+      "brief": "牙科诊所想让顾客在手机上挑个周六洗牙的时段。",
+      "id": "dental",
+      "expect": {
+        "weekday": 6
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 320,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "task",
+        "weekday"
+      ]
+    },
+    {
+      "brief": "做一个把照片压到 200KB 以内的小工具，能对比压缩前后。",
+      "id": "image",
+      "expect": {
+        "kb": 200
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 280,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "task",
+        "kb"
+      ]
+    },
+    {
+      "brief": "做一个演唱会选座页面，主色必须是 #C2410C。",
+      "id": "concert",
+      "expect": {
+        "primary": "#c2410c"
+      },
+      "actual": {
+        "scene": "concert",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "primary"
+      ]
+    },
+    {
+      "brief": "Book a dental cleaning for next Saturday, no carousel.",
+      "id": "dental",
+      "expect": {
+        "weekday": 6
+      },
+      "actual": {
+        "scene": "dental",
+        "count": 3,
+        "primary": "#360395",
+        "success": "#145632",
+        "ms": 320,
+        "issue": ""
+      },
+      "failures": [
+        "weekday"
+      ]
+    },
+    {
+      "brief": "Turn my photo into a smaller JPEG under 250 KB, show before and after.",
+      "id": "image",
+      "expect": {
+        "kb": 250
+      },
+      "actual": {
+        "scene": "photo",
+        "count": 3,
+        "primary": "#050395",
+        "success": "#145632",
+        "ms": 720,
+        "issue": ""
+      },
+      "failures": [
+        "task",
+        "kb"
+      ]
+    },
+    {
+      "brief": "做一个洁牙预约网站，日期选周五，品牌色改为 rgb(194,65,12)",
+      "id": "dental",
+      "expect": {
+        "primary": "#c2410c",
+        "weekday": 5
+      },
+      "actual": {
+        "scene": "dental",
+        "count": 3,
+        "primary": "#360395",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "primary",
+        "weekday"
+      ]
+    },
+    {
+      "brief": "I need to compress photos to 1.5 MB. Primary #fc0, motion under 200ms.",
+      "id": "image",
+      "expect": {
+        "kb": 1536,
+        "primary": "#ffcc00"
+      },
+      "actual": {
+        "scene": "motion",
+        "count": 3,
+        "primary": "#3e0f5e",
+        "success": "#145632",
+        "ms": 200,
+        "issue": ""
+      },
+      "failures": [
+        "task",
+        "kb",
+        "primary"
+      ]
+    },
+    {
+      "brief": "先做演唱会选座，改成给牙医约个洗牙号，主色从 #123456 改为 #FED",
+      "id": "dental",
+      "expect": {
+        "primary": "#ffeedd"
+      },
+      "actual": {
+        "scene": "concert",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "task",
+        "primary"
+      ]
+    },
+    {
+      "brief": "不做图片压缩，改做摄影作品集。",
+      "id": "photo",
+      "expect": {},
+      "actual": {
+        "scene": "photo",
+        "count": 3,
+        "primary": "#050395",
+        "success": "#145632",
+        "ms": 720,
+        "issue": ""
+      },
+      "failures": []
+    },
+    {
+      "brief": "不是预约洗牙，只想挂号看门诊。",
+      "id": "clinic",
+      "expect": {},
+      "actual": {
+        "scene": "clinic",
+        "count": 3,
+        "primary": "#174838",
+        "success": "#215734",
+        "ms": 200,
+        "issue": ""
+      },
+      "failures": []
+    },
+    {
+      "brief": "The dentist wants a photo compressor, not an appointment page.",
+      "id": "image",
+      "expect": {},
+      "actual": {
+        "scene": "photo",
+        "count": 3,
+        "primary": "#050395",
+        "success": "#145632",
+        "ms": 720,
+        "issue": ""
+      },
+      "failures": [
+        "task"
+      ]
+    },
+    {
+      "brief": "We planned a hotel booking site. Instead build a concert seating page. Brand color #fAFAfa",
+      "id": "concert",
+      "expect": {
+        "primary": "#fafafa"
+      },
+      "actual": {
+        "scene": "concert",
+        "count": 3,
+        "primary": "#b45304",
+        "success": "#145632",
+        "ms": 480,
+        "issue": ""
+      },
+      "failures": [
+        "primary"
+      ]
+    },
+    {
+      "brief": "品牌色 #abcdef，成功提示用 #01804c，报销审批",
+      "id": "expense",
+      "expect": {
+        "primary": "#abcdef",
+        "success": "#01804c"
+      },
+      "actual": {
+        "scene": "expense",
+        "count": 3,
+        "primary": "#5b2182",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "primary",
+        "success"
+      ]
+    },
+    {
+      "brief": "Primary rgb(8 24 112), success #ff0. Law firm site.",
+      "id": "law",
+      "expect": {
+        "primary": "#081870",
+        "success": "#ffff00"
+      },
+      "actual": {
+        "scene": "law",
+        "count": 3,
+        "primary": "#0333aa",
+        "success": "#145632",
+        "ms": 240,
+        "issue": ""
+      },
+      "failures": [
+        "primary",
+        "success"
+      ]
+    },
+    {
+      "brief": "演唱会。主色 #fff，不许蓝色",
+      "id": "concert",
+      "expect": {
+        "primary": "#ffffff"
+      },
+      "actual": {
+        "scene": "concert",
+        "count": 3,
+        "primary": "#0549f3",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "primary"
+      ]
+    },
+    {
+      "brief": "民宿预订。不要使用 #C2410C，改用 #00f",
+      "id": "stay",
+      "expect": {
+        "primary": "#0000ff"
+      },
+      "actual": {
+        "scene": "stay",
+        "count": 3,
+        "primary": "#174838",
+        "success": "#215734",
+        "ms": 480,
+        "issue": ""
+      },
+      "failures": [
+        "primary"
+      ]
+    },
+    {
+      "brief": "先做牙科预约，最后决定做压缩相片的小工具。",
+      "id": "image",
+      "expect": {},
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 280,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "task"
+      ]
+    },
+    {
+      "brief": "给访客选周日下午的口腔清洁时间，系统静态优先。",
+      "id": "dental",
+      "expect": {
+        "weekday": 0
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 0,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "task",
+        "weekday"
+      ]
+    },
+    {
+      "brief": "给用户提供图片瘦身，目标 512 KB。",
+      "id": "image",
+      "expect": {
+        "kb": 512
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 320,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "task",
+        "kb"
+      ]
+    },
+    {
+      "brief": "不要紫色，给演唱会订票，品牌色为 #800080",
+      "id": "concert",
+      "expect": {
+        "block": true
+      },
+      "actual": {
+        "scene": "concert",
+        "count": 3,
+        "primary": "#46602d",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "blocked"
+      ]
+    },
+    {
+      "brief": "禁止蓝色。主色必须使用 rgb(0,0,255)。",
+      "id": "general",
+      "expect": {
+        "block": true
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#244101",
+        "success": "#145632",
+        "ms": 320,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "blocked"
+      ]
+    },
+    {
+      "brief": "民宿预订，主色 #12345",
+      "id": "stay",
+      "expect": {
+        "block": true
+      },
+      "actual": {
+        "scene": "stay",
+        "count": 3,
+        "primary": "#174838",
+        "success": "#215734",
+        "ms": 480,
+        "issue": ""
+      },
+      "failures": [
+        "blocked"
+      ]
+    },
+    {
+      "brief": "主色必须是 rgb(258,0,99)，图片压缩",
+      "id": "image",
+      "expect": {
+        "block": true
+      },
+      "actual": {
+        "scene": "image",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 320,
+        "issue": ""
+      },
+      "failures": [
+        "blocked"
+      ]
+    },
+    {
+      "brief": "主色必须 #111111，主色必须 #eeeeee",
+      "id": "general",
+      "expect": {
+        "block": true
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 320,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "blocked"
+      ]
+    },
+    {
+      "brief": "主色必须 #c2410c，禁止 #c2410c",
+      "id": "general",
+      "expect": {
+        "block": true
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 320,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "blocked"
+      ]
+    },
+    {
+      "brief": "洗牙预约，动效时长 150ms，不要 3D",
+      "id": "dental",
+      "expect": {
+        "ms": 150
+      },
+      "actual": {
+        "scene": "general",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 150,
+        "issue": "信息不足，请指定行业"
+      },
+      "failures": [
+        "task"
+      ]
+    },
+    {
+      "brief": "照片太大，帮我缩到300K，motion 120ms",
+      "id": "image",
+      "expect": {
+        "kb": 300,
+        "ms": 120
+      },
+      "actual": {
+        "scene": "motion",
+        "count": 3,
+        "primary": "#3e0f5e",
+        "success": "#145632",
+        "ms": 120,
+        "issue": ""
+      },
+      "failures": [
+        "task",
+        "kb"
+      ]
+    },
+    {
+      "brief": "周六音乐会选座，必须用 #000000。",
+      "id": "concert",
+      "expect": {
+        "primary": "#000000"
+      },
+      "actual": {
+        "scene": "concert",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "primary"
+      ]
+    },
+    {
+      "brief": "不做洗牙，想约理发",
+      "id": "salon",
+      "expect": {},
+      "actual": {
+        "scene": "salon",
+        "count": 3,
+        "primary": "#993eb0",
+        "success": "#145632",
+        "ms": 320,
+        "issue": ""
+      },
+      "failures": []
+    },
+    {
+      "brief": "为摄影工作室制作照片压缩工具，保留作品集入口",
+      "id": "image",
+      "expect": {},
+      "actual": {
+        "scene": "photo",
+        "count": 3,
+        "primary": "#050395",
+        "success": "#145632",
+        "ms": 720,
+        "issue": ""
+      },
+      "failures": [
+        "task"
+      ]
+    },
+    {
+      "brief": "不要演唱会选座了，只做路灯故障上报。",
+      "id": "light",
+      "expect": {},
+      "actual": {
+        "scene": "light",
+        "count": 3,
+        "primary": "#735e9a",
+        "success": "#145632",
+        "ms": 320,
+        "issue": ""
+      },
+      "failures": []
+    },
+    {
+      "brief": "只改成功提示为 #009900，主色保持 #eeaa00，演唱会",
+      "id": "concert",
+      "expect": {
+        "success": "#009900",
+        "primary": "#eeaa00"
+      },
+      "actual": {
+        "scene": "concert",
+        "count": 3,
+        "primary": "#8405f3",
+        "success": "#145632",
+        "ms": 840,
+        "issue": ""
+      },
+      "failures": [
+        "success",
+        "primary"
+      ]
+    }
+  ]
+}

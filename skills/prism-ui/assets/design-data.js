@@ -338,6 +338,7 @@ globalThis.PrismData = { scenes: [], styles: [], fonts: [], palettes: [] }
       y = luminance(b)
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
   }
+  D.contrast = ratio
   D.audit = (c) => {
     let tests = []
     const add = (a, b, min = 4.5) => {
@@ -345,8 +346,8 @@ globalThis.PrismData = { scenes: [], styles: [], fonts: [], palettes: [] }
       tests.push({ pair: a + '/' + b, ratio: r, min, pass: r >= min })
     }
     for (const bg of ['bg', 'surface']) {
-      for (const fg of ['text', 'muted', 'primary', 'success', 'warning', 'danger']) add(fg, bg)
-      for (const fg of ['line', 'focus', 'active', 'hover']) add(fg, bg, 3)
+      for (const fg of ['text', 'muted', 'primary', 'success', 'warning', 'danger']) add(fg==='primary'&&c.accent?'accent':c[fg+'Text']?fg+'Text':fg, bg)
+      for (const fg of c.accent ? ['line','focus','accent'] : ['line', 'focus', 'active', 'hover']) add(fg, bg, 3)
     }
     for (const bg of ['primary', 'hover', 'active']) add('on', bg)
     return tests
@@ -713,7 +714,7 @@ parcel 快递异常 Parcel_claim 发起查询 Request_trace 破损 Damage 延迟
 support 售后工单 Help_ticket 建立工单 Open_ticket 退换 Returns 缺件 Missing_parts
 bug 缺陷跟踪 Bug_report 创建缺陷 Log_bug 布局 Layout 交互 Interaction
 rate 创作工具 Creator 创作者 Creator
-image 图片压缩 Image_compression 估算大小 Estimate_size 照片 Photo 插图 Artwork
+image 图片压缩 Image_compression 压缩图片 Compress_photo 照片 Photo 插图 Artwork
 video 视频剪辑 Video_trim 预览片长 Trim_clip 访谈 Interview 短片 Short
 sound 音频淡出 Audio_fade 设置淡出 Set_fade 旁白 Voice 环境音 Ambient
 map 地图比例 Map_scale 预览比例 Set_scale 城区 City 郊区 Rural
@@ -785,7 +786,27 @@ shopwalk 商圈导购 Shopping_route 生成路线 Save_route 街铺 Street 室�
     lunch: ['餐厅点餐', 'restaurant', '外卖'],
     news: ['新闻', 'news'],
     salon: ['理发', 'haircut'],
-    image: ['压缩图片', 'compress images'],
+    dental:['牙科','牙医','牙齿清洁','洗牙','洁牙','口腔诊所','口腔医院','口腔科','口腔清洁','牙齿美白','看牙','补牙','dentist','dental clinic','dental appointment','teeth cleaning','tooth cleaning','hygienist','oral care'],
+    image:['压缩图片','压缩照片','图片瘦身','图片减肥','照片瘦身','照片压缩','压图','图像压缩','减小图片','压缩相片','图片体积','compress images','image compressor','compressor for photos','photo compressor','photo compression','compress pictures','resize photos','image optimizer','reduce file size','image size reducer'],
+    stay:['住宿预订','民宿','酒店','订房','订酒店','旅店','客栈','guesthouse','room reservation','lodging','inn booking'],
+    cinema:['电影票','电影院','影院','movie tickets','movie theater'],
+    rail:['火车票','火车选座','高铁','train ticket','train seat'],
+    leave:['请假','年假','休假','time off','vacation request','leave request'],
+    invoice:['发票','核票','invoice review'],
+    hire:['面试','应聘','interview'],
+    road:['道路破损','路面','坑洼','pothole'],
+    light:['路灯','street light','streetlight'],
+    lost:['失物招领','遗失物','lost and found'],
+    bug:['缺陷','缺陷跟踪','bug report','issue tracker'],
+    video:['剪视频','视频剪辑','剪辑视频','video editor','trim video'],
+    habit:['打卡','habit tracker'],
+    desk:['工位','hot desk','desk reservation'],
+    floral:['鲜花','花束','florist','bouquet'],
+    bike:['骑车','单车','cycling','bike route'],
+    park:['停车位','车位','停车场','parking'],
+    podcast:['播客','podcast editor'],
+    pet:['宠物','pet grooming'],
+    
     parcel: ['快递', 'delivery issue'],
     metro: ['地铁', 'subway'],
     expense: ['报销', 'expenses'],
@@ -796,6 +817,47 @@ shopwalk 商圈导购 Shopping_route 生成路线 Save_route 街铺 Street 室�
     trail: ['徒步', 'hiking'],
     book: ['书店', 'bookstore'],
   }
+  // 同义词同时用于设计库检索与任务匹配，不把业务名直接当成页面目标。
+  const vocabulary={
+   bread:'面包店|面包房|烘焙店|烘培店|吐司|可颂|bakery|pastry|croissant|bread order',
+   bus:'机场巴士|机场大巴|机场接驳|接驳车|airport shuttle|airport express|airport bus',
+   sound:'声音淡出|淡出音频|音量渐弱|audio fade|fade out|fade audio|fade the audio|audio out|fade the sound',
+   coach:'健身房|约教练|私教|教练预约|健身课程|personal trainer|training session|personal training',
+   merch:'周边商品|乐队周边|粉丝周边|周边商城|merchandise|band merch|merch store',
+   concert:'音乐节|音乐会|选演出票|选演唱会座位|音乐演出|gig tickets|live show tickets',
+   rail:'高铁票|列车选座|train booking|railway ticket',
+   lecture:'讲座|宣讲会|活动报名|讲座预约|seminar|register for a talk|lecture signup',
+   book:'书城|购书|买书|book shop|bookstore',
+   salon:'发廊|发型师|剪头发|剪发|hair appointment|barber',
+   court:'订球场|场地预定|网球场|羽毛球场|tennis court|badminton',
+   repair:'维修师傅|家电维修|上门修理|home repair',
+   studio:'录音棚|recording studio',tour:'展览预约|展览讲解|guided tour',visa:'签证预约|visa appointment',
+   team:'协作看板|项目看板|项目协作|团队协作|task board|team board',
+   grocery:'网购|生鲜|蔬菜配送|购物车|在线商城|ecommerce|e-commerce|online store|shopping cart',
+   lunch:'订餐|下单点餐|点外卖|送餐|takeout|food delivery',brew:'咖啡馆|咖啡厅|手冲|café|coffee order|coffee beans',
+   gear:'户外装备|camping gear',kit:'电子元件|electronic kit',print:'照片打印|fine art print',
+   ferry:'轮渡|船票|ferry ticket',match:'足球票|比赛门票|球赛|match tickets',theatre:'戏剧|剧院|theater tickets',
+   leave:'批假|休假审核|请假审批|vacation approval|leave approval',
+   quality:'质检|质量检查|quality control',moderate:'审核内容|帖子审核|content moderation',vendor:'供应商|vendor onboarding',
+   asset:'盘点|库存清点|inventory check',grant:'立项|项目审批|project approval',release:'上线验收|发布检查|release checklist',
+   finance:'财务|收支|账单|budget|financial dashboard',expense:'差旅费|费用核准|差旅审批|expense report|expense approval',
+   stock:'补货|补库存|库存预警|stock planning|restock|reorder',fund:'科研经费|研究资金|research budget',
+   ads:'广告预算|ad budget',water:'灌溉|irrigation',solar:'太阳能|光伏|solar power',fleet:'车队|车队管理|fleet management',
+   hours:'排工时|工时|working hours',cloud:'云存储|云容量|cloud storage',carbon:'碳排放|carbon credits',
+   law:'法律服务|律师|律师行|legal services',photo:'作品集|摄影师|摄影展|photography portfolio|photographer',
+   guide:'文档库|企业知识库|知识中心|help center|knowledge base',manual:'使用手册|设备说明书|说明书|user manual|device manual',
+   news:'资讯|简报|日报|newsroom|daily digest',recipe:'食谱|菜谱|cookbook',archive:'历史档案|local archive',
+   journal:'期刊|论文检索|journal search',trail:'登山路书|trail guide',course:'课程表|课程进度|网课|在线学习|online course',
+   move:'搬家|moving checklist',trip:'行李清单|出行清单|packing list',garden:'养花|植物养护|plant care',museum:'文物入库|accession',
+   build:'施工检查|工地|site inspection',event:'活动筹备|活动计划|event checklist',
+   support:'客服工单|维修工单|工单系统|help desk',feedback:'意见反馈|建议箱|feedback form',noise:'噪音投诉|噪声|noise complaint',
+   recycle:'回收站|垃圾回收|recycling',barrier:'无障碍通道|坡道|accessibility issue',parcel:'包裹|物流异常|missing parcel',
+   type:'字体预览|字体排印|font preview',map:'地图缩放|map zoom',bake:'面团|烘焙比例|dough',
+   lightmix:'灯光调节|舞台灯|stage lighting',motion:'缓动曲线|动画曲线|easing curve',robot:'机器人节拍|robot cycle',print3:'3d打印|3d print',
+   ev:'充电桩|充电站|充电点|ev charger|charging station',bike:'自行车|bike navigation',campus:'校内导航|校园地图|campus map',
+   museumwalk:'博物馆导航|参观路线|museum route',freight:'货运|运输路线|freight route',hike:'徒步路线|登山路线|hiking route',island:'环岛|island tour',shopwalk:'逛街路线|商场导购|mall map'
+  }
+  for(const [id,list] of Object.entries(vocabulary))aliases[id]=[...new Set([...(aliases[id]||[]),...list.split('|')])]
   const notes = {
   "stay": [
     "确认两晚是否连续可订",
@@ -1218,6 +1280,18 @@ shopwalk 商圈导购 Shopping_route 生成路线 Save_route 街铺 Street 室�
       s.name[0] + '优先突出' + s.items[0][0] + '与' + s.items[1][0] + '的区别。',
       s.name[1] + ' compares ' + s.items[0][1] + ' and ' + s.items[1][1] + ' before the decision.',
     ]
+    if(s.id==='image'){
+      s.fields=['本机图片 · 目标大小 · 对比与下载','Local file · Target size · Compare & download']
+      s.recovery=['恢复建议值','Reset target']
+      s.priority=['先看输出大小与清晰度，再下载','Check file size and detail before downloading']
+      s.avoid=['图片不离开设备，JPEG 会移除透明背景。','Local only. JPEG flattens transparency.']
+    }
+    if(s.id==='dental'){
+      s.action=['试约洁牙','Try booking']
+      s.fields=['诊室 · 日期 · 可用时段','Office · Date · Available times']
+      s.domain=['口腔护理','Dental care']
+      s.audience=['预约人','Visitor']
+    }
     s.example = [s.name[0] + '，' + s.action[0], s.name[1] + ' — ' + s.action[1]]
   }
   D.fallback = {

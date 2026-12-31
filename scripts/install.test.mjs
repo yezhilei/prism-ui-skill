@@ -67,7 +67,7 @@ test('A shared project path is verified, never duplicated', t => {
   assert.equal(run('auto','--check').status,0)
   assert.equal(run('auto','--check','--dry-run').status,1)
 })
-for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0','1.6.0','1.7.0','1.7.1','1.8.0','1.8.1']){
+for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0','1.6.0','1.7.0','1.7.1','1.8.0','1.8.1','1.9.0']){
  test('升级并保留旧版备份 '+version,t=>{
   const {root,run}=setup(t),base=join(root,'.agents','skills'),skill=join(base,'prism-ui')
   mkdirSync(base,{recursive:true})
@@ -90,12 +90,12 @@ for(const version of ['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0','1.6.0','1.7.0','1
   assert.deepEqual(readFileSync(join(backup,'SKILL.md')),original)
   assert.equal(run('codex','--check').status,0)
   assert.match(run('codex','--upgrade').stdout,/Verified/)
-  if(version==='1.8.1'){
+  if(version==='1.8.1'||version==='1.9.0'){
    renameSync(skill,join(root,'held-new-version'))
    renameSync(backup,skill)
    assert.deepEqual(readFileSync(md),original)
    assert.equal(run('codex','--dry-run','--upgrade').status,0)
-   assert.match(run('codex','--upgrade').stdout,/Upgraded 1.8.1/)
+   assert.ok(run('codex','--upgrade').stdout.includes('Upgraded '+version+' '))
    assert.equal(run('codex','--check').status,0)
   }
  })

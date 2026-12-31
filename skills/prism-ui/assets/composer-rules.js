@@ -1,7 +1,7 @@
 // 同一套规则供离线编辑器和命令行使用。排序只依赖本次输入。
 function prismPlan(brief, lang = 'en', priority = 'auto') {
   const t = (en, cn) => (lang === 'zh' ? cn : en)
-  const text = String(brief).normalize('NFKC').toLowerCase().slice(0, 500)
+  const text = String(brief).normalize('NFKC').toLowerCase().slice(0, 2000)
   const profiles = [
     [
       'Collection',
@@ -187,7 +187,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       'Appointments',
       '预约服务',
       'Material Design 3',
-      'appointment|salon|预约服务|美发|美容院|日历预约',
+      'appointment|salon|预约服务|美发|美容院|日历预约|洗牙|洁牙|牙科|牙医|dental|dentist',
       1,
       9,
       220,
@@ -235,10 +235,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       )
     })
     .replace(/not only|不仅仅?/g, '')
-    .replace(
-      /(?:系统|os|system|prefers)[^,，。;]{0,12}(?:减少动态效果|reduced[- ]motion)[^,，。;]*/gi,
-      '',
-    )
+    .replace(/(?:系统|os|system|prefers)[^,，。;]{0,12}(?:减少动态效果|reduced[- ]motion)[^,，。;]*/gi, '')
   const blocks = splitText
     .replace(/(?<=紫|色|绿|粉)用(?=粉|青|蓝|紫|绿|黑|深|薄荷|橙|暖)/g, ',')
     .split(
@@ -249,7 +246,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
   let forceBlack = false,
     banBlack = false
   const reject =
-    /不要|不是|别用|禁用|禁止|避免|不用|不含|不允许|排除|不使用|无需|去掉|拒绝|无须|不需要|不想|没有|\b(?:no|do not|don't|don’t|never|avoid|not|without|exclude|disable|remove|forbid)\b/
+    /不要|不是|别用|别自动|禁用|禁止|避免|不用|不含|不许|不允许|排除|不使用|无需|去掉|拒绝|无须|不需要|不想|没有|\b(?:no|do not|don't|don’t|never|avoid|not|without|exclude|disable|remove|forbid)\b/
   const tonePatterns = [
     /紫色|紫系|蓝紫|紫罗兰|鸢尾|purple|indigo|violet|lavender/,
     /绿(?:色|系)|墨绿|薄荷|青绿|green|mint|teal|emerald|forest/,
@@ -259,7 +256,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     /深蓝|藏蓝|海军蓝|蓝色|蓝系|\bblue\b|navy/,
   ]
   const roles = /成功|success|positive state|confirmation/
-  const source = String(brief).slice(0, 500)
+  const source = String(brief).slice(0, 2000)
   const actions =
     /动画|动效|时长|反馈|过渡|缓动|淡入|淡出|motion|animate|animation|transition|fade|duration|easing/
   const bounds =
@@ -281,7 +278,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     }
     if (
       !negative &&
-      /日历|入住日期|type=date|日期选择|选日期|选择日期|check.in date|calendar|date ?picker|pick dates/.test(
+      /洗牙|洁牙|牙科预约|dental (?:booking|appointment|cleaning)|日历|入住日期|type=date|日期选择|选日期|选择日期|check.in date|calendar|date ?picker|pick dates/.test(
         s,
       )
     ) {
@@ -297,7 +294,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       record('layout', s, layout)
     }
     if (
-      /^(?:无动画|无动效|静态|disable motion|static only)|(?:关闭|禁用|不要|禁止|避免|不需要|无需|取消|no |without |disable |turn off )(?:页面|所有|任何|全局|全部|all |any |the )?(?:动画|动效|动态效果|过渡|animations?\b|motion\b|transitions?\b)/.test(
+      /(?:动画|动效|过渡)(?:全部|都|一律)?(?:关闭|取消|禁用|关掉|关了)|^(?:无动画|无动效|静态|disable motion|static only)|(?:关闭|禁用|不要|禁止|避免|不需要|无需|取消|no |without |disable |turn off )(?:页面|所有|任何|全局|全部|all |any |the )?(?:动画|动效|动态效果|过渡|animations?\b|motion\b|transitions?\b)/.test(
         s,
       )
     )
@@ -315,7 +312,10 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
         })
         .sort((a, b) => a.at - b.at)
       for (const { i, at } of found) {
-        const ban = (cut >= 0 && at >= cut) || /禁用$|禁止$|不要$|[- ]free$/.test(c)
+        const ban =
+          (cut >= 0 && at >= cut) ||
+          /^\S+\s+(?:is |are )?(?:banned|forbidden|prohibited|excluded)\b/.test(c.slice(at)) ||
+          /禁用$|禁止$|不要$|[- ]free$/.test(c)
         if (ban) {
           if (role === 'primary') {
             denyColors.add(i)
@@ -327,13 +327,11 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
           record('success', c, i)
         } else {
           primary = i
-          record('primary', c, i, /必须|只能|指定|must|required|only/.test(c))
+          record('primary', c, i, /必须|只能|指定|must|required|mandatory|only/.test(c))
         }
       }
     }
-    for (const m of s.matchAll(
-      /(\d+(?:\.\d+)?|\.\d+)\s*(milliseconds?|ms|毫秒|seconds?|secs?|s\b|秒)/g,
-    )) {
+    for (const m of s.matchAll(/(\d+(?:\.\d+)?|\.\d+)\s*(milliseconds?|ms|毫秒|seconds?|secs?|s\b|秒)/g)) {
       const prefix = s.slice(0, m.index),
         suffix = s.slice(m.index + m[0].length)
       const n = Math.round(+m[1] * (/^(?:m|毫)/.test(m[2]) ? 1 : 1000))
@@ -358,13 +356,40 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
       if (limit || minimum) {
         const lower = minimum && (!limit || prefix.search(mins) > prefix.search(bounds))
         if (lower) floor = Math.max(floor, n)
-        else ceiling = Math.min(ceiling, n)
-        record(lower ? 'minMs' : 'maxMs', s, n)
+        else {
+          const strict = /(?:\bunder|\bbelow|(?<!no )less than|(?<!不)少于|(?<!不)小于|<(?![=]))\s*$/.test(
+            prefix,
+          )
+          ceiling = Math.min(ceiling, strict ? n - 1 : n)
+        }
+        record(lower ? 'minMs' : 'maxMs', s, lower ? floor : ceiling)
       } else if (!negative) {
         exact = n
         record('ms', s, n)
       }
     }
+  }
+  // 用户在精确色和色系间改口时，仅替换同一角色，保留其他禁用条件。
+  const literal = exactColors(text, record, conflicts, t)
+  for (const match of text.matchAll(
+    /(?:改成|改为|改用|换成|最终用|switch to|change (?:it )?to|instead use)\s*([^,;。!?\n]{1,70})/g,
+  )) {
+    const context = text
+      .slice(0, match.index)
+      .split(/[,;。!?\n]/)
+      .at(-1)
+    const change = match[1]
+    if (/成功|背景|警告|危险|文字|success|background|warning|danger|text|error/.test(context + change))
+      continue
+    if (/^(?:(?:品牌色|主色|brand|primary)\s*)?(?:#|rgba?\(|hsla?\()/.test(change) && literal.colors.primary)
+      primary = undefined
+    else if (
+      primary !== undefined &&
+      tonePatterns[primary].test(change) &&
+      !reject.test(change) &&
+      !/(?:#|rgba?\(|hsla?\()/.test(text.slice(match.index))
+    )
+      delete literal.colors.primary
   }
   if (forceBlack && banBlack)
     conflicts.push(t('Allow black or change the required background.', '取消黑色禁令或更换必选背景。'))
@@ -373,9 +398,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     denyColors.has(primary) &&
     trace.some((r) => r.kind === 'primary' && r.value === primary && r.hard)
   )
-    conflicts.push(
-      t('Change the required color or remove its exclusion.', '请更改必选颜色或取消对应禁令。'),
-    )
+    conflicts.push(t('Change the required color or remove its exclusion.', '请更改必选颜色或取消对应禁令。'))
   if (
     floor > ceiling ||
     floor > 4000 ||
@@ -526,11 +549,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
   if (!plan.topTasks.length) plan.topTasks = ['General layout']
   plan.avoid = [...extra]
   for (const i of behavior.blocked)
-    record(
-      'exclude',
-      blocks.find((s) => hits(s, interactions[i]).length && reject.test(s)) || negative,
-      i,
-    )
+    record('exclude', blocks.find((s) => hits(s, interactions[i]).length && reject.test(s)) || negative, i)
   plan.audience = source.match(
     /老人|老年|儿童|学生|成人|企业|家庭|团队|顾客|seniors?|children|students?|adults?|family|team|business/i,
   )?.[0]
@@ -556,6 +575,25 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     const fragment = re ? text.match(re)?.[0] : key === 'task' ? plan.hits[0] : plan[key]
     if (fragment) record(key, fragment, fragment, false)
   }
+  for (const phrase of blocks) {
+    if (reject.test(phrase)) continue
+    if (/(?:浅色|明亮|亮色)(?:风格|界面|模式|主题|背景)|light (?:mode|background|theme|canvas)/.test(phrase))
+      plan.mode = 'light'
+    if (
+      /(?:深色|暗色|黑暗|夜间)(?:风格|界面|模式|主题|背景)|dark (?:mode|background|theme|canvas)|(?:background|canvas).{0,15}dark/.test(
+        phrase,
+      )
+    )
+      plan.mode = 'dark'
+    if (
+      /白色?背景|白底|white background|background (?:is |to |should be )?white/.test(phrase) &&
+      !/黑白/.test(phrase)
+    )
+      plan.background = 'white'
+  }
+  if (plan.mode) record('mode', plan.mode, plan.mode)
+  plan.exactColors = literal.colors
+  plan.excludedHex = literal.blocked
   plan.conflict = !!conflicts.length || behavior.chosen === undefined || color.chosen === undefined
   plan.component = behavior.chosen ?? null
   plan.palette = color.chosen ?? null
@@ -574,9 +612,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
   if (plan.still) record('motion', blocks.find((x) => actions.test(x)) || 'static', 0)
   if (plan.still && floor > 0) {
     plan.conflict = true
-    conflicts.push(
-      t('Remove the minimum duration or the static requirement.', '移除最小时长或静态要求。'),
-    )
+    conflicts.push(t('Remove the minimum duration or the static requirement.', '移除最小时长或静态要求。'))
   }
   const intent = behavior.explicit
   plan.componentName = ['Orbit pass', 'Magnetic dock', 'Liquid save', 'Shared gallery', 'Swipe stack'][
@@ -600,10 +636,7 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
     )
   if (calendar) {
     plan.componentName = t('Native date picker', '原生日期选择器')
-    plan.intent = t(
-      'Use native dates outside the motion library.',
-      '工作室没有日历组件，使用原生日期控件。',
-    )
+    plan.intent = t('Use native dates outside the motion library.', '工作室没有日历组件，使用原生日期控件。')
     plan.reason = t(
       'Choose the dates and validate availability before confirming.',
       '选择日期，先验证房态再确认。',
@@ -612,6 +645,118 @@ function prismPlan(brief, lang = 'en', priority = 'auto') {
   if (conflicts.length) plan.constraint = conflicts.join(' ')
   return plan
 }
+// 只允许结构化的不透明 sRGB 值，避免把需求原文拼入 CSS。
+function prismHex(value) {
+  const s = String(value).trim().normalize('NFKC').toLowerCase()
+  const hex = s.match(/^#([\da-f]{3}|[\da-f]{6}|[\da-f]{3}f|[\da-f]{6}ff)$/)
+  if (hex)
+    return (
+      '#' + (hex[1].length <= 4 ? [...hex[1].slice(0, 3)].map((x) => x + x).join('') : hex[1].slice(0, 6))
+    )
+  const m = s.match(/^(rgb|hsl)a?\(([^()]+)\)$/)
+  if (!m) return null
+  const body = m[2].trim()
+  const channels = body.includes(',') ? body.split(/\s*,\s*/) : body.replace(/\s*\/\s*/g, ' ').split(/\s+/)
+  if (channels.length === 4 && /^(?:1(?:\.0+)?|100%)$/.test(channels[3])) channels.pop()
+  if (channels.length !== 3) return null
+  let values
+  if (m[1] === 'rgb') {
+    if (!channels.every((x) => /^(?:\d+(?:\.\d+)?|\.\d+)%?$/.test(x))) return null
+    values = channels.map((x) => (x.endsWith('%') ? (parseFloat(x) / 100) * 255 : Number(x)))
+  } else {
+    if (
+      !/^[+-]?[\d.]+(?:deg)?$/.test(channels[0]) ||
+      !channels.slice(1).every((x) => /^\d+(?:\.\d+)?%$/.test(x) && parseFloat(x) <= 100)
+    )
+      return null
+    const h = ((Number(channels[0].replace('deg', '')) % 360) + 360) % 360
+    const sat = parseFloat(channels[1]) / 100,
+      l = parseFloat(channels[2]) / 100
+    values = [0, 8, 4].map((n) => {
+      const k = (n + h / 30) % 12
+      return 255 * (l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))
+    })
+  }
+  if (values.some((x) => !Number.isFinite(x) || x < 0 || x > 255)) return null
+  return '#' + values.map((x) => Math.round(x).toString(16).padStart(2, '0')).join('')
+}
+prismPlan.parseColor = prismHex
+function exactColors(text, record, conflicts, t) {
+  const colors = {},
+    blocked = [],
+    hard = new Set()
+  const tokens = /#(?:[\da-z]+)|(?:rgb|hsl)a?\([^()]*\)/gi
+  const source = text.replace(/(?:rgb|hsl)a?\([^()]*\)/gi, (x) => x.replaceAll(',', '~'))
+  const correct =
+    /改[用为成]|换[为成]|最终|最后|替换|确定用|调整为|→|instead|actually|finally|change|switch|replace|now use|rather than|^to\b/i
+  let last = 'primary',
+    lastValue
+  for (const part of source.split(/[,;。!?\n]|\.(?!\d)|\bbut\b|而是|但是/)) {
+    const list = [...part.matchAll(tokens)]
+    let cursor = 0
+    for (const [i, m] of list.entries()) {
+      const raw = m[0].replaceAll('~', ','),
+        value = prismHex(raw)
+      const before = part.slice(cursor, m.index).trim()
+      cursor = m.index + m[0].length
+      const after = part.slice(cursor, list[i + 1]?.index).trim()
+      const label = (
+        before.match(
+          /(?:主色|品牌色|主按钮|主操作|主题色|强调色|品牌|brand|primary|accent|cta|成功|success|背景|background|底色|页面底|警告|warning|正文|文字|文本|body text|text color|foreground|危险|错误|error|danger)/gi,
+        ) || []
+      ).at(-1)
+      const roleText =
+        after.match(
+          /^(?:only\s+)?(?:(?:as|for)\s+(?:the\s+)?)?(?:body text|text|foreground|success|primary|brand|background|warning|danger|只用于成功|用作成功|仅用于成功|做背景|为背景|作主色)/i,
+        )?.[0] ||
+        label ||
+        ''
+      const role = /正文|文字|文本|body text|text|foreground/i.test(roleText)
+        ? 'text'
+        : /成功|success/i.test(roleText)
+          ? 'success'
+          : /背景|底色|页面底|background/i.test(roleText)
+            ? 'bg'
+            : /警告|warning/i.test(roleText)
+              ? 'warning'
+              : /错误|危险|danger|error/i.test(roleText)
+                ? 'danger'
+                : roleText
+                  ? 'primary'
+                  : correct.test(before)
+                    ? last
+                    : 'primary'
+      if (!value) {
+        if (label || !raw.startsWith('#') || /^#[a-f\d]+$/i.test(raw))
+          conflicts.push(
+            t('Use an opaque HEX, RGB or HSL color.', '请使用有效的不透明 HEX、RGB 或 HSL 色值。'),
+          )
+        continue
+      }
+      const neg =
+        /(?:禁用|不要|不用|避免|不能|排除|禁止|别用|拒绝|不使用|不是|\bno\b|\bnot\b|never|avoid|without|exclude|rather than|instead of)/i.test(
+          before.split(/改成|改用|改为|换成|instead use|switch to/i).at(-1),
+        ) || /^(?:禁用|禁止|(?:is )?(?:banned|forbidden|prohibited)\b)/.test(after)
+      const must = /必须|只能|指定|务必|锁定|must|mandatory|required|exact|only/i.test(before)
+      record(role + 'Hex', raw, neg ? '!' + value : value, true)
+      if (neg) {
+        blocked.push(value)
+        continue
+      }
+      if (hard.has(role) && colors[role] !== value && must && !correct.test(before))
+        conflicts.push(t('Choose one required color per role.', '同一角色指定了两个必选色，请保留一个。'))
+      if (!lastValue || colors[role] === undefined || !hard.has(role) || correct.test(before) || must)
+        colors[role] = value
+      if (must) hard.add(role)
+      last = role
+      lastValue = value
+    }
+  }
+  if (Object.values(colors).some((v) => blocked.includes(v)))
+    conflicts.push(t('A required color is excluded.', '指定色与禁用色冲突。'))
+  return { colors, blocked: [...new Set(blocked)] }
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = prismPlan
   if (require.main === module) {

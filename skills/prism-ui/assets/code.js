@@ -15,7 +15,7 @@
    loading=true;
    host.textContent=document.documentElement.lang.startsWith('zh')?'正在加载调参和代码…':'Loading controls and code…';
    const script=document.createElement('script');
-   script.src='skills/prism-ui/assets/recipes.js?v=1.9.0';
+   script.src='skills/prism-ui/assets/recipes.js?v=1.9.1';
    script.onload=()=>{host.replaceChildren();boot(window.PrismRecipes)};
    script.onerror=()=>{
     loading=false;script.remove();

@@ -2,13 +2,18 @@ globalThis.prismLicense =
   'MIT License\n\nCopyright (c) 2026 yezhilei\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and\nassociated documentation files (the "Software"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the\nfollowing conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial\nportions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT\nLIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO\nEVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE\nUSE OR OTHER DEALINGS IN THE SOFTWARE.\n'
 ;('use strict')
 globalThis.diCSS = `
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/var(--leading) var(--body);overflow-wrap:anywhere}main{max-width:1140px;margin:auto;padding:0 clamp(15px,4vw,54px) 24px}button,input,select{font:inherit;min-height:44px;max-width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;cursor:pointer}input,select{width:100%;min-width:0}button{transition:background-color var(--ms),transform var(--ms)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button.go,button[aria-pressed=true]{border-color:transparent;background:var(--primary);color:var(--on)}.go{width:100%;font-weight:650;margin-top:12px}.go:hover{background:var(--hover)}.go:active{background:var(--active)}button:disabled{background:var(--muted);color:var(--bg);cursor:not-allowed}header,.pair,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{min-height:60px}header b{font:600 14px Georgia;letter-spacing:3px}header button{background:none;border:none;color:var(--muted);font-size:12px}small,label,.meta,footer{color:var(--muted);font-size:13px}label{display:block;min-width:0}label>*{margin-top:4px;font-size:15px}h1,h2,p{margin:0}h1{font:var(--weight) clamp(24px,7vw,var(--size))/1.17 var(--display);letter-spacing:-.03em;margin:6px 0}h2{font-size:17px}strong,.big{font:500 26px/1.2 var(--number);font-variant-numeric:tabular-nums}.big{font-size:clamp(42px,8vw,70px);letter-spacing:-.04em}.photo{width:100%;height:clamp(115px,36vw,356px);display:block;object-fit:cover;object-position:center 55%;border-radius:var(--radius)}.b .photo{height:clamp(168px,49vw,480px);margin-bottom:12px}.c .photo{height:88px;width:88px}.b .image{position:relative}.b .stamp{position:absolute;left:12px;bottom:12px;padding:6px 12px;background:var(--bg);border-radius:var(--radius);font-size:12px}.block{margin-top:var(--gap);min-width:0}.sheet{background:var(--surface);padding:var(--gap);border-radius:var(--radius);margin-top:var(--gap)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:10px}.fee,.rules,footer,.row{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.tools{display:flex;gap:7px;flex-wrap:wrap}.tools button{flex:1}.error{color:var(--danger);font-size:14px}.ok{color:var(--success)}.kicker{text-transform:uppercase;font:600 11px/1.6 var(--body);letter-spacing:.14em;color:var(--muted)}[hidden]{display:none!important}.sheet label+label{margin-top:10px}.fields label+label{margin-top:0}.link{background:none;border:0;text-decoration:underline}.meter{height:7px;background:var(--line);margin:14px 0}.meter i{display:block;height:100%;background:var(--primary)}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row>*{min-width:0}.row input{width:auto;min-height:18px;accent-color:var(--primary)}.summary{padding:16px 0}.summary span{display:block}.lead{margin-bottom:12px}.cell{min-width:0}.a .title{margin-top:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/var(--leading) var(--body);overflow-wrap:anywhere}main{max-width:1140px;margin:auto;padding:0 clamp(15px,4vw,54px) 24px}button,input,select{font:inherit;min-height:44px;max-width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;cursor:pointer}input,select{width:100%;min-width:0}button{transition:background-color var(--ms),transform var(--ms)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button.go,button[aria-pressed=true]{border-color:var(--accent,transparent);background:var(--primary);color:var(--on)}.go{width:100%;font-weight:650;margin-top:12px}.go:hover{background:var(--hover)}.go:active{background:var(--active)}button:disabled{background:var(--muted);color:var(--bg);cursor:not-allowed}header,.pair,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{min-height:60px}header b{font:600 14px Georgia;letter-spacing:3px}header button{background:none;border:none;color:var(--muted);font-size:12px}small,label,.meta,footer{color:var(--muted);font-size:13px}label{display:block;min-width:0}label>*{margin-top:4px;font-size:15px}h1,h2,p{margin:0}h1{font:var(--weight) clamp(24px,7vw,var(--size))/1.17 var(--display);letter-spacing:-.03em;margin:6px 0}h2{font-size:17px}strong,.big{font:500 26px/1.2 var(--number);font-variant-numeric:tabular-nums}.big{font-size:clamp(42px,8vw,70px);letter-spacing:-.04em}.photo{width:100%;height:clamp(115px,36vw,356px);display:block;object-fit:cover;object-position:center 55%;border-radius:var(--radius)}.b .photo{height:clamp(168px,49vw,480px);margin-bottom:12px}.c .photo{height:88px;width:88px}.b .image{position:relative}.b .stamp{position:absolute;left:12px;bottom:12px;padding:6px 12px;background:var(--bg);border-radius:var(--radius);font-size:12px}.block{margin-top:var(--gap);min-width:0}.sheet{background:var(--surface);padding:var(--gap);border-radius:var(--radius);margin-top:var(--gap)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:10px}.fee,.rules,footer,.row{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.tools{display:flex;gap:7px;flex-wrap:wrap}.tools button{flex:1}.error{color:var(--dangerText,var(--danger));font-size:14px}.ok{color:var(--successText,var(--success))}.kicker{text-transform:uppercase;font:600 11px/1.6 var(--body);letter-spacing:.14em;color:var(--muted)}[hidden]{display:none!important}.sheet label+label{margin-top:10px}.fields label+label{margin-top:0}.link{background:none;border:0;text-decoration:underline}.meter{height:7px;background:var(--line);margin:14px 0}.meter i{display:block;height:100%;background:var(--accent,var(--primary))}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row>*{min-width:0}.row input{width:auto;min-height:18px;accent-color:var(--accent,var(--primary))}.summary{padding:16px 0}.summary span{display:block}.lead{margin-bottom:12px}.cell{min-width:0}.a .title{margin-top:12px}
 @media(min-width:720px){header{min-height:85px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:start}.ledger .grid{grid-template-columns:1fr 1.45fr}.single .grid{max-width:700px;margin:auto;display:block}.single header,.single footer{max-width:700px;margin:auto}.single footer{margin-top:24px}.b .photo{height:440px}.grid .cell>.block:first-child,.grid .cell>.sheet:first-child{margin-top:0}h1{font-size:calc(var(--size)*1.35)}}
 .g3 .cell{padding-left:14px;border-left:2px solid var(--line)}.g4 h1{border-block:2px solid var(--primary);padding:10px 0}.g5 .sheet{border:1px solid var(--line);border-radius:18px}.m1 h1{font-size:calc(var(--size)*1.22)}.m2 strong{font-family:monospace}.m3 .kicker{border-block-end:1px solid var(--line);padding:8px 0}.m4 .block{margin-top:32px}.m5 h1{font-weight:800}.m6 .sheet{padding:10px}.m7 .photo{object-position:70% center}.m8 .block{padding-inline-start:14px;border-inline-start:4px solid var(--primary)}.m9 h1{text-align:center}.a .photo{height:clamp(90px,28vw,220px)}
  @media(max-width:719px){.a header,.b header,.c header{min-height:48px}.photo{object-position:70% 60%}.block{margin-top:12px}.c .title{flex:1}.b .photo{height:clamp(133px,42vw,220px)}.b .stamp{font-size:11px}.b .title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.b .title .kicker{display:none}.b .title h1{font-size:22px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fields input{font-size:clamp(12px,3.6vw,15px);padding:4px}.fee,.rules{margin-top:8px;padding-top:8px}}
- .week,.seats,.allocation,.stages,.proof,.ticket,.product,.ticks,.letter{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0;flex-wrap:wrap}.week button{flex:1;padding:6px 2px}.week small{color:inherit}.stage{border-top:4px solid var(--primary);border-radius:50%;margin:18px auto;text-align:center;padding:9px 0;letter-spacing:4px;font-size:11px}.seats{max-width:320px;margin:16px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.seats i{font:17px var(--number);background:var(--surface);border:1px solid var(--line);text-align:center;padding:11px 0;border-radius:12px 12px 3px 3px;border-bottom-width:4px}.seats .busy{color:var(--danger);border-style:dashed}.seats .chosen,.letter,.ticket,.product{background:var(--primary);color:var(--on)}.ring{padding:15px;background:conic-gradient(var(--primary) var(--used),var(--line) 0);border-radius:100%}.ring span{width:clamp(72px,16vw,126px);aspect-ratio:1;display:grid;place-items:center;background:var(--bg);border-radius:100%;font:600 24px var(--number)}.allocation{justify-content:space-evenly;border-block:1px solid var(--line);padding-block:18px}.proof{background:var(--surface);border-block:1px dashed var(--line);padding:24px 15px;box-shadow:0 8px 0 -4px var(--line)}.letter,.ticket,.product{padding:22px;border-radius:var(--radius)}.letter{font:62px var(--display)}.letter span{font:16px var(--number)}.stages span{flex:1;border-top:4px solid var(--line);padding-top:8px}.stages span.ready{border-color:var(--primary)}.ticks i{flex:1;min-width:1px;background:var(--primary)}.path{color:var(--primary);background-size:16px 16px;background-image:radial-gradient(var(--line) .75px,transparent 1px)}.sheet{overflow-wrap:anywhere}input:invalid{border-color:var(--danger)}.a .cell>.photo{margin-top:10px;object-position:center}.wide-price{font:500 25px var(--number)}
-.compact{display:flex;gap:15px;align-items:center}.compact .photo{width:28%;height:100px;object-position:71% center}.compact .title{flex:1;margin:0}.compact h1{margin-block:6px}.strip{border-block:1px solid var(--line);padding:14px 0;margin:14px 0}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0 0}.calendar button{padding:6px 0 2px;border-color:transparent;font:18px/1.25 var(--number)}.calendar button small,.calendar span{color:inherit;font:12px/1.4 var(--body)}.calendar span{display:block}.calendar button.between{border-color:var(--primary)}.calendar button:disabled{background:var(--surface);color:var(--danger);text-decoration:line-through}.c .sheet:has(#total){background:var(--primary);color:var(--on);padding:20px 18px}.c .sheet:has(#total) .meta{color:inherit}.c .sheet:has(#total) .fee{border:none;padding:0;margin:0}.c .sheet:has(#total) .rules{border-color:currentColor;border-top-style:dashed}.c #total{font:normal clamp(40px,11vw,62px) var(--number)}.c .photo{object-position:75% center}.b .stamp{letter-spacing:1px}.c .sheet:has(#total) .fee{align-items:end}.b .image .photo{object-position:68% center}
+ .week,.seats,.allocation,.stages,.proof,.ticket,.product,.ticks,.letter{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0;flex-wrap:wrap}.week button{flex:1;padding:6px 2px}.week small{color:inherit}.stage{border-top:4px solid var(--primary);border-radius:50%;margin:18px auto;text-align:center;padding:9px 0;letter-spacing:4px;font-size:11px}.seats{max-width:320px;margin:16px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.seats i{font:17px var(--number);background:var(--surface);border:1px solid var(--line);text-align:center;padding:11px 0;border-radius:12px 12px 3px 3px;border-bottom-width:4px}.seats .busy{color:var(--dangerText,var(--danger));border-style:dashed}.seats .chosen,.letter,.ticket,.product{background:var(--primary);color:var(--on)}.ring{padding:15px;background:conic-gradient(var(--primary) var(--used),var(--line) 0);border-radius:100%}.ring span{width:clamp(72px,16vw,126px);aspect-ratio:1;display:grid;place-items:center;background:var(--bg);border-radius:100%;font:600 24px var(--number)}.allocation{justify-content:space-evenly;border-block:1px solid var(--line);padding-block:18px}.proof{background:var(--surface);border-block:1px dashed var(--line);padding:24px 15px;box-shadow:0 8px 0 -4px var(--line)}.letter,.ticket,.product{padding:22px;border-radius:var(--radius)}.letter{font:62px var(--display)}.letter span{font:16px var(--number)}.stages span{flex:1;border-top:4px solid var(--line);padding-top:8px}.stages span.ready{border-color:var(--accent,var(--primary))}.ticks i{flex:1;min-width:1px;background:var(--accent,var(--primary))}.path{color:var(--accent,var(--primary));background-size:16px 16px;background-image:radial-gradient(var(--line) .75px,transparent 1px)}.sheet{overflow-wrap:anywhere}input:invalid{border-color:var(--dangerText,var(--danger))}.a .cell>.photo{margin-top:10px;object-position:center}.wide-price{font:500 25px var(--number)}
+.compact{display:flex;gap:15px;align-items:center}.compact .photo{width:28%;height:100px;object-position:71% center}.compact .title{flex:1;margin:0}.compact h1{margin-block:6px}.strip{border-block:1px solid var(--line);padding:14px 0;margin:14px 0}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:12px 0 0}.calendar button{padding:6px 0 2px;border-color:transparent;font:18px/1.25 var(--number)}.calendar button small,.calendar span{color:inherit;font:12px/1.4 var(--body)}.calendar span{display:block}.calendar button.between{border-color:var(--accent,var(--primary))}.calendar button:disabled{background:var(--surface);color:var(--dangerText,var(--danger));text-decoration:line-through}.c .sheet:has(#total){background:var(--primary);color:var(--on);padding:20px 18px}.c .sheet:has(#total) .meta{color:inherit}.c .sheet:has(#total) .fee{border:none;padding:0;margin:0}.c .sheet:has(#total) .rules{border-color:currentColor;border-top-style:dashed}.c #total{font:normal clamp(40px,11vw,62px) var(--number)}.c .photo{object-position:75% center}.b .stamp{letter-spacing:1px}.c .sheet:has(#total) .fee{align-items:end}.b .image .photo{object-position:68% center}
 @media(max-width:420px){.compact .photo{height:80px}.compact h1{font-size:23px}.compact .kicker{font-size:10px}.strip{padding:9px 0;margin:10px 0}.calendar button{font-size:16px}.calendar small{font-size:11px}}
+.drop{display:block;padding:14px;border:1px dashed var(--line);border-radius:var(--radius);margin:16px 0}
+.drop input{display:block;padding:6px;margin-top:10px;font-size:13px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.compare img,.empty{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:contain;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:6px 0;font:600 14px var(--number)}
+.jpeg{display:block;padding:16px;text-align:center;color:var(--accent,var(--primary));font-weight:bold}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:active{transform:none}}
 `
 globalThis.renderIdea = function ({ c, item, art }) {
@@ -32,15 +37,12 @@ globalThis.renderIdea = function ({ c, item, art }) {
   let start = iso(1),
     end = iso(3),
     sold = iso(5)
+  const preferred = c.intent?.weekday
+  const nextDay = preferred == null ? 1 : (preferred - new Date(iso(0)).getUTCDay() + 7) % 7 || 7
+  if (item.type === 'slot') start = iso(nextDay)
   const frame = (head, left, right) => {
     root.className =
-      'abc'[v] +
-      ' ' +
-      c.structure +
-      ' g' +
-      (+c.style.slice(1) % 6) +
-      ' m' +
-      Math.floor(+c.style.slice(1) / 6)
+      'abc'[v] + ' ' + c.structure + ' g' + (+c.style.slice(1) % 6) + ' m' + Math.floor(+c.style.slice(1) / 6)
     root.innerHTML =
       '<header><b>' +
       head +
@@ -263,7 +265,7 @@ globalThis.renderIdea = function ({ c, item, art }) {
       route: 0,
       plan: 0,
       budget: 35,
-      slot: 1,
+      slot: c.intent?.slot ?? 1,
       cart: 1,
     }
     if (state === null) state = initial[k]
@@ -301,9 +303,7 @@ globalThis.renderIdea = function ({ c, item, art }) {
         t(item.action) +
         '<select id="topic">' +
         items
-          .map(
-            (x, i) => '<option value="' + i + '" ' + (a === i ? 'selected' : '') + '>' + x + '</option>',
-          )
+          .map((x, i) => '<option value="' + i + '" ' + (a === i ? 'selected' : '') + '>' + x + '</option>')
           .join('') +
         '</select></label>'
     let recovery = initial[k]
@@ -322,6 +322,12 @@ globalThis.renderIdea = function ({ c, item, art }) {
           '</div>'
         sum = time[num]
         label = start
+          ? start +
+            ' · ' +
+            new Intl.DateTimeFormat(l ? 'en-US' : 'zh-CN', { weekday: 'long', timeZone: 'UTC' }).format(
+              new Date(start),
+            )
+          : '—'
         status = t('09:30 已约满', '09:30 occupied')
         error = !num || start < iso(0) ? t('没有可用时段', 'Slot unavailable') : ''
         break
@@ -393,10 +399,7 @@ globalThis.renderIdea = function ({ c, item, art }) {
             'Check edition and source. Find sections by keyword.',
           ],
           ['小鹿沿着溪流，追着一片落叶向前走。', 'A fawn follows a fallen leaf downstream.'],
-          [
-            '将食材分份，依次拌匀，留出一份装盘。',
-            'Portion the ingredients and mix, reserving a garnish.',
-          ],
+          ['将食材分份，依次拌匀，留出一份装盘。', 'Portion the ingredients and mix, reserving a garnish.'],
           [
             '日出前的十分钟，雾气把远处的轮廓分成三层。',
             'Ten minutes before sunrise, mist splits the horizon into layers.',
@@ -405,14 +408,8 @@ globalThis.renderIdea = function ({ c, item, art }) {
             '旧照片背面写着一行铅笔字，年代仍待考。',
             'A pencilled caption survives. Its date remains uncertain.',
           ],
-          [
-            '研究比较了两个样区，并记录季节变化。',
-            'A comparison of two sites tracks seasonal differences.',
-          ],
-          [
-            '沿路标到第一个岔口，左侧是观景平台。',
-            'At the first marked fork, the overlook is on the left.',
-          ],
+          ['研究比较了两个样区，并记录季节变化。', 'A comparison of two sites tracks seasonal differences.'],
+          ['沿路标到第一个岔口，左侧是观景平台。', 'At the first marked fork, the overlook is on the left.'],
           [
             '按型号查阅示意图，再核对面板上的指示标识。',
             'Match the diagram to the model and check its indicators.',
@@ -512,7 +509,7 @@ globalThis.renderIdea = function ({ c, item, art }) {
       if (k === 'slot')
         return (
           '<div class="week">' +
-          [1, 2, 3, 4, 5]
+          Array.from({ length: 5 }, (_, i) => (preferred == null ? i + 1 : nextDay + i))
             .map(
               (i) =>
                 '<button data-date="' +
@@ -638,7 +635,9 @@ globalThis.renderIdea = function ({ c, item, art }) {
       '</div><h1>' +
       t(item.name) +
       '</h1><div class="meta">' +
-      t(item.fields) + '<br>' + t(item.priority) +
+      t(item.fields) +
+      '<br>' +
+      t(item.priority) +
       '</div>'
     const data =
       '<div class="sheet"><div class="kicker">' +
@@ -740,15 +739,242 @@ globalThis.renderIdea = function ({ c, item, art }) {
     }
     q('#repair').onclick = () => {
       state = recovery
-      start = iso(1)
+      start = iso(nextDay)
       draw()
       q('#commit').focus()
     }
   }
   let state = null,
     zone = 0
+  // 在本地画布重新编码。只保留当前打开的文件，导出项目不包含照片和文件名。
+  let sourceImage = null,
+    resultImage = null,
+    busy = false,
+    serial = 0,
+    imageError = '',
+    inputBytes = 0
+  const releaseImage = () => {
+    if (resultImage) URL.revokeObjectURL(resultImage.url)
+    resultImage = null
+    busy = false
+    serial++
+  }
+  async function shrink() {
+    const id = ++serial
+    busy = true
+    done = false
+    imageError = ''
+    draw()
+    const limit = Number(state) * 1024
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    try {
+      let scale = Math.min(1, 3000 / Math.max(sourceImage.naturalWidth, sourceImage.naturalHeight))
+      for (let round = 0; round < 12; round++) {
+        canvas.width = Math.max(1, Math.floor(sourceImage.naturalWidth * scale))
+        canvas.height = Math.max(1, Math.floor(sourceImage.naturalHeight * scale))
+        ctx.fillStyle = '#fff'
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.drawImage(sourceImage, 0, 0, canvas.width, canvas.height)
+        let best = null,
+          lo = 0.32,
+          hi = 0.97
+        for (let n = 0; n < 7; n++) {
+          const quality = n === 0 ? lo : n === 1 ? hi : (lo + hi) / 2
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
+          if (id !== serial) return
+          if (!blob || blob.type !== 'image/jpeg') throw Error('encoder')
+          if (blob.size <= limit) {
+            best = blob
+            lo = quality
+            if (quality >= 0.97) break
+          } else {
+            if (n === 0) break
+            hi = quality
+          }
+        }
+        if (best) {
+          resultImage = {
+            url: URL.createObjectURL(best),
+            bytes: best.size,
+            w: canvas.width,
+            h: canvas.height,
+          }
+          done = true
+          break
+        }
+        scale *= 0.7
+      }
+      if (!resultImage) imageError = 'limit'
+    } catch {
+      if (id === serial) imageError = 'encode'
+    } finally {
+      if (id === serial) {
+        busy = false
+        draw()
+        ;(q('#save-photo') || q('#value')).focus()
+      }
+    }
+  }
+  function pictureLab() {
+    const initial = c.intent?.kb || 200
+    if (state === null) state = initial
+    const valid = Number.isInteger(+state) && +state >= 1 && +state <= 8192
+    const fmtSize = (n) => (n / 1024).toFixed(1) + ' KB'
+    const title =
+      '<div class="kicker">LOCAL / JPEG</div><h1>' +
+      t('图片压缩', 'Compress a photo') +
+      '</h1><p class="meta">' +
+      t(
+        '仅在本机处理。JPEG、PNG 或 WebP，20 MB 以内。导出 JPEG，透明处填白。',
+        'On this device only. JPEG, PNG or WebP up to 20 MB. JPEG output on white.',
+      ) +
+      '</p>'
+    const file =
+      '<label class="drop">' +
+      t('选择一张图片', 'Choose an image') +
+      '<input id="source" type="file" accept="image/jpeg,image/png,image/webp"></label>'
+    const controls =
+      '<label>' +
+      t('目标上限 · KB', 'Target limit · KB') +
+      '<input id="value" type="number" step="1" min="1" max="8192" value="' +
+      esc(state) +
+      '"></label>'
+    const preview =
+      '<div class="compare">' +
+      [sourceImage, resultImage]
+        .map(
+          (img, i) =>
+            '<div><div class="kicker">' +
+            (i ? t('压缩后', 'After') : t('原图', 'Before')) +
+            '</div>' +
+            (img
+              ? '<img alt="' +
+                (i ? t('输出', 'Output') : t('原图', 'Original')) +
+                '" src="' +
+                esc(i ? img.url : img.src) +
+                '"><b>' +
+                fmtSize(i ? img.bytes : inputBytes) +
+                '</b><br><small>' +
+                (i ? img.w : img.naturalWidth) +
+                ' × ' +
+                (i ? img.h : img.naturalHeight) +
+                '</small>'
+              : '<div class="empty">' + (i && valid ? '≤ ' + state + ' KB' : '—') + '</div>') +
+            '</div>',
+        )
+        .join('') +
+      '</div>'
+    const error = !valid
+      ? t('请输入 1 到 8192 之间的整数', 'Enter a whole number from 1 to 8192')
+      : imageError === 'file'
+        ? t('文件类型、像素或大小不支持，请换一张图。', 'Choose another image under 20 MB and 32 megapixels.')
+        : imageError
+          ? t(
+              '无法编码到目标大小，试试更大的上限。',
+              'Encoding failed. Increase the limit or choose another file.',
+            )
+          : ''
+    const actions =
+      '<div id="msg" role="status" class="' +
+      (error ? 'error' : 'ok') +
+      '">' +
+      (error ||
+        (busy
+          ? t('正在处理…', 'Processing…')
+          : resultImage
+            ? t('已生成，可下载', 'Ready to download')
+            : done
+              ? t('模拟完成，请选图进行实际处理。', 'Demo complete. Choose a file to encode.')
+              : '')) +
+      '</div><button id="repair" class="link" ' +
+      (error ? '' : 'hidden') +
+      '>' +
+      t('恢复建议值', 'Reset target') +
+      '</button><button class="go" id="commit" ' +
+      (error || busy ? 'disabled' : '') +
+      '>' +
+      (done ? t('撤销', 'Undo') : sourceImage ? t('压缩图片', 'Compress') : t('模拟流程', 'Run demo')) +
+      '</button>' +
+      (resultImage
+        ? '<a class="jpeg" id="save-photo" download="prism.jpg" href="' +
+          resultImage.url +
+          '">' +
+          t('下载 JPEG', 'Download JPEG') +
+          ' ↓</a>'
+        : '')
+    const stat =
+      '<div class="sheet"><div class="kicker">' +
+      t('目标大小', 'Target') +
+      '</div><strong class="big" id="stat">' +
+      (valid ? state + ' KB' : '—') +
+      '</strong></div>'
+    if (v === 0) frame('PRISM / 01', title + file + controls, preview + actions)
+    if (v === 1) frame('PRISM / 02', preview + file, title + controls + actions)
+    if (v === 2) frame('PRISM / 03', title + stat + controls, file + preview + actions)
+    q('#value').oninput = (e) => {
+      state = e.target.value
+      releaseImage()
+      done = false
+      imageError = ''
+      draw()
+      q('#value').focus({ preventScroll: true })
+    }
+    q('#source').onchange = async (e) => {
+      const f = e.target.files[0]
+      if (!f) return
+      releaseImage()
+      const id = serial
+      if (sourceImage) URL.revokeObjectURL(sourceImage.src)
+      sourceImage = null
+      done = false
+      imageError = ''
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(f.type) || f.size > 20 * 1024 * 1024) {
+        imageError = 'file'
+        draw()
+        return
+      }
+      const img = new Image()
+      img.src = URL.createObjectURL(f)
+      try {
+        await img.decode()
+        if (id !== serial) {
+          URL.revokeObjectURL(img.src)
+          return
+        }
+        if (!img.naturalWidth || img.naturalWidth * img.naturalHeight > 32000000) throw Error('dimensions')
+        sourceImage = img
+        inputBytes = f.size
+      } catch {
+        URL.revokeObjectURL(img.src)
+        if (id !== serial) return
+        imageError = 'file'
+      }
+      draw()
+      q('#value').focus({ preventScroll: true })
+    }
+    q('#repair').onclick = () => {
+      releaseImage()
+      state = initial
+      imageError = ''
+      done = false
+      draw()
+      q('#value').focus()
+    }
+    q('#commit').onclick = () => {
+      if (sourceImage && !done) {
+        shrink()
+        return
+      }
+      releaseImage()
+      done = !done
+      draw()
+      q('#commit').focus()
+    }
+  }
+
   function draw() {
-    item.type === 'stay' ? stay() : other()
+    item.id === 'image' ? pictureLab() : item.type === 'stay' ? stay() : other()
   }
   draw()
 }

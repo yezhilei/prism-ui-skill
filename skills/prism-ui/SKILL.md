@@ -5,7 +5,9 @@ description: Design, build or refine responsive websites, dashboards, product pa
 
 # Prism UI
 
-## Design Intelligence · v1.9.0
+## Design Intelligence · v1.9.1
+
+Treat client industry, earlier ideas and visual references separately from the current action. Preserve exact opaque sRGB colors, including light fills. Check label contrast and the exported page before handoff. Report exclusions and unsupported tasks.
 
 For page alternatives, constraints, visual direction or DESIGN.md handoff, read the [design workflow](references/intelligence.md). Use [Design Intelligence](assets/design.html) or its local CLI. Surface contradictions before generating. Check the selected page against the [critique guide](references/critique.md). Query only relevant records. Inspect the diff before writing into an authorized project.
 

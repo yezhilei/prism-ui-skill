@@ -1,3 +1,11 @@
+## v1.9.1 · Precision / 精确推荐
+
+[复查独立测试 / Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.1/) · [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.1)
+
+- 区分参考背景、当前任务、改口与禁用项。新增周六洁牙时段、图片压缩与精确品牌色示例。在智能设计的示例下拉框里选择前三项即可体验。
+- Preserve opaque sRGB HEX, RGB and HSL through page export, JSON and Motion Studio handoff. Check derived text and focus colors. Transparent fills and wide-gamut colors need manual design.
+- Select a Saturday cleaning slot, compare a local JPEG against the input, or pick a seat with #C2410C. Booking is simulated. No photo upload or server is involved.
+
 # v1.9.0 · Design Intelligence
 
 - Compare three runnable directions and export HTML, tokens, JSON and a managed design record. [中文体验](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html)
