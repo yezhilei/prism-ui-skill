@@ -1,0 +1,74 @@
+name: Publish Prism UI v1.9.1
+on:
+  push:
+    branches: [release/v1.9.1]
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'yezhilei/prism-ui-skill' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TARGET: 4f51242c9472c4c9462296310ba48f5af7ed2505
+      GH_REPO: yezhilei/prism-ui-skill
+    steps:
+      - name: Check out the tested main revision
+        uses: actions/checkout@v7
+        with:
+          ref: 4f51242c9472c4c9462296310ba48f5af7ed2505
+          persist-credentials: false
+      - name: Confirm exact main revision and both green workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$TARGET"
+          for run in 52902931080 52902929485; do
+            test "$(gh api repos/$GH_REPO/actions/runs/$run --jq '.head_sha + " " + .conclusion')" = "$TARGET success"
+          done
+          test "$(node -p 'require("./package.json").version')" = 1.9.1
+          node scripts/check-downloads.cjs
+          (cd downloads && sha256sum -c checksums-1.9.1.txt)
+      - name: Publish stable release and verify uploaded files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          [Open Design Intelligence](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=en) · [中文体验](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=zh) · [Test evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.1/)
+
+          ### Three examples you can try
+
+          Choose one of the first three examples in the lab. Pick a Saturday dental appointment, compress a local photo to a 200 KB limit, or select a concert seat with an exact #C2410C brand color. Appointments and ticketing are simulated. Photos stay on your device. JPEG output flattens transparency onto white and may reduce dimensions.
+
+          - Distinguish the current task from client context, previous ideas and visual references. Parse corrections, color roles, file sizes, weekdays and strict timing limits locally.
+          - Carry opaque sRGB colors from HEX, RGB or HSL into HTML, CSS tokens, DESIGN.md, project JSON and Motion Studio handoff. High-contrast labels and outlines are calculated separately.
+          - Review the two independent bilingual test sets. The first candidates passed 33/48 and 28/40 on separate runs. The final replay passed 48/48 and 40/40 on known cases. These are regression counts, not a real-world accuracy estimate.
+
+          ### 中文更新
+
+          在智能设计的示例菜单中试用周六洁牙、压缩到 200 KB 和自定义主色选座。改进多句需求、改口、否定与颜色角色识别，支持精确的不透明 sRGB 色值。图片压缩在浏览器内完成，支持对比和下载。预约与选座仅作模拟。规则仍有覆盖范围，复杂需求请核对识别结果。
+
+          本地测试覆盖三种浏览器引擎、512 种抽样主色和 9 份离线网页。两组独立验收的首测和调优后结果分别公开。
+
+          ### Install or upgrade · 安装或升级
+
+          From your project folder with Node.js 22+, run the first command for a fresh installation or the second for an upgrade. Recognized versions are backed up. Local edits stop the upgrade.
+
+          ~~~sh
+          npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.1.tgz prism-ui codex
+          npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.1.tgz prism-ui codex --upgrade
+          ~~~
+
+          [Full changes](https://github.com/yezhilei/prism-ui-skill/compare/v1.9.0...v1.9.1) · [License and asset scope](https://github.com/yezhilei/prism-ui-skill/blob/v1.9.1/NOTICE.md)
+          NOTES
+          gh release create v1.9.1 --target "$TARGET" --latest --title 'Prism UI v1.9.1 · Precise brand colors & smarter briefs 精确品牌色与智能推荐' --notes-file "$RUNNER_TEMP/notes.md" downloads/{prism-ui-v1.9.1.zip,prism-ui-doubao-1.9.1.zip,prism-ui-skill-1.9.1.tgz,prism-ui-zh-1.9.1.txt,checksums-1.9.1.txt}
+          test "$(gh api repos/$GH_REPO/commits/v1.9.1 --jq .sha)" = "$TARGET"
+          gh release view v1.9.1 --json url,isDraft,isPrerelease,assets --jq '[.url,.isDraft,.isPrerelease,(.assets | length)]'
+          gh release download v1.9.1 --dir "$RUNNER_TEMP/prism-release"
+          cmp downloads/checksums-1.9.1.txt "$RUNNER_TEMP/prism-release/checksums-1.9.1.txt"
+          (cd "$RUNNER_TEMP/prism-release" && sha256sum -c checksums-1.9.1.txt)
