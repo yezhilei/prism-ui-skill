@@ -1,0 +1,79 @@
+name: Publish Prism UI v1.9.2
+on:
+  push:
+    branches: [release/v1.9.2]
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'yezhilei/prism-ui-skill' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: read
+    env:
+      TARGET: 9b5f42457ac33877d616c5df308768fd2ff01440
+      GH_REPO: yezhilei/prism-ui-skill
+    steps:
+      - name: Check out the tested main revision
+        uses: actions/checkout@v7
+        with:
+          ref: 9b5f42457ac33877d616c5df308768fd2ff01440
+          persist-credentials: false
+      - name: Confirm exact main revision and both green workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$TARGET"
+          for run in 53070784813 53070783073; do
+            test "$(gh api repos/$GH_REPO/actions/runs/$run --jq '.head_sha + " " + .conclusion')" = "$TARGET success"
+          done
+          test "$(node -p 'require("./package.json").version')" = 1.9.2
+          node scripts/check-downloads.cjs
+          (cd downloads && sha256sum -c checksums-1.9.2.txt)
+      - name: Publish stable release and verify uploaded files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          [Open Design Intelligence](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=en) · [中文体验](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=zh) · [Test evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.2/)
+
+          ### From brief to working controls
+          
+          Open the first four examples in Design Intelligence. Compare the three layouts, try invalid inputs and download a page to run offline.
+
+          - Book a Saturday dental cleaning with morning-only availability. An occupied slot cannot be submitted.
+          - Compress a PNG while retaining its alpha channel. Detect incompatible JPEG requirements and output targets outside 1–8192 KB. Browser support varies for WebP encoding.
+          - Apply adult count and stay length to a cabin booking. Three adults and four nights at CNY 860 per cabin per night show CNY 3,440.
+          - Separate staff scheduling from patient appointments. A three-night simulation checks sample qualifications, unassigned shifts and consecutive nights. No real staff dispatch or bookings.
+
+          ### 中文更新
+
+          预约页区分默认时段和允许范围。图片工具支持 PNG 透明通道，文件目标超限时给出修改提示。民宿按整栋每晚计费，支持 1–12 位成人、1–30 晚。新增排班示例，检查缺岗、资格和连续夜班。均为本地演示，不会真实派班或提交订单。
+
+          ### Verification · 验收记录
+
+          Three independent AI evaluators froze 315 bilingual cases and scoring scripts. The first run passed 199/315. After tuning the replay passed 315/315. These are known regression cases. The checks cover specific fields and routing, not general user satisfaction.
+
+          题库与首次失误均可复查。三引擎各测试 12 份离线页面，验证透明像素、住宿计价、预约与排班异常恢复。触屏为模拟，未使用真机。
+
+          ### Install or upgrade · 安装或升级
+
+          From your project folder with Node.js 22+, run the first command for a fresh installation or the second for an upgrade. Recognized versions are backed up. Local edits stop the upgrade.
+
+          ~~~sh
+          npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.2.tgz prism-ui codex
+          npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.2.tgz prism-ui codex --upgrade
+          ~~~
+
+          [Full changes](https://github.com/yezhilei/prism-ui-skill/compare/v1.9.1...v1.9.2) · [License and asset scope](https://github.com/yezhilei/prism-ui-skill/blob/v1.9.2/NOTICE.md)
+          NOTES
+          gh release create v1.9.2 --target "$TARGET" --latest --title 'Prism UI v1.9.2 · Business constraints 业务语义与交互约束' --notes-file "$RUNNER_TEMP/notes.md" downloads/{prism-ui-v1.9.2.zip,prism-ui-doubao-1.9.2.zip,prism-ui-skill-1.9.2.tgz,prism-ui-zh-1.9.2.txt,checksums-1.9.2.txt}
+          test "$(gh api repos/$GH_REPO/commits/v1.9.2 --jq .sha)" = "$TARGET"
+          gh release view v1.9.2 --json url,isDraft,isPrerelease,assets --jq '[.url,.isDraft,.isPrerelease,(.assets | length)]'
+          gh release download v1.9.2 --dir "$RUNNER_TEMP/prism-release"
+          cmp downloads/checksums-1.9.2.txt "$RUNNER_TEMP/prism-release/checksums-1.9.2.txt"
+          (cd "$RUNNER_TEMP/prism-release" && sha256sum -c checksums-1.9.2.txt)
