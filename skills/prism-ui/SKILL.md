@@ -5,7 +5,9 @@ description: Design, build or refine responsive websites, dashboards, product pa
 
 # Prism UI
 
-## Design Intelligence · v1.9.1
+## Design Intelligence · v1.9.2
+
+Separate defaults from allowed values. Verify times, guests, nights, file limits, format and transparency against working controls. Flag conflicts before generation. Distinguish staff scheduling from customer appointments.
 
 Treat client industry, earlier ideas and visual references separately from the current action. Preserve exact opaque sRGB colors, including light fills. Check label contrast and the exported page before handoff. Report exclusions and unsupported tasks.
 

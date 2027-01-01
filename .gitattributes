@@ -1,3 +1,5 @@
 skills/prism-ui/** text eol=lf
 *.zip binary
 *.tgz binary
+evidence/1.9.2/**/run.cjs -text
+evidence/1.9.2/**/cases.json -text

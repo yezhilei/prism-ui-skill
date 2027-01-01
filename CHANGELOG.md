@@ -1,3 +1,12 @@
+## v1.9.2 · 业务语义与任务约束 / Business constraints
+
+[智能设计 / Try it](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html) · [验收报告 / Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.2/)
+
+- Separate appointment exclusions and selected times. 选中时间、可约范围、满号状态分别处理。
+- Check image input and output sizes independently. Preserve PNG alpha and reject unsupported combinations. 图片导出默认 JPEG，透明要求可用 PNG 或支持 WebP 编码的浏览器。输出目标 1–8192 KB。
+- Apply guests and nights to the cabin example. 住宿支持 1–12 位成人、1–30 晚，按整栋每晚计价。
+- Distinguish staff rosters from patient appointments. 三晚夜班示例支持缺岗、资质与连续夜班的检查和修复。仅供原型演示。
+
 ## v1.9.1 · Precision / 精确推荐
 
 [复查独立测试 / Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.1/) · [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.1)

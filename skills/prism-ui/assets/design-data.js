@@ -1284,7 +1284,7 @@ shopwalk 商圈导购 Shopping_route 生成路线 Save_route 街铺 Street 室�
       s.fields=['本机图片 · 目标大小 · 对比与下载','Local file · Target size · Compare & download']
       s.recovery=['恢复建议值','Reset target']
       s.priority=['先看输出大小与清晰度，再下载','Check file size and detail before downloading']
-      s.avoid=['图片不离开设备，JPEG 会移除透明背景。','Local only. JPEG flattens transparency.']
+      s.avoid=['图片不离开设备，可用 PNG 保留透明背景。','Local only. PNG preserves transparency.']
     }
     if(s.id==='dental'){
       s.action=['试约洁牙','Try booking']
@@ -1294,6 +1294,20 @@ shopwalk 商圈导购 Shopping_route 生成路线 Save_route 街铺 Street 室�
     }
     s.example = [s.name[0] + '，' + s.action[0], s.name[1] + ' — ' + s.action[1]]
   }
+  // 单独注册扩展任务，保留原有 100 项的稳定索引。
+  const roster = {
+    id:'roster',type:'roster',index:100,name:['人员排班','Staff roster'],
+    domain:['团队运营','Workforce'],audience:['排班负责人','Shift coordinator'],action:['检查夜班表','Check night coverage'],
+    items:[['资质','Eligibility'],['连续夜班','Consecutive nights']],unit:'',price:0,styles:[11,22,25,39],
+    aliases:['护士排班','排班表','夜班表','值班表','员工排班','轮班表','staff scheduling','duty roster','shift planner','nurse roster','nursing rota','shift schedule'],
+    fields:['夜班 · 人员 · 资质','Night · Staff · Eligibility'],empty:['夜班待安排','Unassigned shift'],
+    avoid:['岗位资质与连续夜班须分别核对','Check eligibility and consecutive shifts independently'],
+    priority:['优先解决缺岗与冲突','Resolve coverage gaps first'],recovery:['重排冲突班次','Repair assignments'],
+    mobile:['逐日选人，紧邻展示冲突','Assign daily with inline conflicts'],
+    reason:['核对三晚覆盖并避免同人连班','Check three nights without consecutive assignments'],
+    example:['按资质安排三晚夜班','Schedule three nights by eligibility']
+  }
+  D.tasks=[...D.scenes,roster]
   D.fallback = {
     ...D.scenes.find((s) => s.id === 'team'),
     id: 'general',

@@ -1,0 +1,133 @@
+[
+  {
+    "brief": "周六想去牙科诊所洗牙，不要下午，只约上午。",
+    "scene": "dental",
+    "expected": {
+      "weekday": 6,
+      "slot": 1,
+      "period": "am"
+    },
+    "passed": true,
+    "actual": "dental",
+    "count": 3,
+    "intent": {
+      "weekday": 6,
+      "period": "am",
+      "slot": 1
+    },
+    "issue": ""
+  },
+  {
+    "brief": "Book a Saturday dental cleaning. Morning only, no afternoon appointments.",
+    "scene": "dental",
+    "expected": {
+      "weekday": 6,
+      "slot": 1,
+      "period": "am"
+    },
+    "passed": true,
+    "actual": "dental",
+    "count": 3,
+    "intent": {
+      "weekday": 6,
+      "period": "am",
+      "slot": 1
+    },
+    "issue": ""
+  },
+  {
+    "brief": "做个图片压缩工具，把 PNG 压到 150 KB，必须保留透明背景。",
+    "scene": "image",
+    "expected": {
+      "kb": 150,
+      "alpha": true,
+      "format": "png"
+    },
+    "passed": true,
+    "actual": "image",
+    "count": 3,
+    "intent": {
+      "kb": 150,
+      "alpha": true,
+      "format": "png"
+    },
+    "issue": ""
+  },
+  {
+    "brief": "给我做个图片压缩网页，输出文件最大 10 MB。",
+    "scene": "image",
+    "expected": null,
+    "passed": true,
+    "actual": "image",
+    "count": 0,
+    "issue": "图片输出目标 10240 KB 超出 1–8192 KB，请修改目标或分开处理。"
+  },
+  {
+    "brief": "做一个精品民宿预订页，三名成人，住四晚。选好日期后直接给我总价。",
+    "scene": "stay",
+    "expected": {
+      "adults": 3,
+      "nights": 4
+    },
+    "passed": true,
+    "actual": "stay",
+    "count": 3,
+    "intent": {
+      "adults": 3,
+      "nights": 4
+    },
+    "issue": ""
+  },
+  {
+    "brief": "给医院做护士排班，按资质分配夜班，不能连续两晚值班。",
+    "scene": "roster",
+    "expected": {},
+    "passed": true,
+    "actual": "roster",
+    "count": 3,
+    "issue": ""
+  },
+  {
+    "brief": "图片压缩，保持透明，输出 JPEG。",
+    "scene": "image",
+    "expected": null,
+    "passed": true,
+    "actual": "image",
+    "count": 0,
+    "issue": "JPEG 不支持透明背景，请改用 PNG 或 WebP，或取消保留透明要求。"
+  },
+  {
+    "brief": "预约牙科洗牙，不要上午，也不要下午。",
+    "scene": "dental",
+    "expected": null,
+    "passed": true,
+    "actual": "dental",
+    "count": 0,
+    "issue": "上午和下午条件冲突，请放开至少一个时段。"
+  },
+  {
+    "brief": "民宿预订，二十人，住三晚。",
+    "scene": "stay",
+    "expected": null,
+    "passed": true,
+    "actual": "stay",
+    "count": 0,
+    "issue": "整栋示例可选 1–12 位成人、1–30 晚，请输入范围内的整数。"
+  },
+  {
+    "brief": "为门诊预约周五下午的医生，别做护士排班。",
+    "scene": "clinic",
+    "expected": {
+      "weekday": 5,
+      "slot": 2
+    },
+    "passed": true,
+    "actual": "clinic",
+    "count": 3,
+    "intent": {
+      "weekday": 5,
+      "slot": 2
+    },
+    "issue": ""
+  }
+]

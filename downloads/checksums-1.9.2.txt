@@ -1,0 +1,4 @@
+22d2bfb24732539c34fc632fbcdf55c51b0d2056f05d6d4ab3e0da210397f064  prism-ui-v1.9.2.zip
+915bd80698fad432e671c225dd99c99a49400eb4cf87558013d63b99faee1ee1  prism-ui-doubao-1.9.2.zip
+7bccf3cfed9f1c5fb2acaf05653f3b2f0b2624098a6bb1cd7f5f3f0c23fa01ac  prism-ui-zh-1.9.2.txt
+a376e704b2527dbc652268e134069da1f3cd1ebb730ee764dc1b87616f997d6f  prism-ui-skill-1.9.2.tgz

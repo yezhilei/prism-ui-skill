@@ -1,0 +1,956 @@
+[
+  {
+    "id": "photo-001",
+    "brief": "做一个报名照压缩页，传上去的照片最多允许 80 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 80,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-002",
+    "brief": "我想给家里人弄个压图的小网页，选完照片直接压到 200kb 以内，存成 jpg。",
+    "lang": 0,
+    "expect": {
+      "kb": 200,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-003",
+    "brief": "截图上有细字，做个图片瘦身工具，导出 PNG，单张上限 768KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 768,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-004",
+    "brief": "1MB 是论坛的硬上限。帮忙设计一个能把照片压到这个大小的页面吧。",
+    "lang": 0,
+    "expect": {
+      "kb": 1024,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-005",
+    "brief": "给我一版图片压缩工具界面，目标文件不超过 1.5 MB，格式选 WebP。",
+    "lang": 0,
+    "expect": {
+      "kb": 1536,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-006",
+    "brief": "做个压缩图片的网页，目标大小填 0.1MB，下载要 JPEG。",
+    "lang": 0,
+    "expect": {
+      "kb": 102,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-007",
+    "brief": "给手机端的照片压缩器加个预设，叫「高清」，上限 8 MB。",
+    "lang": 0,
+    "expect": {
+      "kb": 8192,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-008",
+    "brief": "网站的小图标也能压吗？需要一页图片压缩工具，导出上限 1 KB 的 PNG。",
+    "lang": 0,
+    "expect": {
+      "kb": 1,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-009",
+    "brief": "新系统写的是每张最多 51200 字节，按这个限制做个证件照压缩页面。",
+    "lang": 0,
+    "expect": {
+      "kb": 50,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-010",
+    "brief": "帮我排个很简单的压图界面，把文件压到不大于 99.9 KB 就行。",
+    "lang": 0,
+    "expect": {
+      "kb": 99,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-011",
+    "brief": "图片压缩小工具能做成拖进去就出结果的吗？输出 .webp，体积别超过 300 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 300,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-012",
+    "brief": "做个浏览器里的图片压缩器，处理前后的文件大小并排给我看。",
+    "lang": 0,
+    "expect": {
+      "kb": null,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-013",
+    "brief": "做一个贴纸压缩页，PNG 输出要保留透明背景，最多 64KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 64,
+      "format": "png",
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-014",
+    "brief": "我画的图标边缘是半透明的，想用图片压缩工具压到 120 KB，必须保留透明度。",
+    "lang": 0,
+    "expect": {
+      "kb": 120,
+      "format": [
+        "png",
+        "webp"
+      ],
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-015",
+    "brief": "图片瘦身页面里把导出格式定为 WebP，保留 alpha 通道，文件上限 640 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 640,
+      "format": "webp",
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-016",
+    "brief": "给设计师做个压图工具，压完透明底别变白，下载的图不能超过 0.5MB。",
+    "lang": 0,
+    "expect": {
+      "kb": 512,
+      "format": [
+        "png",
+        "webp"
+      ],
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-017",
+    "brief": "来个图片压缩网页，保留透明背景就好，大小我自己调。",
+    "lang": 0,
+    "expect": {
+      "kb": null,
+      "format": [
+        "png",
+        "webp"
+      ],
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-018",
+    "brief": "要一个能压缩透明 PNG 的界面，最终存 JPG，透明的地方填白就行，控制在 90 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 90,
+      "format": "jpeg",
+      "alpha": false
+    }
+  },
+  {
+    "id": "photo-019",
+    "brief": "原片是 WebP，想做个照片压缩页，下载时统一转成 400KB 以内的 PNG。",
+    "lang": 0,
+    "expect": {
+      "kb": 400,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-020",
+    "brief": "图片压缩 UI 给我出三个方案，允许传 JPG 或 PNG，出图只要 webp，上限 250KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 250,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-021",
+    "brief": "我手头那张图有 6 MB，给我一个能把它压到 350 KB 的照片压缩工具。",
+    "lang": 0,
+    "expect": {
+      "kb": 350,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-022",
+    "brief": "做一个本地压图页，输入图片最大 12 MB，导出的 JPEG 上限是 2 MB。",
+    "lang": 0,
+    "expect": {
+      "kb": 2048,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-023",
+    "brief": "证件照尺寸是 295×413 像素，做个压缩照片的页面，大小别超 30KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 30,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-024",
+    "brief": "我们做民宿预订，这次只做房东上传前用的图片压缩器，压到 1.25 MB，输出 JPG。",
+    "lang": 0,
+    "expect": {
+      "kb": 1280,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-025",
+    "brief": "咖啡店想给菜单照片瘦身。请设计压图页面，每张图最多 420KB，存成 WebP。",
+    "lang": 0,
+    "expect": {
+      "kb": 420,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-026",
+    "brief": "牙科诊所的网站已经上线了，单独给前台做一个图片压缩工具，目标 180 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 180,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-027",
+    "brief": "财务报销时票据经常太大，想做个发票图片压缩页，导出 PNG 不大于 1 MB。",
+    "lang": 0,
+    "expect": {
+      "kb": 1024,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-028",
+    "brief": "这次不用做课程列表，网校老师只需要一个能把封面压到 500KB 的图片压缩网页。",
+    "lang": 0,
+    "expect": {
+      "kb": 500,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-029",
+    "brief": "别做图片画廊，做能实际压缩图片的页面，生成的照片限制为 275 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 275,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-030",
+    "brief": "想要个压缩图片的网页，别导出成 JPEG，只给我 PNG，最大 220 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 220,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-031",
+    "brief": "先前说的 100KB 作废。压图页面请把目标上限设成 150KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 150,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-032",
+    "brief": "设计照片压缩工具，下载选 JPG。等等，改成 WebP 吧，大小限制还是 360 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 360,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-033",
+    "brief": "压缩图片的目标不要用 2MB，要用 512 KB，格式选 JPEG。",
+    "lang": 0,
+    "expect": {
+      "kb": 512,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-034",
+    "brief": "给我做个图片压缩页，原来要求保留透明度，现在不用保留了，直接导出 JPG，最大 88KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 88,
+      "format": "jpeg",
+      "alpha": false
+    }
+  },
+  {
+    "id": "photo-035",
+    "brief": "图片压缩工具这块，先按 0.75 MB 走，哦不，最后定的是 0.6 MB。",
+    "lang": 0,
+    "expect": {
+      "kb": 614,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-036",
+    "brief": "我不要 WebP，想给相片减减肥，做个能直接存为 JPEG 的工具，最大 260 kb。",
+    "lang": 0,
+    "expect": {
+      "kb": 260,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-037",
+    "brief": "小程序头像传老失败，能做个网页把头像压小点吗？最多 45KB，存 jpg。",
+    "lang": 0,
+    "expect": {
+      "kb": 45,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-038",
+    "brief": "搞个压图的呗，压完别超 100kB，手机上能直接下载就成。",
+    "lang": 0,
+    "expect": {
+      "kb": 100,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-039",
+    "brief": "做个图片压缩页面，给我显示压前压后的对比，最后拿到的文件不能大于 8192 KB。",
+    "lang": 0,
+    "expect": {
+      "kb": 8192,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-040",
+    "brief": "我要的只是个照片压缩器，帮我把目标文件大小设为 0 KB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-041",
+    "brief": "做一个图片压缩工具，目标大小填 -50KB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-042",
+    "brief": "准备做个给同事用的照片压缩页面，压完的文件上限设成 8193 KB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-043",
+    "brief": "图片压缩页面上我想选 8.5 MB 作为输出目标。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-044",
+    "brief": "做个极小图压缩工具，要求图片压到 900 字节以内。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-045",
+    "brief": "设计个压缩图片的页面，最后必须导出带透明背景的 JPEG。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-046",
+    "brief": "帮我做贴纸图片压缩页，成品得是 JPG，还得保留原图的 alpha 通道，上限 240KB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-047",
+    "brief": "能给我们的图片压缩器做个新界面吗？最终只能保存为 TIFF，目标 2 MB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-048",
+    "brief": "请设计一个压图网页，压完给我一张 BMP 文件，不能改成其他格式。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-049",
+    "brief": "要一个照片压缩工具，导出格式固定为 HEIC，最大 1.2 MB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-050",
+    "brief": "做个图片压缩页面，下载只接受 AVIF，体积 320 KB 以内。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-051",
+    "brief": "压缩图片的网页要同时满足每张最少 300 KB、最多 100 KB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-052",
+    "brief": "设计图片压缩界面，把输出上限定在 0.75KB，别自动调高。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-053",
+    "brief": "压图工具最终只能给我 GIF，其他格式业务系统不认，限制 500KB。",
+    "lang": 0,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-054",
+    "brief": "Build a photo compressor for a scholarship portal that accepts files up to 125 KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 125,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-055",
+    "brief": "Could I have a little page to shrink a picture to 2 MB or less? Save it as a JPEG.",
+    "lang": 1,
+    "expect": {
+      "kb": 2048,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-056",
+    "brief": "Design an image optimizer. Let me download a PNG with a 256KB ceiling.",
+    "lang": 1,
+    "expect": {
+      "kb": 256,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-057",
+    "brief": "Need a browser tool for compressing images to WebP, capped at 0.25 MB each.",
+    "lang": 1,
+    "expect": {
+      "kb": 256,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-058",
+    "brief": "My upload keeps getting bounced. Make a UI to get my headshot down to 70kb.",
+    "lang": 1,
+    "expect": {
+      "kb": 70,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-059",
+    "brief": "A picture compression page with a 1.3 MB output budget would be handy. I'd like .jpg files.",
+    "lang": 1,
+    "expect": {
+      "kb": 1331,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-060",
+    "brief": "Put together a mobile photo compression screen. The final file can weigh up to 7.5MB.",
+    "lang": 1,
+    "expect": {
+      "kb": 7680,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-061",
+    "brief": "I have exactly 1024 bytes to spare for an icon. Design a PNG image compressor with that limit.",
+    "lang": 1,
+    "expect": {
+      "kb": 1,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-062",
+    "brief": "Make an image size reducer for thumbnails, with the download capped at 25,600 bytes.",
+    "lang": 1,
+    "expect": {
+      "kb": 25,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-063",
+    "brief": "The listing form says 199.99 KB max per photo. Build a photo compressor around that rule.",
+    "lang": 1,
+    "expect": {
+      "kb": 199,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-064",
+    "brief": "Design a single-screen tool for compressing images. Offer a before and after preview and a download button.",
+    "lang": 1,
+    "expect": {
+      "kb": null,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-065",
+    "brief": "I need a photo compressor that exports WebP by default. I'll pick the target size after loading a file.",
+    "lang": 1,
+    "expect": {
+      "kb": null,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-066",
+    "brief": "Mock up a page to compress artwork to a PNG, preserving transparency all the way through. Limit it to 600KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 600,
+      "format": "png",
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-067",
+    "brief": "Can you design an image compression tool that keeps the background transparent? My cap is 1 MB.",
+    "lang": 1,
+    "expect": {
+      "kb": 1024,
+      "format": [
+        "png",
+        "webp"
+      ],
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-068",
+    "brief": "I'd like a WebP image optimizer for little cutouts. Keep the alpha channel intact and stay within 48 KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 48,
+      "format": "webp",
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-069",
+    "brief": "Our overlays have to sit on top of video. Build a picture compressor with transparent output, 0.45 MB max.",
+    "lang": 1,
+    "expect": {
+      "kb": 460,
+      "format": [
+        "png",
+        "webp"
+      ],
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-070",
+    "brief": "Make a UI for squeezing sticker images down to 96 KB without losing transparency.",
+    "lang": 1,
+    "expect": {
+      "kb": 96,
+      "format": [
+        "png",
+        "webp"
+      ],
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-071",
+    "brief": "Please lay out a photo compressor that preserves transparency. No preference on output format.",
+    "lang": 1,
+    "expect": {
+      "kb": null,
+      "format": [
+        "png",
+        "webp"
+      ],
+      "alpha": true
+    }
+  },
+  {
+    "id": "photo-072",
+    "brief": "I have transparent PNGs. Make a photo compression page that flattens them onto white for JPEG export, up to 150 KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 150,
+      "format": "jpeg",
+      "alpha": false
+    }
+  },
+  {
+    "id": "photo-073",
+    "brief": "The photo starts as a JPG. Give me a compression tool that outputs a WebP of at most 0.8MB.",
+    "lang": 1,
+    "expect": {
+      "kb": 819,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-074",
+    "brief": "Design a local image compressor for WebP uploads. The site I'm sending them to needs a PNG, 310 KB max.",
+    "lang": 1,
+    "expect": {
+      "kb": 310,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-075",
+    "brief": "Build a tool to compress a 4 MB screenshot down to a 225 KB JPEG.",
+    "lang": 1,
+    "expect": {
+      "kb": 225,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-076",
+    "brief": "For the photo compressor, accept originals up to 16MB and limit the exported file to 1.75MB.",
+    "lang": 1,
+    "expect": {
+      "kb": 1792,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-077",
+    "brief": "The avatar is 512 by 512 pixels. I need an image compression page to fit it into 85 KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 85,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-078",
+    "brief": "We're a hotel booking service. This screen is solely for hosts to compress room photos to 750KB in WebP format.",
+    "lang": 1,
+    "expect": {
+      "kb": 750,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-079",
+    "brief": "A coffee roaster needs a tool to reduce the file size of product images. Make the download a JPEG no larger than 405 KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 405,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-080",
+    "brief": "Our clinic staff need a simple photo compressor for staff ID cards. The file limit is 60 KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 60,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-081",
+    "brief": "The ticket checkout is finished. Now build an image compression utility for event posters, 2.25 MB tops.",
+    "lang": 1,
+    "expect": {
+      "kb": 2304,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-082",
+    "brief": "Skip the sales dashboard. I just want an image optimizer for the catalog team with a 900 KB PNG export.",
+    "lang": 1,
+    "expect": {
+      "kb": 900,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-083",
+    "brief": "This isn't a photo gallery request. I need a tool to compress images to 180 KB, with a save button.",
+    "lang": 1,
+    "expect": {
+      "kb": 180,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-084",
+    "brief": "No JPG output, please. Build an image compressor that downloads PNG files up to 235KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 235,
+      "format": "png"
+    }
+  },
+  {
+    "id": "photo-085",
+    "brief": "Start the photo compressor at 100 KB. Actually, make that 135 KB to match our new limit.",
+    "lang": 1,
+    "expect": {
+      "kb": 135,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-086",
+    "brief": "I said PNG earlier, but the image optimizer should export JPEG now. Keep the 550 KB cap.",
+    "lang": 1,
+    "expect": {
+      "kb": 550,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-087",
+    "brief": "For the picture compression page set the max file size to 3 MB, not 5 MB.",
+    "lang": 1,
+    "expect": {
+      "kb": 3072,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-088",
+    "brief": "Build a photo compressor with WebP downloads. Scratch that, use JPG instead. 120 KB per file.",
+    "lang": 1,
+    "expect": {
+      "kb": 120,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-089",
+    "brief": "The image compression tool no longer needs to preserve transparency. Export JPEG and cap it at 65 KB.",
+    "lang": 1,
+    "expect": {
+      "kb": 65,
+      "format": "jpeg",
+      "alpha": false
+    }
+  },
+  {
+    "id": "photo-090",
+    "brief": "Give me a tool to shrink images. Keep it under the upload limit of 155kb and don't use PNG, use WebP.",
+    "lang": 1,
+    "expect": {
+      "kb": 155,
+      "format": "webp"
+    }
+  },
+  {
+    "id": "photo-091",
+    "brief": "Could you whip up a page that squishes a photo down to 95 KB? JPG works for me.",
+    "lang": 1,
+    "expect": {
+      "kb": 95,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-092",
+    "brief": "Need a no-frills image compressor for our intranet with an 8MB cap on the result.",
+    "lang": 1,
+    "expect": {
+      "kb": 8192,
+      "format": "jpeg"
+    }
+  },
+  {
+    "id": "photo-093",
+    "brief": "My new photo compressor needs a target size of zero KB. Can you mock that up?",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-094",
+    "brief": "Build a page to compress a picture, with the output limit set to -1 KB.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-095",
+    "brief": "I want to compress images to a maximum of 8.01 MB. Make that the preset on the page.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-096",
+    "brief": "Design a photo optimizer with a 9,000 KB target for exports.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-097",
+    "brief": "Can I get an image compression screen that aims for 0.5 KB per picture?",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-098",
+    "brief": "Give me an image compression widget that saves JPEG files and keeps their transparent backgrounds.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-099",
+    "brief": "Make a photo compressor for logos. The final .jpg must preserve the alpha channel, even at 100 KB.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-100",
+    "brief": "I want an image optimizer that exports only SVG files from my photos.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-101",
+    "brief": "Build a screenshot compressor that delivers a GIF file no bigger than 250 KB.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-102",
+    "brief": "For our print workflow I need a photo compression UI with TIFF as the only output option.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-103",
+    "brief": "Our app accepts AVIF exclusively. Build a tool for compressing images to that format at 425KB max.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-104",
+    "brief": "Design an image compressor where the result must be at least 2 MB and no more than 512 KB.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  },
+  {
+    "id": "photo-105",
+    "brief": "I need a photo compression page with a hard output limit of 1023 bytes.",
+    "lang": 1,
+    "expect": {
+      "reject": true
+    }
+  }
+]

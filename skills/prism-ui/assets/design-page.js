@@ -34,12 +34,18 @@ globalThis.renderIdea = function ({ c, item, art }) {
       .toISOString()
       .slice(0, 10)
   }
+  const nightsRequested = c.intent?.nights ?? 2
+  let adults = c.intent?.adults ?? 2
   let start = iso(1),
-    end = iso(3),
-    sold = iso(5)
+    end = iso(nightsRequested + 1),
+    sold = iso(Math.max(5, nightsRequested + 1))
   const preferred = c.intent?.weekday
-  const nextDay = preferred == null ? 1 : (preferred - new Date(iso(0)).getUTCDay() + 7) % 7 || 7
-  if (item.type === 'slot') start = iso(nextDay)
+  const forbiddenDay = (date) => c.intent?.excludedDays?.includes(new Date(date).getUTCDay())
+  let nextDay = preferred == null ? 1 : (preferred - new Date(iso(0)).getUTCDay() + 7) % 7 || 7
+  if (item.type === 'slot') {
+    while (nextDay <= 7 && forbiddenDay(iso(nextDay))) nextDay++
+    start = iso(nextDay)
+  }
   const frame = (head, left, right) => {
     root.className =
       'abc'[v] + ' ' + c.structure + ' g' + (+c.style.slice(1) % 6) + ' m' + Math.floor(+c.style.slice(1) / 6)
@@ -67,11 +73,12 @@ globalThis.renderIdea = function ({ c, item, art }) {
   }
   const picture = art ? '<img class="photo" alt="' + t(item.name) + '" src="' + art + '">' : ''
   function stay() {
+    const rate = c.intent?.nightly ?? item.price
     const heading =
       '<div class="title"><div class="kicker">01 &nbsp; / &nbsp; VELA RETREAT</div><h1>' +
       t(item.name) +
       '</h1><small>' +
-      t('雾湖东岸　·　整栋　·　2 位成人', 'East shore · Entire cabin · 2 adults') +
+      t('雾湖东岸 · 整栋 · 按晚计价', 'East shore · Whole cabin · Per night') +
       '</small></div>'
     const strip =
       '<div class="strip"><div class="pair"><b>' +
@@ -108,7 +115,22 @@ globalThis.renderIdea = function ({ c, item, art }) {
           '</button></div>'
         : ''
     const dates =
-      '<div class="block"><div class="fields"><label>' +
+      '<div class="block"><label>' +
+      t('成人人数', 'Adults') +
+      '<select id="adults">' +
+      Array.from(
+        { length: 12 },
+        (_, i) =>
+          '<option value="' +
+          (i + 1) +
+          '" ' +
+          (adults === i + 1 ? 'selected' : '') +
+          '>' +
+          (i + 1) +
+          t(' 位成人', i ? ' adults' : ' adult') +
+          '</option>',
+      ).join('') +
+      '</select></label><div class="fields"><label>' +
       t('入住', 'Arrival') +
       '<input id="start" type="date" min="' +
       iso(0) +
@@ -146,7 +168,7 @@ globalThis.renderIdea = function ({ c, item, art }) {
             '>' +
             t(x) +
             ' · ' +
-            fmt(item.price + i * 260) +
+            fmt(rate + i * 260) +
             t(' / 晚', ' / night') +
             '</option>',
         )
@@ -192,26 +214,34 @@ globalThis.renderIdea = function ({ c, item, art }) {
       }
       const n = (Date.parse(end) - Date.parse(start)) / 86400000,
         busy = start <= sold && end > sold
-      const bad = !(n > 0) || start < iso(0) || busy
+      const bad = !(n > 0) || n > 30 || start < iso(0) || busy
       for (const btn of root.querySelectorAll('[data-days]'))
         btn.setAttribute('aria-pressed', Number(btn.dataset.days) === n)
-      q('#nights').textContent = n > 0 ? n + t(' 晚 × ', ' nights × ') + fmt(item.price + a * 260) : '—'
-      q('#total').textContent = bad ? '—' : fmt(n * (item.price + a * 260))
+      q('#nights').textContent =
+        n > 0
+          ? adults +
+            t(' 人 · ', adults === 1 ? ' guest · ' : ' guests · ') +
+            n +
+            t(' 晚 × ', n === 1 ? ' night × ' : ' nights × ') +
+            fmt(rate + a * 260)
+          : '—'
+      q('#total').textContent = bad ? '—' : fmt(n * (rate + a * 260))
       q('#msg').className = bad ? 'error' : 'ok'
       q('#msg').textContent = bad
         ? busy
           ? t('所选时段已满，请更换日期。', 'Sold out. Choose new dates.')
-          : t('请检查日期，离店需晚于入住。', 'Check dates. Departure must follow arrival.')
+          : t('请检查日期，仅可入住 1–30 晚。', 'Check dates. Choose 1–30 nights.')
         : done
           ? t('模拟预订完成，未扣款。', 'Demo reservation complete. No charge.')
           : ''
       q('#commit').disabled = bad
       q('#commit').textContent = done ? t('撤回试订', 'Undo demo') : t('试订此房　→', 'Preview booking →')
     }
-    for (const k of ['start', 'end', 'room'])
+    for (const k of ['start', 'end', 'room', 'adults'])
       q('#' + k).oninput = () => {
         start = q('#start').value
         end = q('#end').value
+        adults = +q('#adults').value
         a = +q('#room').value
         done = false
         update()
@@ -236,8 +266,9 @@ globalThis.renderIdea = function ({ c, item, art }) {
       update()
     }
     q('#repair').onclick = () => {
-      q('#start').value = iso(6)
-      q('#end').value = iso(8)
+      const offset = Math.max(5, nightsRequested + 1) + 1
+      q('#start').value = iso(offset)
+      q('#end').value = iso(offset + nightsRequested)
       q('#start').oninput()
     }
     update()
@@ -318,7 +349,11 @@ globalThis.renderIdea = function ({ c, item, art }) {
           '" value="' +
           start +
           '"></label><div class="tools block">' +
-          time.map((x, i) => choice(i, x)).join('') +
+          time
+            .map((x, i) =>
+              choice(i, x, c.intent?.period === 'am' ? i === 2 : c.intent?.period === 'pm' ? i !== 2 : false),
+            )
+            .join('') +
           '</div>'
         sum = time[num]
         label = start
@@ -328,8 +363,20 @@ globalThis.renderIdea = function ({ c, item, art }) {
               new Date(start),
             )
           : '—'
-        status = t('09:30 已约满', '09:30 occupied')
-        error = !num || start < iso(0) ? t('没有可用时段', 'Slot unavailable') : ''
+        recovery = c.intent?.period === 'pm' ? 2 : 1
+        status =
+          c.intent?.period === 'pm'
+            ? t('仅下午开放', 'Afternoons only')
+            : t('09:30 已约满', '09:30 occupied') +
+              (c.intent?.period === 'am' ? t(' · 仅上午', ' · Mornings only') : '')
+        error =
+          !num ||
+          start < iso(0) ||
+          forbiddenDay(start) ||
+          (c.intent?.period === 'am' && num === 2) ||
+          (c.intent?.period === 'pm' && num !== 2)
+            ? t('没有可用时段', 'Slot unavailable')
+            : ''
         break
       }
       case 'cart':
@@ -514,7 +561,9 @@ globalThis.renderIdea = function ({ c, item, art }) {
               (i) =>
                 '<button data-date="' +
                 i +
-                '" aria-pressed="' +
+                '" ' +
+                (forbiddenDay(iso(i)) ? 'disabled ' : '') +
+                'aria-pressed="' +
                 (start === iso(i)) +
                 '"><small>' +
                 ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'][new Date(iso(i)).getUTCDay()] +
@@ -759,6 +808,9 @@ globalThis.renderIdea = function ({ c, item, art }) {
     busy = false
     serial++
   }
+  const format = c.intent?.format || 'jpeg',
+    mime = 'image/' + format
+  const formatName = format.toUpperCase()
   async function shrink() {
     const id = ++serial
     busy = true
@@ -773,21 +825,26 @@ globalThis.renderIdea = function ({ c, item, art }) {
       for (let round = 0; round < 12; round++) {
         canvas.width = Math.max(1, Math.floor(sourceImage.naturalWidth * scale))
         canvas.height = Math.max(1, Math.floor(sourceImage.naturalHeight * scale))
-        ctx.fillStyle = '#fff'
-        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        if (format === 'jpeg') {
+          ctx.fillStyle = '#fff'
+          ctx.fillRect(0, 0, canvas.width, canvas.height)
+        }
         ctx.drawImage(sourceImage, 0, 0, canvas.width, canvas.height)
         let best = null,
           lo = 0.32,
           hi = 0.97
         for (let n = 0; n < 7; n++) {
           const quality = n === 0 ? lo : n === 1 ? hi : (lo + hi) / 2
-          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, quality))
           if (id !== serial) return
-          if (!blob || blob.type !== 'image/jpeg') throw Error('encoder')
+          if (!blob || blob.type !== mime) {
+            imageError = 'unsupported'
+            return
+          }
           if (blob.size <= limit) {
             best = blob
             lo = quality
-            if (quality >= 0.97) break
+            if (format === 'png' || quality >= 0.97) break
           } else {
             if (n === 0) break
             hi = quality
@@ -822,12 +879,18 @@ globalThis.renderIdea = function ({ c, item, art }) {
     const valid = Number.isInteger(+state) && +state >= 1 && +state <= 8192
     const fmtSize = (n) => (n / 1024).toFixed(1) + ' KB'
     const title =
-      '<div class="kicker">LOCAL / JPEG</div><h1>' +
+      '<div class="kicker">LOCAL / ' +
+      formatName +
+      '</div><h1>' +
       t('图片压缩', 'Compress a photo') +
       '</h1><p class="meta">' +
       t(
-        '仅在本机处理。JPEG、PNG 或 WebP，20 MB 以内。导出 JPEG，透明处填白。',
-        'On this device only. JPEG, PNG or WebP up to 20 MB. JPEG output on white.',
+        '本机处理 · 输入不超过 20 MiB、3200 万像素。' +
+          (format === 'jpeg' ? 'JPEG 透明处填白。' : formatName + ' 保留透明通道。') +
+          '为满足大小上限可能缩小尺寸。',
+        'Local only · 20 MiB and 32 MP max. ' +
+          (format === 'jpeg' ? 'JPEG on white.' : formatName + ' retains alpha.') +
+          ' May downscale.',
       ) +
       '</p>'
     const file =
@@ -867,14 +930,22 @@ globalThis.renderIdea = function ({ c, item, art }) {
       '</div>'
     const error = !valid
       ? t('请输入 1 到 8192 之间的整数', 'Enter a whole number from 1 to 8192')
-      : imageError === 'file'
-        ? t('文件类型、像素或大小不支持，请换一张图。', 'Choose another image under 20 MB and 32 megapixels.')
-        : imageError
+      : imageError === 'unsupported'
+        ? t(
+            '浏览器无法导出 ' + formatName + '，请改用 PNG 或换浏览器。',
+            'Cannot encode ' + formatName + ' here. Select PNG in the brief or switch browsers.',
+          )
+        : imageError === 'file'
           ? t(
-              '无法编码到目标大小，试试更大的上限。',
-              'Encoding failed. Increase the limit or choose another file.',
+              '文件类型、像素或大小不支持，请换一张图。',
+              'Choose another image under 20 MB and 32 megapixels.',
             )
-          : ''
+          : imageError
+            ? t(
+                '无法编码到目标大小，试试更大的上限。',
+                'Encoding failed. Increase the limit or choose another file.',
+              )
+            : ''
     const actions =
       '<div id="msg" role="status" class="' +
       (error ? 'error' : 'ok') +
@@ -897,10 +968,13 @@ globalThis.renderIdea = function ({ c, item, art }) {
       (done ? t('撤销', 'Undo') : sourceImage ? t('压缩图片', 'Compress') : t('模拟流程', 'Run demo')) +
       '</button>' +
       (resultImage
-        ? '<a class="jpeg" id="save-photo" download="prism.jpg" href="' +
+        ? '<a class="jpeg" id="save-photo" download="prism.' +
+          (format === 'jpeg' ? 'jpg' : format) +
+          '" href="' +
           resultImage.url +
           '">' +
-          t('下载 JPEG', 'Download JPEG') +
+          t('下载 ', 'Download ') +
+          formatName +
           ' ↓</a>'
         : '')
     const stat =
@@ -973,7 +1047,184 @@ globalThis.renderIdea = function ({ c, item, art }) {
     }
   }
 
+  // 仅演示三晚的排班约束。人员与资格均为虚构数据。
+  const shifts = [0, 1, 2],
+    team = ['Lin', 'Nora', 'Alex', 'Sam']
+  const skills = [[0, 1], [0], [1], [0, 1]]
+  const need = [0, 1, 0]
+  let assignments = [0, 2, 1],
+    selected = 0
+  function roster() {
+    const level = [t('资格 A', 'Skill A'), t('资格 B', 'Skill B')]
+    const errors = assignments.map((who, i) =>
+      who < 0
+        ? t('缺岗', 'Vacant')
+        : !skills[who].includes(need[i])
+          ? t('缺少指定资格', 'Missing qualification')
+          : i > 0 && assignments[i - 1] === who
+            ? t('不能连续两晚值班', 'No consecutive nights')
+            : '',
+    )
+    const problems = errors.filter(Boolean).length
+    const title =
+      '<div class="kicker">NIGHT SHIFT　/　03</div><h1>' +
+      t('夜班排班', 'Night coverage') +
+      '</h1><p class="meta">' +
+      t(
+        '模拟人员与岗位资格。每晚一人，不能连排两晚。',
+        'Sample staff and qualifications. One per night, no consecutive nights.',
+      ) +
+      '</p>'
+    const summary =
+      '<div class="sheet"><div class="kicker">' +
+      t('有效夜班', 'Covered nights') +
+      '</div><strong class="big">' +
+      (3 - problems) +
+      ' / 3</strong><div class="meter"><i style="width:' +
+      ((3 - problems) * 100) / 3 +
+      '%"></i></div></div>'
+    const people =
+      '<h2>' +
+      t('人员与资格', 'Staff & skills') +
+      '</h2>' +
+      team
+        .map(
+          (name, i) =>
+            '<div class="row"><b>' +
+            name +
+            '</b><span>' +
+            skills[i].map((n) => level[n]).join(' · ') +
+            '</span></div>',
+        )
+        .join('')
+    const pick =
+      v === 1
+        ? '<div class="tools">' +
+          team
+            .map(
+              (name, i) =>
+                '<button data-person="' +
+                i +
+                '" aria-pressed="' +
+                (selected === i) +
+                '">' +
+                name +
+                '</button>',
+            )
+            .join('') +
+          '</div>'
+        : ''
+    const form = shifts
+      .map((i) => {
+        const id = 'shift-' + i,
+          who = assignments[i]
+        return (
+          '<div class="block"><label for="' +
+          id +
+          '">' +
+          iso(i + 1) +
+          ' · ' +
+          level[need[i]] +
+          '</label><select id="' +
+          id +
+          '" aria-describedby="state-' +
+          i +
+          '" aria-invalid="' +
+          !!errors[i] +
+          '">' +
+          [-1, 0, 1, 2, 3]
+            .map(
+              (n) =>
+                '<option value="' +
+                n +
+                '" ' +
+                (n === who ? 'selected' : '') +
+                '>' +
+                (team[n] || t('待安排', 'Unassigned')) +
+                '</option>',
+            )
+            .join('') +
+          '</select>' +
+          (v === 1
+            ? '<button class="link" data-assign="' +
+              i +
+              '">' +
+              t('安排 ', 'Assign ') +
+              team[selected] +
+              ' · ' +
+              iso(i + 1) +
+              '</button>'
+            : '') +
+          '<small id="state-' +
+          i +
+          '" class="' +
+          (errors[i] ? 'error' : 'ok') +
+          '">' +
+          (errors[i] || t('资格匹配', 'Eligible')) +
+          '</small></div>'
+        )
+      })
+      .join('')
+    const actions =
+      '<p role="status" id="msg" class="' +
+      (problems ? 'error' : 'ok') +
+      '">' +
+      (problems
+        ? errors.filter(Boolean).join(' · ')
+        : done
+          ? t('模拟排班已确认，未实际派班。', 'Demo confirmed. No shifts sent.')
+          : t('可确认 · 仅供演示', 'Ready · Demo only')) +
+      '</p><button id="repair" class="link">' +
+      t('自动修复冲突', 'Repair conflicts') +
+      '</button><button class="go" id="commit" ' +
+      (problems ? 'disabled' : '') +
+      '>' +
+      (done ? t('撤回', 'Undo') : t('确认示例排班', 'Confirm demo roster')) +
+      '</button>'
+    if (v === 0) frame('SHIFT / A', title + form, summary + actions + people)
+    if (v === 1) frame('SHIFT / B', title + people + pick, form + actions)
+    if (v === 2) frame('SHIFT / C', summary + title + actions, form + people)
+    function refresh(id) {
+      done = false
+      draw()
+      q(id).focus()
+    }
+    for (const i of shifts) {
+      q('#shift-' + i).onchange = (e) => {
+        assignments[i] = Number(e.target.value)
+        refresh('#shift-' + i)
+      }
+      if (v === 1)
+        q('[data-assign="' + i + '"]').onclick = () => {
+          assignments[i] = selected
+          refresh('#shift-' + i)
+        }
+    }
+    for (const b of root.querySelectorAll('[data-person]'))
+      b.onclick = () => {
+        selected = Number(b.dataset.person)
+        draw()
+        q('[data-person="' + selected + '"]').focus()
+      }
+    q('#repair').onclick = () => {
+      for (const i of shifts) {
+        const eligible = (n) => skills[n]?.includes(need[i]) && n !== assignments[i - 1]
+        if (!eligible(assignments[i]))
+          assignments[i] = team.findIndex((_, n) => eligible(n) && n !== assignments[i + 1])
+        if (assignments[i] < 0) assignments[i] = team.findIndex((_, n) => eligible(n))
+      }
+      refresh('#commit')
+    }
+    q('#commit').onclick = () => {
+      if (!problems) {
+        done = !done
+        draw()
+        q('#commit').focus()
+      }
+    }
+  }
   function draw() {
+    if (item.id === 'roster') return roster()
     item.id === 'image' ? pictureLab() : item.type === 'stay' ? stay() : other()
   }
   draw()

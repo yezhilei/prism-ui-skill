@@ -48,7 +48,7 @@ const url = (f) => require('url').pathToFileURL(path.resolve(f)).href
     })
     await $('#out').waitFor({ state: 'hidden' })
     assert.deepEqual(JSON.parse(await format()), JSON.parse(save))
-    console.log('1.8.1 → 1.9.1 edit, undo, redo, JSON reopen PASS')
+    console.log('1.8.1 → 1.9.2 edit, undo, redo, JSON reopen PASS')
     await p.goto(url(root + 'design-review.html'))
     assert.equal(await $('iframe').count(), 12)
     for (let i = 0; i < 12; i++) {

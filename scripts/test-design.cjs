@@ -143,7 +143,13 @@ async function check(page, scene) {
     await p.locator('#library').tap()
     for (const [name, n] of Object.entries({ styles: 60, palettes: 100, fonts: 50, scenes: 100 })) {
       await p.locator('#kind').selectOption(name)
-      assert.equal(await p.locator('#results article').count(), n)
+      const cards = p.locator('#results article')
+      if(name==='scenes'){
+        const extra=cards.filter({hasText:'人员排班'})
+        assert.equal(await extra.count(),1)
+        assert.equal(await cards.filter({hasNotText:'人员排班'}).count(),n)
+      }
+      assert.equal(await cards.count(),n+(name==='scenes'?1:0))
     }
     await p.locator('#kind').selectOption('fonts')
     await p.setViewportSize({ width: 320, height: 800 })

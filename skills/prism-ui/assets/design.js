@@ -18,6 +18,22 @@
   const key = 'prism.design.v1',
     presets = { stay: api.sample },
     demos = {
+      morning: [
+        '周六想去牙科诊所洗牙，不要下午，只约上午。',
+        'Book a Saturday dental cleaning. Morning only, no afternoon appointments.',
+      ],
+      transparent: [
+        '把 PNG 图片压到 150 KB，保留透明背景。',
+        'Compress a PNG image to 150 KB. Keep transparency.',
+      ],
+      party: [
+        '做一个精品民宿预订页，三名成人，住四晚。',
+        'Design a cabin booking for three adults and four nights.',
+      ],
+      roster: [
+        '给医院做护士排班，按资质分配夜班，不能连续两晚值班。',
+        'Plan nurse shifts by qualification with no consecutive nights.',
+      ],
       dental: [
         '牙科诊所想让顾客在手机上挑个周六洗牙的时段。',
         'Let visitors book a dental cleaning on Saturday from their phones.',
@@ -54,8 +70,8 @@
     document.documentElement.lang = lang ? 'en' : 'zh-CN'
     $('headline').innerHTML = t('一个需求，<em>三种设计。</em>', 'One brief. <em>Three designs.</em>')
     $('intro').textContent = t(
-      '从示例试用图片压缩、周六预约或精确品牌色。选定方案后导出整页与设计规范。',
-      'Try photo compression, Saturday booking or exact brand colors. Export the page and its design rules.',
+      '从示例试用限定时段、透明图片压缩、多人住宿或夜班排班。核对参数后导出整页。',
+      'Try shift planning, transparent images, stays or appointments. Check the details, then export.',
     )
     $('review').textContent = t('六组设计对照 ↗', 'Six comparisons ↗')
     $('review').href = 'design-review.html?lang=' + t('zh', 'en')
@@ -69,10 +85,14 @@
     $('sample').setAttribute('aria-label', t('示例', 'Example'))
     $('sample').innerHTML = options([
       ['', t('选择示例场景', 'Try example')],
+      ['try-morning', t('只约上午 · 周六', 'Saturday mornings only')],
+      ['try-transparent', t('保留透明 · 150 KB', 'Keep alpha · 150 KB')],
+      ['try-party', t('民宿 · 3 人 4 晚', 'Cabin · 3 adults, 4 nights')],
+      ['try-roster', t('夜班 · 资格与冲突', 'Night shift planner')],
       ['try-dental', t('试用 · 周六洗牙', 'Try · Saturday cleaning')],
       ['try-image', t('试用 · 压到 200 KB', 'Try · 200 KB photo')],
       ['try-concert', t('试用 · #C2410C 选座', 'Try · #C2410C seats')],
-      ...d.scenes.map((s) => [s.id, t(s.name)]),
+      ...d.tasks.map((s) => [s.id, t(s.name)]),
     ])
     const menu = (id, title, list) =>
       '<label>' +
@@ -82,7 +102,7 @@
       '">' +
       options([['', t('自动', 'Auto')], ...list], o[id]) +
       '</select></label>'
-    const of = (k) => d[k].map((s) => [s.id, t(s.name)])
+    const of = (k) => (k === 'scenes' ? d.tasks : d[k]).map((s) => [s.id, t(s.name)])
     $('locks').innerHTML =
       menu('task', t('纠正场景', 'Task override'), of('scenes')) +
       '<label>' +
@@ -198,7 +218,7 @@
       }
       const id = out[0].scene
       await ensure(id)
-      result = { options: out, item: d.scenes.find((s) => s.id === id) || d.fallback }
+      result = { options: out, item: d.tasks.find((s) => s.id === id) || d.fallback }
       chosen = -1
       $('delivery').hidden = true
       show(one)
@@ -228,7 +248,7 @@
       : [t('直接操作', 'Direct'), t('探索比较', 'Compare'), t('先看摘要', 'Review')]
   function show(one = -1) {
     const { p, item, options: opts } = result
-    $('notice').textContent = result.issue || issue
+    $('notice').textContent = result.issue || result.scope || issue
     $('facts').innerHTML =
       '<b>' +
       E(t(item.name)) +
@@ -270,6 +290,34 @@
           ) +
           '</span>'
         : '')
+    const intent = opts[0]?.intent
+    if (intent) {
+      const values = []
+      if (intent.adults)
+        values.push(intent.adults + t(' 位成人', ' adults') + ' · ' + intent.nights + t(' 晚', ' nights'))
+      if (intent.nightly) values.push('¥' + intent.nightly + t(' / 晚', ' / night'))
+      if (intent.kb)
+        values.push(
+          intent.kb +
+            ' KB · ' +
+            (intent.format || 'jpeg').toUpperCase() +
+            (intent.alpha ? t(' · 保留透明', ' · Keep alpha') : ''),
+        )
+      if (intent.weekday != null)
+        values.push(
+          t(
+            '周' + '日一二三四五六'[intent.weekday],
+            ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][intent.weekday],
+          ),
+        )
+      if (intent.slot != null) values.push(['09:30', '11:00', '14:30'][intent.slot])
+      if (intent.period) values.push(intent.period === 'am' ? t('仅上午', 'AM only') : t('仅下午', 'PM only'))
+      if (values.length) {
+        const detail = document.createElement('span')
+        detail.textContent = values.join(' · ')
+        $('facts').append(detail)
+      }
+    }
     $('evidence').textContent = p
       ? p.trace.map((x) => x.kind + '「' + x.source + '」' + (x.hard ? ' ◆' : '')).join('  ·  ') +
         ' · ' +
@@ -473,7 +521,7 @@
     issue = ''
     const id = $('sample').value
     if (!id) return
-    const item = d.scenes.find((x) => x.id === id)
+    const item = d.tasks.find((x) => x.id === id)
     controls()
     $('input').value = t(item ? presets[id] || item.name : demos[id.slice(4)])
     $('task').value = item ? id : ''
@@ -530,7 +578,7 @@
       )
       shift = [0, 0, 0]
       shift[c.variant] = c.rev
-      const item = d.scenes.find((s) => s.id === c.scene) || d.fallback
+      const item = d.tasks.find((s) => s.id === c.scene) || d.fallback
       await ensure(item.id)
       result = { item, options: [0, 1, 2].map((variant) => ({ ...c, variant })) }
       issue = t('已导入，另外两套沿用该工程的参数。', 'Imported. Other views use the same settings.')
@@ -542,7 +590,7 @@
   }
   $('library').onclick = () => openLibrary()
   function openLibrary() {
-    $('heading').textContent = t('设计库 · 共 310 项', 'Library · 310 entries')
+    $('heading').textContent = t('设计库 · 共 311 项', 'Library · 311 entries')
     $('content').innerHTML =
       '<div id="search"><select aria-label="Catalog" id="kind">' +
       options([
@@ -557,10 +605,10 @@
     const refresh = () => {
       const k = $('kind').value,
         term = $('find').value.trim().toLowerCase(),
-        arr = d[k].filter((s) =>
+        arr = (k === 'scenes' ? d.tasks : d[k]).filter((s) =>
           [s.id, ...s.name, ...s.aliases, ...(s.use || [])].some((x) => x.toLowerCase().includes(term)),
         )
-      $('found').textContent = arr.length + ' / ' + d[k].length
+      $('found').textContent = arr.length + ' / ' + (k === 'scenes' ? d.tasks : d[k]).length
       $('results').replaceChildren()
       for (const s of arr) {
         const card = document.createElement('article')
@@ -676,7 +724,7 @@
         const x = JSON.parse(stored)
         if (!x.options || x.options.length !== 3 || !Number.isInteger(x.sel) || x.sel < 0 || x.sel > 2)
           throw Error()
-        const item = [...d.scenes, d.fallback].find((s) => s?.id === x.options[0].scene)
+        const item = [...d.tasks, d.fallback].find((s) => s?.id === x.options[0].scene)
         if (!item) throw Error()
         if (!qs.has('lang') && [0, 1].includes(x.options[0]?.lang)) lang = x.options[0].lang
         const opts = x.options.map((c, i) => restore(c, i, item))

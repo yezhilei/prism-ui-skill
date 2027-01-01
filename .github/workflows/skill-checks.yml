@@ -65,6 +65,7 @@ jobs:
       - run: node scripts/check-downloads.cjs
       - run: npm run test:brief
       - run: npm run test:precision
+      - run: npm run test:business
       - run: node scripts/check-independent.cjs
       - run: npm run test:intent
       - run: node scripts/test-page-intent.cjs
@@ -79,6 +80,7 @@ jobs:
       - run: npm run test:design
       - run: npm run test:project
       - run: npm run test:offline191
+      - run: npm run test:flows
       - run: npm run test:examples
       - run: npm run test:studio
       - run: npm run test:touch
@@ -111,3 +113,4 @@ jobs:
       - run: npm run test:design
       - run: npm run test:project
       - run: npm run test:offline191
+      - run: npm run test:flows

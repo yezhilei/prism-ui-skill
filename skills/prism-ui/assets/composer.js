@@ -713,7 +713,7 @@ const notice =
 function fileText(i) {
   const data = JSON.stringify(config()),
     fn = mountPrism.toString(),
-    license = 'Prism UI v1.9.1 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
+    license = 'Prism UI v1.9.2 · https://github.com/yezhilei/prism-ui-skill\n/* ' + notice + ' */'
   if (i === 0)
     return (
       '<!doctype html><html lang="' +

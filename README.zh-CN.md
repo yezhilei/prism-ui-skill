@@ -1,8 +1,8 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-## v1.9.1 · 智能设计系统
+## v1.9.2 · 智能设计系统
 
-**试试三条原句**　在智能设计的示例菜单选择周六洗牙、压到 200 KB 或 #C2410C 选座。支持不透明 HEX、RGB、HSL 品牌色，自动匹配可读文字。图片在本机处理。 [↗ 首次盲测与复测](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.1/)
+**试试四个新示例**　预约只开放上午、PNG 压缩保留透明、3 人住 4 晚、按资格安排夜班。超出范围时会提示修改。 [↗ 首次盲测与复测](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.2/)
 
 [打开智能设计](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?scene=stay) · [六组视觉对照](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design-review.html) · [中文操作说明](skills/prism-ui/references/zh-CN/intelligence.md) · [实测报告](https://yezhilei.github.io/prism-ui-skill/evidence/index.html) · [English](README.md)
 
@@ -10,9 +10,9 @@
 
 打开本地 HTML 即可使用，无需安装。先改民宿入住日期，再比较 A 房态、B 房型与 C 价格。点“选定并导出”取得 HTML、DESIGN.md、tokens.css 和 project.json。输入框默认不保存原文，重新打开只恢复设置。浏览器的本地存储策略可能影响恢复。
 
-100 个双语场景共用 11 组任务控件，另有 60 套风格、100 套配色、50 组字体。所有交易都是示例。字体名称引用系统字体，不捆绑字体文件。组件级 React 和 Vue 导出由 [Motion Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) 提供。
+100 个基础场景和新增排班场景使用 12 组任务控件，另有 60 套风格、100 套配色、50 组字体。所有交易都是示例。字体名称引用系统字体，不捆绑字体文件。组件级 React 和 Vue 导出由 [Motion Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) 提供。
 
-[正式版说明](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.1) · [下载校验值](downloads/checksums-1.9.1.txt)
+[正式版说明](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.2) · [下载校验值](downloads/checksums-1.9.2.txt)
 
 ### 在新的 Codex 项目中安装
 
@@ -27,14 +27,14 @@ npx skills add yezhilei/prism-ui-skill -a codex
 在项目根目录使用 Node.js 22+ 和 npm 执行一条命令。把最后的 `codex` 换成 `claude`、`cursor`、`copilot`、`gemini`、`windsurf`、`deepseek`、`trae` 或 `antigravity`。已有全局副本时无需再装。
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.1.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.2.tgz prism-ui codex
 ```
 
 已有项目版时，在上面命令末尾加 `--upgrade`。官方旧版会自动备份至项目根目录，已修改的文件保留原样。追加 `--dry-run` 可预览差异。
 
 ### 手动安装（任选其一）
 
-[下载 v1.9.1 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.9.1.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
+[下载 v1.9.2 技能包](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.9.2.zip) · [各工具安装方法](COMPATIBILITY.md) · [MIT 授权范围](NOTICE.md)
 
 解压后将整个 `prism-ui` 文件夹放进项目的 `.agents/skills/`，在 Codex 新会话里试试这条提示词。
 

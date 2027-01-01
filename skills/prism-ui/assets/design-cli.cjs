@@ -10,7 +10,7 @@ if (cmd === 'find') {
   const query = args.join(' ').toLowerCase()
   const hits = {}
   for (const key of ['scenes', 'styles', 'palettes', 'fonts']) {
-    hits[key] = PrismData[key]
+    hits[key] = (key==='scenes'?PrismData.tasks:PrismData[key])
       .filter((s) => [s.id, ...s.name, ...s.aliases].some((k) => k.toLowerCase().includes(query)))
       .map((x) => [x.id, x.name])
   }

@@ -61,10 +61,10 @@ function install(args) {
   const dry = flags.includes('--dry-run')
   if (stat(dest)) {
     const actual = snapshot(dest)
-    if (same(actual, files)) return 'Verified 1.9.1 ' + dest
+    if (same(actual, files)) return 'Verified 1.9.2 ' + dest
     const version = official.get(fingerprint(actual))
     if (!version) throw new Error('Local files differ. Unrecognized or modified install. Left untouched: ' + dest)
-    const plan = version + ' -> 1.9.1\n' + changes(actual, files)
+    const plan = version + ' -> 1.9.2\n' + changes(actual, files)
     if (dry) return 'Would upgrade ' + plan
     if (!upgrade) throw new Error('Official ' + version + ' detected. Re-run with --upgrade. ' + dest)
     // 先在技能目录之外写入并核验，再更名切换。旧版保留在独立目录，不覆盖已有备份。
@@ -92,6 +92,7 @@ function install(args) {
   return 'Installed and verified ' + dest
 }
 const official = new Map(Object.entries({
+  "0d7a0789cd0f5e147826ae47cf94564058c776b2670fb555d55b484c2715d1cf": "1.9.1",
   "7b95427de0b27df00cb276bee9c40001eb65ae0f5e74215fb72dfc82bd875527": "1.9.0",
   "2795c3c69f9ff318796e690e879adf6625d5ad7f8b9d55a97d8c022650b2ded3": "1.9.0-843d380",
   "571343c362b48349a6058a6118be387ad3a713f409d19e443239fa84f6643ec0": "1.8.1",

@@ -1,3 +1,29 @@
+## v1.9.2 · 业务语义与任务约束 / Business constraints
+
+[智能设计 / Try it](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html) · [验收报告 / Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.2/)
+
+- Separate appointment exclusions and selected times. 选中时间、可约范围、满号状态分别处理。
+- Check image input and output sizes independently. Preserve PNG alpha and reject unsupported combinations. 图片导出默认 JPEG，透明要求可用 PNG 或支持 WebP 编码的浏览器。输出目标 1–8192 KB。
+- Apply guests and nights to the cabin example. 住宿支持 1–12 位成人、1–30 晚，按整栋每晚计价。
+- Distinguish staff rosters from patient appointments. 三晚夜班示例支持缺岗、资质与连续夜班的检查和修复。仅供原型演示。
+
+### Reproduce / 复查
+Run from the repository root with Node.js 22+ and the project's dev dependencies. Browser runs use Edge by default. Set PRISM_BROWSER=chrome or PRISM_ENGINE=firefox / webkit with the relevant Playwright browsers installed.
+
+~~~sh
+npm run test:business
+npm run test:flows
+node scripts/check-independent.cjs
+node scripts/check-downloads.cjs
+node --test scripts/install.test.mjs
+~~~
+
+Each of three AI evaluators prepared 105 bilingual briefs and froze its scoring script against the published field contract. No external customer data. The first candidates passed 67 + 45 + 87 = 199 of 315. The 315/315 replay came after tuning. v1.9.1 scored 41/315 under new field requirements, including explicit defaults it did not provide. This is not a general language accuracy benchmark. Roster briefs evaluate routing, while separate browser checks exercise three-night demo constraints. 771 generated plans were serialized, validated and checked against embedded page data.
+
+evidence/1.9.2 下各题库含原始 cases.json、run.cjs 和 freeze.json。baseline、first、final 记录按 id 与原题对应，allThree 表示三个相同观测值。sourceSha256 是未精简运行记录的校验值。开发回归 before/after 另计。三引擎各 12 份导出页测试含实际 PNG 文件解码、住宿计价和排班错误恢复。手机测试为模拟，未覆盖实体设备。范围外需求需人工核对。
+
+---
+
 ## v1.9.1 · Precision / 精确推荐
 
 [复查独立测试 / Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.1/) · [Release](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.1)

@@ -1,8 +1,8 @@
 # <img src="site/prism.svg" width="34" alt=""> Prism UI
 
-## v1.9.1 · Design Intelligence
+## v1.9.2 · Design Intelligence
 
-**Try the first three examples** in the lab. Book a Saturday cleaning, compress a local photo to 200 KB, or choose a seat with an exact #C2410C button. Opaque sRGB HEX, RGB and HSL are supported. [↗ First runs and replays](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.1/)
+**Try four new examples** in the lab. Limit appointments to mornings, keep PNG transparency, book four nights for three adults or check shift eligibility. [↗ First runs and replays](https://yezhilei.github.io/prism-ui-skill/evidence/1.9.2/)
 
 [Open the lab](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design.html?lang=en&scene=stay) · [Six critiques](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/design-review.html?lang=en) · [Workflow](skills/prism-ui/references/intelligence.md) · [Evidence](https://yezhilei.github.io/prism-ui-skill/evidence/index.html) · [简体中文](README.zh-CN.md)
 
@@ -10,9 +10,9 @@
 
 Open the HTML locally without installing. Compare availability, space and price with the same sample booking. Export a standalone page, design record, CSS tokens and project JSON. Local drafts store settings without the original request when storage is available.
 
-100 bilingual scenarios use 11 task families alongside 60 styles, 100 palettes and 50 type pairings. All transactions are simulated and no fonts are bundled. [Motion Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) exports individual React and Vue components.
+100 core scenarios plus a staff roster use 12 task families alongside 60 styles, 100 palettes and 50 type pairings. All transactions are simulated and no fonts are bundled. [Motion Studio](https://yezhilei.github.io/prism-ui-skill/skills/prism-ui/assets/composer.html) exports individual React and Vue components.
 
-[Release notes](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.1) · [Checksums](downloads/checksums-1.9.1.txt)
+[Release notes](https://github.com/yezhilei/prism-ui-skill/releases/tag/v1.9.2) · [Checksums](downloads/checksums-1.9.2.txt)
 
 ### Install in a new Codex project
 
@@ -27,14 +27,14 @@ npx skills add yezhilei/prism-ui-skill -a codex
 Run in your project root with Node.js 22+ and npm. Replace `codex` with `claude`, `cursor`, `copilot`, `gemini`, `windsurf`, `deepseek`, `trae` or `antigravity`. Skip this step if the skill is already available globally.
 
 ```sh
-npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.1.tgz prism-ui codex
+npx -y --package=https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-skill-1.9.2.tgz prism-ui codex
 ```
 
 Already installed in this project? Append --upgrade to the command above. The installer backs up unmodified official versions in the project root and refuses to overwrite edits. Add --dry-run to preview the changes.
 
 ### Manual alternative
 
-[Download v1.9.1](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.9.1.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
+[Download v1.9.2](https://yezhilei.github.io/prism-ui-skill/downloads/prism-ui-v1.9.2.zip) · [Install options](COMPATIBILITY.md) · [MIT license and scope](NOTICE.md)
 
 Extract the `prism-ui` folder into your project’s `.agents/skills/` directory. Open a fresh Codex session and try this prompt.
 
